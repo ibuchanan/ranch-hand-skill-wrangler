@@ -1,4 +1,4 @@
-# Contributing to ranch-hand-skill-wrangler
+# Contributing to Ranch Hand: Skill Wrangler
 
 Thank you for considering a contribution to ranch-hand-skill-wrangler! Pull requests, issues and comments are welcome. For pull requests, please:
 

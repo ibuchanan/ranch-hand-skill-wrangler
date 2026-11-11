@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it using this metadata.
-title: ranch-hand-skill-wrangler
+title: "Ranch Hand: Skill Wrangler"
 type: software
 version: 0.1.0
 license: Apache-2.0

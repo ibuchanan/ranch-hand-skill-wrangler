@@ -2,8 +2,8 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: "ranch-hand-skill-wrangler"
-  title: "ranch-hand-skill-wrangler"
-  description: ""
+  title: "Ranch Hand: Skill Wrangler"
+  description: "Tool-agnostic skills for the practices of Forge App development."
   annotations:
     # Shared metadata for other modules lives here under forge-ranch/*.
     # Package names may contain characters that catalog identifiers cannot.

@@ -2,7 +2,7 @@
   "name": "ranch-hand-skill-wrangler",
   "version": "0.1.0",
   "private": true,
-  "description": "",
+  "description": "Tool-agnostic skills for the practices of Forge App development.",
   "license": "Apache-2.0",
   "author": "ibuchanan",
   "type": "module",
