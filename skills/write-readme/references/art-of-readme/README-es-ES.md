@@ -1,23 +1,23 @@
 # El arte del README
 
-*Este artículo ha sido traducido desde el [inglés](README.md) y tambien lo
+_Este artículo ha sido traducido desde el [inglés](README.md) y tambien lo
 puedes encontrar en [chino](README-zh.md),
 [portugués brasileño](README-pt-BR.md), [alemán](README-de-DE.md) 
-o [Francés](README-fr.md).*
+o [Francés](README-fr.md)._
 
 ## Etimología
 
 ¿De dónde viene el término "README"?
 
-La nomenclatura se remonta *por lo menos* a la década de los 70's, incluso
+La nomenclatura se remonta _por lo menos_ a la década de los 70's, incluso
 podría remontarse a los días de las notas de papel informativas situadas sobre
 tarjetas perforadas donde encontramos "READ ME" (¡LEEME!) garabateado por
 encima, describiendo así su uso.
 
 Un lector<sup>[1](#footnote-1)</sup> ha sugerido que el título README puede ser
-un guiño a *Las aventuras de Alicia en el país de las maravillas* de Lewis
-Carroll, donde una poción y un pastel están etiquetados como *"BÉBEME"* y
-*"CÓMEME"*, respectivamente.
+un guiño a _Las aventuras de Alicia en el país de las maravillas_ de Lewis
+Carroll, donde una poción y un pastel están etiquetados como _"BÉBEME"_ y
+_"CÓMEME"_, respectivamente.
 
 El patrón README escrito por completo en mayúsculas ha sido constante a lo
 largo de la historia. Además de la sorpresa visual de utilizar las mayúsculas,
@@ -25,8 +25,8 @@ los sistemas UNIX ordenan los caracteres en mayúsculas antes que en minúsculas
 acomodando convenientemente el archivo README antes que el resto del contenido
 del directorio<sup>[2](#footnote-2)</sup>.
 
-La intención es clara: *"ésta es información importante que el usuario debe
-leer antes de continuar"*. Vamos a explorar juntos qué constituye la
+La intención es clara: _"ésta es información importante que el usuario debe
+leer antes de continuar"_. Vamos a explorar juntos qué constituye la
 "información importante" en estos tiempos modernos.
 
 ## Para creadores, para consumidores
@@ -51,7 +51,7 @@ ser aplicada igual de bien a otros ecosistemas de programación.
 
 El ecosistema de Node.js está sostenido gracias a sus módulos.
 [npm](https://npmjs.org) es la magia
-que hace que todo *funcione*. Durante una semana cualquiera, un desarrollador
+que hace que todo _funcione_. Durante una semana cualquiera, un desarrollador
 de Node.js evalúa docenas de módulos para incluir en sus proyectos. Esto
 significa utilizar muchísimo poder a diario, es tan rápido que basta con
 ejecutar `npm install`.
@@ -71,7 +71,7 @@ incomprendibles.
 Muchos módulos nisiquiera tienen mantenimiento constante. Si un módulo no tiene
 una persona disponible respondiendo a preguntas y explicando qué hace el módulo
 o, por lo menos, un rastro de documentación, éste módulo se vuelve un artefacto
-alienígena bizarro, inusable e incomprensible para los *arqueolo-hackers* del
+alienígena bizarro, inusable e incomprensible para los _arqueolo-hackers_ del
 mañana.
 
 Para aquellos módulos que si tienen documentación, ¿a qué nivel de calidad
@@ -80,7 +80,7 @@ podremos encontrarlos? Puede que sea una simple explicación de una línea:
 código fuente. Ambos casos son mejor que nada, pero suelen terminar (en el peor
 de los casos) utiles sólo para los espeleólogos de módulos modernos: esos que
 excavan el un código fuente para intentar entender cómo funciona realmente.
-Escribir documentación excelente sirve para mantener a los usuarios *fuera* del
+Escribir documentación excelente sirve para mantener a los usuarios _fuera_ del
 código fuente, proporcionando suficientes instrucciones para disfrutar de la
 maravillosa abstracción que nos brinda el módulo.
 
@@ -91,7 +91,7 @@ menores, son los desarrolladores de módulos con un único propósito los que,
 dada su superioridad numérica, verdaderamente mandan en el reino de Node.js.
 
 Esta situación tiene una consecuencia natural: puede ser complicado encontrar
-módulos de *calidad* que hagan exactamente lo que tú quieres que hagan.
+módulos de _calidad_ que hagan exactamente lo que tú quieres que hagan.
 
 **Esto está bien**. De verdad. Una exigencia de entrada menor y un problema
 de detectabilidad son infinitamente mejor que un problema de cultura, donde
@@ -108,7 +108,7 @@ maneras diferentes.
 Algunos desarrolladores con experiencia en Node.js se han asociado para crear
 [listas curadas](https://github.com/sindresorhus/awesome-nodejs) de módulos de
 calidad. Los desarrolladores aprovechan sus muchos años de examinar cientos
-de módulos para compartir con los recién llegados la *crème de la crème*: los
+de módulos para compartir con los recién llegados la _crème de la crème_: los
 mejores módulos de cada categoría. Además, esto podrá tomar forma de feeds RSS
 o listas de correo de nuevos módulos que sean considerados útiles por miembros
 confiables de la comunidad.
@@ -118,7 +118,7 @@ confiables de la comunidad.
 que aprovecha tus conexiones sociales en GitHub para encontrar módulos que
 gusten o hayan sido hechos por tus amigos.
 
-Por supuesto también está la funcionalidad nativa de 
+Por supuesto también está la funcionalidad nativa de
 [búsqueda](https://npmjs.org) de
 npm: una opción segura y habitual punto de entrada para nuevos desarrolladores.
 
@@ -145,7 +145,7 @@ Tu trabajo consiste en
 3. mostrarles cómo usarlo
 4. decirles cualquier otro detalle relevante
 
-Este es *tu* trabajo. Depende del creador del módulo probar que su trabajo es
+Este es _tu_ trabajo. Depende del creador del módulo probar que su trabajo es
 una joya brillante en un mundo de módulos chapuceros. Ya que tu README será lo
 primero que vean los ojos de muchos desarrolladores, la calidad de éste será
 como se mida públicamente la calidad de tu trabajo.
@@ -184,13 +184,13 @@ código para poder llegar a entenderlo.
 Los Perl monks comparten cierta sabiduría acerca de este tema:
 
 > Tu documentación estará completa cuando alguien sea capaz de usar tu módulo
-sin tener que mirar el código fuente. Esto es muy importante. Esto hace posible
-que puedas separar la interfaz documentada de la implementación interna (tripas)
-de tu módulo. Esto es bueno, significa que eres libre de cambiar el código de
-tu módulo mientras mantengas intacta la interfaz.
+> sin tener que mirar el código fuente. Esto es muy importante. Esto hace posible
+> que puedas separar la interfaz documentada de la implementación interna (tripas)
+> de tu módulo. Esto es bueno, significa que eres libre de cambiar el código de
+> tu módulo mientras mantengas intacta la interfaz.
 >
 > Recuerda: la documentación y no el código define lo que hace un módulo.
--- [Ken Williams](http://mathforum.org/ken/perl_modules.html#document)
+> -- [Ken Williams](http://mathforum.org/ken/perl_modules.html#document)
 
 ### Elementos clave
 
@@ -204,14 +204,14 @@ Digamos, por ejemplo, que mi búsqueda de un módulo de detección de colisiones
 `collide-2d-aabb-aabb`](https://github.com/noffle/collide-2d-aabb-aabb) y
 comenzamos a examinarlo de arriba a abajo:
 
-1. *Nombre* -- los nombres auto-explicativos son los mejores.
-`collide-2d-aabb-aabb` suena prometedor, aunque asumimos que se entiende lo que
-significa "aabb". Si el nombre suena demasiado vago o sin relevancia, podría
-ser una señal para evitar el módulo.
+1. _Nombre_ -- los nombres auto-explicativos son los mejores.
+   `collide-2d-aabb-aabb` suena prometedor, aunque asumimos que se entiende lo que
+   significa "aabb". Si el nombre suena demasiado vago o sin relevancia, podría
+   ser una señal para evitar el módulo.
 
-2. *Línea-única* -- tener una única línea que describa el módulo, resulta muy
-útil para ofrecer una idea de lo que hace el módulo en algo más de detalle.
-`collide-2d-aabb-aabb` dice esto:
+2. _Línea-única_ -- tener una única línea que describa el módulo, resulta muy
+   útil para ofrecer una idea de lo que hace el módulo en algo más de detalle.
+   `collide-2d-aabb-aabb` dice esto:
 
    > Determina si el movimiento de una caja delimitada alienada en un eje
    (CDAE) colisiona
@@ -220,35 +220,35 @@ ser una señal para evitar el módulo.
    Increíble. Define lo qué significa AABB y qué hace el módulo. Ahora queda
    calibrar cómo de bien encajaría en mi código.
 
-3. *Uso* -- En lugar de empezar a ahondar en la documentación de la API,
-estaría genial si podemos ver el módulo en acción. Así podemos determinar
-rápidamente si el código de ejemplo encaja con el estilo buscado y soluciona
-el problema. La gente tiene muy diversas opiniones con cosas como las
-promesas/callbacks y ES6. Si encaja a primera vista, entonces podemos
-avanzar más y profundidad.
+3. _Uso_ -- En lugar de empezar a ahondar en la documentación de la API,
+   estaría genial si podemos ver el módulo en acción. Así podemos determinar
+   rápidamente si el código de ejemplo encaja con el estilo buscado y soluciona
+   el problema. La gente tiene muy diversas opiniones con cosas como las
+   promesas/callbacks y ES6. Si encaja a primera vista, entonces podemos
+   avanzar más y profundidad.
 
-4. *API* -- el nombre, la descripción y el uso de este módulo son cosas muy
-atractivas para mi. Muy probablemente estoy en un punto en el que voy a usar
-este módulo. Sólo necesito revisar la API para asegurarme de que hace
-exactamente lo que necesito y de que tendrá una integración sencilla con mi
-código fuente. La sección de API debe detallar los objetos y funciones del
-módulo, sus firmas, tipados de vuelta, callbacks y eventos. Debemos incluir el
-tipado allá donde no sea obvio. Cualquier advertencia debe ser expuesta
-muy claramente.
+4. _API_ -- el nombre, la descripción y el uso de este módulo son cosas muy
+   atractivas para mi. Muy probablemente estoy en un punto en el que voy a usar
+   este módulo. Sólo necesito revisar la API para asegurarme de que hace
+   exactamente lo que necesito y de que tendrá una integración sencilla con mi
+   código fuente. La sección de API debe detallar los objetos y funciones del
+   módulo, sus firmas, tipados de vuelta, callbacks y eventos. Debemos incluir el
+   tipado allá donde no sea obvio. Cualquier advertencia debe ser expuesta
+   muy claramente.
 
-5. *Instalación* -- si he leído hasta aquí abajo, entonces estoy condenado a
-instalar el módulo. Si existen notas no estándar de instalación, deberían ir
-aquí, al igual que si es un simple `npm install`, también me gustaría verlo
-mencionado aquí. Existen nuevos usuarios comenzando a usar Node.js todo el
-tiempo, así que, enlazar a [npmjs.org](npmjs.org) con el comando de instalación
-les facilita los recursos para descubrir cómo funciona el sistema de módulos de
-Node.
+5. _Instalación_ -- si he leído hasta aquí abajo, entonces estoy condenado a
+   instalar el módulo. Si existen notas no estándar de instalación, deberían ir
+   aquí, al igual que si es un simple `npm install`, también me gustaría verlo
+   mencionado aquí. Existen nuevos usuarios comenzando a usar Node.js todo el
+   tiempo, así que, enlazar a [npmjs.org](npmjs.org) con el comando de instalación
+   les facilita los recursos para descubrir cómo funciona el sistema de módulos de
+   Node.
 
-6. *Licencia* -- la mayoría de los módulos ponen esto muy abajo, pero podría
-ser mejor ponerlo más arriba; Es posible que excluyas rápidamente un módulo si
-tiene una licencia incompatible con tu trabajo. Yo generalmente me mantengo en
-licencias tipo MIT/BSD/X11/ISC. Si tienes una licencia no permisiva, colócala
-muy arriba del módulo para prevenir cualquier tipo de confusión.
+6. _Licencia_ -- la mayoría de los módulos ponen esto muy abajo, pero podría
+   ser mejor ponerlo más arriba; Es posible que excluyas rápidamente un módulo si
+   tiene una licencia incompatible con tu trabajo. Yo generalmente me mantengo en
+   licencias tipo MIT/BSD/X11/ISC. Si tienes una licencia no permisiva, colócala
+   muy arriba del módulo para prevenir cualquier tipo de confusión.
 
 ## Canalización cognitiva
 
@@ -270,7 +270,7 @@ De esta forma, podemos deducir que un README deseable debe tener:
 1. un formato predecible
 2. ciertos elementos clave presentes
 
-No necesitas usar *este* formato, pero intenta ser consistente para ahorrar a
+No necesitas usar _este_ formato, pero intenta ser consistente para ahorrar a
 tus usuarios valiosos ciclos cognitivos.
 
 El orden presentado aquí se denomina cariñosamente "canalización cognitiva"
@@ -286,19 +286,19 @@ más profundo del trabajo (antecedentes, créditos, bibliografía, etc).
 De nuevo, los monjes de Perl tienen sabiduría que comparten sobre esta materia:
 
 > El nivel de detalle en la documentación de un módulo Perl generalmente va de
-menos a más detalle. Tu sección de SIPNOSIS deberá contener un ejemplo de uso
-mínimo (quizás algo tan simple como una única línea de código; evitar los casos
-de uso poco comunes o cualquier cosa innecesaria para la mayoría de usuarios);
+> menos a más detalle. Tu sección de SIPNOSIS deberá contener un ejemplo de uso
+> mínimo (quizás algo tan simple como una única línea de código; evitar los casos
+> de uso poco comunes o cualquier cosa innecesaria para la mayoría de usuarios);
 > la DESCRIPCIÓN debe describir tu módulo en términos más amplios, generalmente
-con unos pocos párrafos; Se podrán dar más detalles de rutinas o métodos,
-ejemplos de código más largos y otros materiales más a profundidad en secciones
-posteriores.
+> con unos pocos párrafos; Se podrán dar más detalles de rutinas o métodos,
+> ejemplos de código más largos y otros materiales más a profundidad en secciones
+> posteriores.
 >
 > Idealmente, alguien ligeramente familiar con tu módulo debería ser capaz de
-refrescar su memoria sin pulsar "avance página". A medida que el lector avance
-por el documento, irá recibiendo progresivamente más cantidad de información.
+> refrescar su memoria sin pulsar "avance página". A medida que el lector avance
+> por el documento, irá recibiendo progresivamente más cantidad de información.
 >
-> *-Tomado de `perlmodstyle`*
+> _-Tomado de `perlmodstyle`_
 
 ## Preocupación por el tiempo de los demás
 
@@ -329,39 +329,39 @@ seguir (o evitar) para subir aún más la barra de calidad de tus README y
 maximizar su usabilidad para el resto:
 
 1. Considera incluir una sección de **Antecedentes** si tu módulo depende de
-una importante pero no muy conocida abstracción o de otros ecosistemas. La
-función de [`bisecting-between`](https://github.com/noffle/bisecting-between)
-no es demasiado obvia si partimos de su nombre, por lo tanto, encontramos una
-sección muy detallada de *Antecedentes* para definir y enlazar hacia grandes
-conceptos y abstracciones que nadie tiene porqué entender para pilotar el
-módulo. Este suele ser un buen lugar para explicar la motivación del módulo si
-es que ya existen módulos similares en npm.
+   una importante pero no muy conocida abstracción o de otros ecosistemas. La
+   función de [`bisecting-between`](https://github.com/noffle/bisecting-between)
+   no es demasiado obvia si partimos de su nombre, por lo tanto, encontramos una
+   sección muy detallada de _Antecedentes_ para definir y enlazar hacia grandes
+   conceptos y abstracciones que nadie tiene porqué entender para pilotar el
+   módulo. Este suele ser un buen lugar para explicar la motivación del módulo si
+   es que ya existen módulos similares en npm.
 
 2. ¡Utiliza Links todo el tiempo! Si hablas de otros módulos, ideas o gente,
-haz que ese texto de referencia se convierta en un enlace, de manera que los
-visitante puedan comprender fácilmente tu módulo y las ideas en las que se
-basa. Pocos módulos existen desde el vacío: todo el trabajo proviene de otro
-trabajo, esto puede ayudar a tus usuarios a conocer la historia e inspiración
-de tu módulo.
+   haz que ese texto de referencia se convierta en un enlace, de manera que los
+   visitante puedan comprender fácilmente tu módulo y las ideas en las que se
+   basa. Pocos módulos existen desde el vacío: todo el trabajo proviene de otro
+   trabajo, esto puede ayudar a tus usuarios a conocer la historia e inspiración
+   de tu módulo.
 
 3. Incluye información acerca del tipado de los argumentos y de los parámetros
-de salida (si éstos no son obvios). Priorizar las convenciones cuando sea
-posible (`cb` probablemente se refiere a una función de callback, `num`
-probablemente representa un `Number`, etc).
+   de salida (si éstos no son obvios). Priorizar las convenciones cuando sea
+   posible (`cb` probablemente se refiere a una función de callback, `num`
+   probablemente representa un `Number`, etc).
 
 4. Incluye el código de ejemplo de la sección de **Uso** como un fichero más
-del repositorio (algo como `example.js`). Está bastante bien tener código en
-el README que los usuarios pueden ejecutar tras clonar el repositorio.
+   del repositorio (algo como `example.js`). Está bastante bien tener código en
+   el README que los usuarios pueden ejecutar tras clonar el repositorio.
 
 5. Utiliza los badges con cabeza. Es fácil
-[abusar](https://github.com/angular/angular) de ellos. Pueden ser grande
-fuentes de polémicas y debates interminables. Añaden ruido visual a tu README y
-solo funcionan si el usuario está leyendo el README en un navegador conectado,
-ya que, la mayoría de las imágenes están albergadas en un servidor de internet.
+   [abusar](https://github.com/angular/angular) de ellos. Pueden ser grande
+   fuentes de polémicas y debates interminables. Añaden ruido visual a tu README y
+   solo funcionan si el usuario está leyendo el README en un navegador conectado,
+   ya que, la mayoría de las imágenes están albergadas en un servidor de internet.
 
-    Para cada badget, es importante preguntarse: "¿Qué valor real aporta al
-    típico lector de este README?" ¿Tienes un badge de CI que muestre el
-    estado del build/test?
+   Para cada badget, es importante preguntarse: "¿Qué valor real aporta al
+   típico lector de este README?" ¿Tienes un badge de CI que muestre el
+   estado del build/test?
 
    Estas señales deberían llegar a las partes interesadas mediante un email a
    los mantenedores, o bien, creando automáticamente una incidencia -- siempre
@@ -370,8 +370,8 @@ ya que, la mayoría de las imágenes están albergadas en un servidor de interne
    pueda llegar mejor hasta la audiencia deseada.
 
 6. Formatear una API es altamente opinable. Utiliza el formato que tú
-consideres más claro, pero asegúrate de que este formato  contempla algunas
-sutilezas:
+   consideres más claro, pero asegúrate de que este formato contempla algunas
+   sutilezas:
 
    a. Qué parámetros son opcionales y su valor por defecto
 
@@ -382,7 +382,7 @@ sutilezas:
 
    d. No húyas de proporcionar un pequeño ejemplo de uso de alguna función de
    la API cuyo funcionamiento no sea obvio o no esté completamente cubierto en
-   la sección de *Uso*. Sin embargo, esto puede como una señal de complejidad
+   la sección de _Uso_. Sin embargo, esto puede como una señal de complejidad
    de la función, tal vez pudiera necesitar ser refactorizada, dividida en
    funciones más pequeñas o eliminada en su conjunto.
 
@@ -395,28 +395,28 @@ sutilezas:
    [aquí](https://github.com/noffle/common-readme/blob/master/api_formatting.md).
 
 7. Si tu módulo está compuesto por una pequeña colección de funciones sin
-estado, tener una sección de **Uso** similar a la de
-[Node REPL session](https://github.com/noffle/bisecting-between#example) con
-invocaciones a funciones y sus resultados puede comunicar el uso de manera más
-clara que un fichero de código fuente en ejecución.
+   estado, tener una sección de **Uso** similar a la de
+   [Node REPL session](https://github.com/noffle/bisecting-between#example) con
+   invocaciones a funciones y sus resultados puede comunicar el uso de manera más
+   clara que un fichero de código fuente en ejecución.
 
 8. Si tu módulo proporciona un CLI (interfaz de comando) en lugar (o además) de
-una API de programación, muestra invocaciones de comandos con ejemplos de uso,
-así como la salida de éstos. Si creas o modificas un fichero, `cat` podrá
-demostrar que ha cambiado antes y después.
+   una API de programación, muestra invocaciones de comandos con ejemplos de uso,
+   así como la salida de éstos. Si creas o modificas un fichero, `cat` podrá
+   demostrar que ha cambiado antes y después.
 
 9. No olvides utilizar las
-[palabras clave](https://docs.npmjs.com/files/package.json#keywords) en tu
-`package.json` para dirigir a los espeleólogos de módulos hasta el peldaño de
-tu puerta.
+   [palabras clave](https://docs.npmjs.com/files/package.json#keywords) en tu
+   `package.json` para dirigir a los espeleólogos de módulos hasta el peldaño de
+   tu puerta.
 
 10. Cuanto más cambies tu API, más trabajo necesitas hacer actualizando la
-documentación -- esto implica que deberías mantener tus APIS pequeñas y
-definidas con concreción desde las primeras fases.
+    documentación -- esto implica que deberías mantener tus APIS pequeñas y
+    definidas con concreción desde las primeras fases.
 
     Los requerimientos cambian a lo largo del tiempo, en lugar de cargar
     supuestos directamente en la API de tus módulos, cárgalos en un nivel de
-    abstracción: el set del módulo mismo. Si los requerimientos *sí* cambian
+    abstracción: el set del módulo mismo. Si los requerimientos _sí_ cambian
     y hacer-una-sola-cosa deja de tener sentido, entonces escribe un nuevo
     módulo que haga aquello que necesitas ahora.
 
@@ -425,12 +425,12 @@ definidas con concreción desde las primeras fases.
     únicamente la sustitución de un módulo por otro.
 
 11. Finalmente, recuerda por favor que tu sistema de control de versiones y su
-fichero README integrado sobrevivirán a tu
-[servicio del repositorio](https://github.com) y a cualquiera de las cosas a
-las que enlaces -- especialmente a imágenes -- así que -- incluye -- todo lo
-esencial para que futuros usuarios puedan usar tu trabajo.
+    fichero README integrado sobrevivirán a tu
+    [servicio del repositorio](https://github.com) y a cualquiera de las cosas a
+    las que enlaces -- especialmente a imágenes -- así que -- incluye -- todo lo
+    esencial para que futuros usuarios puedan usar tu trabajo.
 
-## Bonus: *common-readme*
+## Bonus: _common-readme_
 
 No es una coincidencia que este formato sea utilizado por
 [**common-readme**](https://github.com/noffle/common-readme), un conjunto de
@@ -468,7 +468,7 @@ README:
 - [ ] Una línea explicando el propósito del módulo
 - [ ] Contexto de fondo necesario y enlaces
 - [ ] Enlaces a fuentes informativas de términos potencialmente desconocidos
-- [ ] Ejemplo de uso *ejecutable* y claro
+- [ ] Ejemplo de uso _ejecutable_ y claro
 - [ ] Instrucciones de instalación
 - [ ] Documentación extensa de la API
 - [ ] Realización de [tunelización cognitiva](https://github.com/noffle/art-of-readme#cognitive-funneling)
@@ -494,16 +494,16 @@ artículo sobre escribir READMEs. ¡Así nació Art of README!
 
 - [README-Driven Development](http://tom.preston-werner.com/2010/08/23/readme-driven-development.html)
 - [Documentation First](http://joeyh.name/blog/entry/documentation_first/)
- 
+
 ## Notas al pie
 
 1. <a name="footnote-1"></a>Gracias,
    [Sixes666](https://www.reddit.com/r/node/comments/55eto9/nodejs_the_art_of_readme/d8akpz6)!
 
 2. <a name="footnote-2"></a>Consultar [The Jargon File](http://catb.org/~esr/jargon/html/R/README-file.html). Sin embargo la mayoría
-de sistemas actuales, no ordenan las mayúsculas antes que los caracteres en
-minúsculas reduciendo así la utilidad de la convención de usar todo mayúsculas
-a una simple representación llamativa.
+   de sistemas actuales, no ordenan las mayúsculas antes que los caracteres en
+   minúsculas reduciendo así la utilidad de la convención de usar todo mayúsculas
+   a una simple representación llamativa.
 
 ## Créditos
 
@@ -531,7 +531,7 @@ errores y enviarme sus PRs :heart::
 README a chino! Los siguientes usuarios también contribuyeron:
 
 - [@BrettDong](https://github.com/brettdong) (por revisar la puntuación en la
-versión china)
+  versión china)
 - [@Alex-fun](https://github.com/Alex-fun)
 - [@HmyBmny](https://github.com/HmyBmny)
 - [@vra](https://github.com/vra)

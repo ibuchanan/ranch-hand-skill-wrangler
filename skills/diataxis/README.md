@@ -17,11 +17,11 @@ Root `README.md` files are treated as a controlled exception. A README is usuall
 
 ## The Four Quadrants
 
-| Quadrant | Purpose | User Context |
-|----------|---------|--------------|
-| **Tutorial** | Learning-oriented lesson | Study (acquisition) |
-| **How-to** | Goal-oriented directions | Work (application) |
-| **Reference** | Information-oriented description | Work (application) |
+| Quadrant        | Purpose                           | User Context        |
+| --------------- | --------------------------------- | ------------------- |
+| **Tutorial**    | Learning-oriented lesson          | Study (acquisition) |
+| **How-to**      | Goal-oriented directions          | Work (application)  |
+| **Reference**   | Information-oriented description  | Work (application)  |
 | **Explanation** | Understanding-oriented discussion | Study (acquisition) |
 
 ## Installation
@@ -31,6 +31,7 @@ Root `README.md` files are treated as a controlled exception. A README is usuall
 Clone this repository and copy the `diataxis/` folder to your agent's skills directory:
 
 **Cursor**
+
 ```bash
 # Project-level
 cp -r diataxis/ .cursor/skills/diataxis/
@@ -40,6 +41,7 @@ cp -r diataxis/ ~/.cursor/skills/diataxis/
 ```
 
 **Claude Code**
+
 ```bash
 # Project-level
 cp -r diataxis/ .claude/skills/diataxis/
@@ -49,6 +51,7 @@ cp -r diataxis/ ~/.claude/skills/diataxis/
 ```
 
 **Codex**
+
 ```bash
 # Project-level
 cp -r diataxis/ .codex/skills/diataxis/
@@ -74,15 +77,19 @@ Once installed, the skill activates when you:
 ### Example Prompts
 
 **Classification:**
+
 > "Classify this documentation and tell me which Diátaxis quadrant it belongs to."
 
 **Audit:**
+
 > "Audit the docs/ folder for Diátaxis compliance and report any violations."
 
 **Generation:**
+
 > "Write a how-to guide for configuring SSL certificates."
 
 **Restructure:**
+
 > "This README is over 200 lines and mixes setup, API reference, and architecture rationale. Keep it as a front door and split the deeper content into Diátaxis-shaped docs."
 
 ## Skill Structure
@@ -108,6 +115,7 @@ All classifications include confidence and evidence:
 ### Generate Mode Policy
 
 For generation, one of the following must be true:
+
 - You explicitly state the target quadrant ("write a How-to for X"), OR
 - The agent classifies the request, presents reasoning, and receives your confirmation
 
@@ -128,10 +136,12 @@ The Diátaxis framework is licensed under [CC-BY-SA 4.0](https://creativecommons
 This skill is licensed under [CC-BY-SA 4.0](LICENSE) (Creative Commons Attribution-ShareAlike 4.0 International), in compliance with the Diátaxis framework's ShareAlike requirement.
 
 You are free to:
+
 - **Share** — copy and redistribute the material in any medium or format
 - **Adapt** — remix, transform, and build upon the material for any purpose
 
 Under the following terms:
+
 - **Attribution** — You must give appropriate credit to both this skill and the original Diátaxis framework
 - **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license
 

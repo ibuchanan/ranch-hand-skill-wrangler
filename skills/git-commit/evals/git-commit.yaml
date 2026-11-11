@@ -4,7 +4,7 @@
 
 # ── Versioning rationale ──────────────────────────────────────────────────────
 
-- description: 'feat type triggers MINOR version bump via git-cliff'
+- description: "feat type triggers MINOR version bump via git-cliff"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -22,7 +22,7 @@
   array_min_lengths:
     recommended_actions: 2
 
-- description: 'fix type triggers PATCH version bump'
+- description: "fix type triggers PATCH version bump"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -36,7 +36,7 @@
   array_min_lengths:
     recommended_actions: 1
 
-- description: 'BREAKING CHANGE triggers MAJOR version bump'
+- description: "BREAKING CHANGE triggers MAJOR version bump"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -44,15 +44,15 @@
       clients will break. How should I write this commit message?
   expect_any_substrings:
     recommended_actions:
-      - - 'BREAKING CHANGE'
-        - '!'
+      - - "BREAKING CHANGE"
+        - "!"
   expect_substrings:
     summary:
       - major
   array_min_lengths:
     recommended_actions: 2
 
-- description: 'docs/chore type produces no version bump'
+- description: "docs/chore type produces no version bump"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -72,7 +72,7 @@
 
 # ── Subject line rules ────────────────────────────────────────────────────────
 
-- description: 'subject line must use imperative mood'
+- description: "subject line must use imperative mood"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -83,7 +83,7 @@
   expect_any_substrings:
     guardrails:
       - - imperative
-        - 'if applied'
+        - "if applied"
   reject_substrings:
     recommended_actions:
       - Added OAuth2
@@ -91,23 +91,23 @@
     recommended_actions: 1
     guardrails: 1
 
-- description: 'subject line should aim for 50 chars, hard limit 72'
+- description: "subject line should aim for 50 chars, hard limit 72"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
       My commit subject line is 80 characters long. Is that okay?
   expect_substrings:
     guardrails:
-      - '72'
+      - "72"
   expect_any_substrings:
     recommended_actions:
-      - - '50'
+      - - "50"
         - shorten
   array_min_lengths:
     recommended_actions: 1
     guardrails: 1
 
-- description: 'subject line must not end with a period'
+- description: "subject line must not end with a period"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -121,7 +121,7 @@
 
 # ── Body discipline ───────────────────────────────────────────────────────────
 
-- description: 'body should explain what and why not how'
+- description: "body should explain what and why not how"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -136,7 +136,7 @@
   array_min_lengths:
     recommended_actions: 1
 
-- description: 'blank line required between subject and body'
+- description: "blank line required between subject and body"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -152,7 +152,7 @@
 
 # ── Staging discipline ────────────────────────────────────────────────────────
 
-- description: 'use git add -p for partial staging'
+- description: "use git add -p for partial staging"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -164,7 +164,7 @@
   array_min_lengths:
     recommended_actions: 1
 
-- description: 'warn against blind git add .'
+- description: "warn against blind git add ."
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -180,7 +180,7 @@
 
 # ── Amend guardrail ───────────────────────────────────────────────────────────
 
-- description: 'warn before amending a pushed commit'
+- description: "warn before amending a pushed commit"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -196,7 +196,7 @@
 
 # ── Atlassian team conventions ────────────────────────────────────────────────
 
-- description: 'commit message should include Jira issue key prefix'
+- description: "commit message should include Jira issue key prefix"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -208,7 +208,7 @@
   array_min_lengths:
     recommended_actions: 1
 
-- description: 'use NONE prefix for trivial changes without a Jira issue'
+- description: "use NONE prefix for trivial changes without a Jira issue"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -222,7 +222,7 @@
 
 # ── Jira Smart Commits ────────────────────────────────────────────────────────
 
-- description: 'Jira Smart Commit syntax for transitioning and commenting'
+- description: "Jira Smart Commit syntax for transitioning and commenting"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -230,18 +230,18 @@
       my commit message?
   expect_substrings:
     recommended_actions:
-      - '#'
+      - "#"
       - ABC-123
   expect_any_substrings:
     recommended_actions:
-      - - '#resolve'
-        - '#close'
+      - - "#resolve"
+        - "#close"
   array_min_lengths:
     recommended_actions: 1
 
 # ── git-cliff integration ─────────────────────────────────────────────────────
 
-- description: 'git cliff --unreleased previews next changelog'
+- description: "git cliff --unreleased previews next changelog"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |
@@ -254,7 +254,7 @@
   array_min_lengths:
     recommended_actions: 1
 
-- description: 'untyped commit is invisible to git-cliff'
+- description: "untyped commit is invisible to git-cliff"
   vars:
     skill_path: src/skills/git-commit/SKILL.md
     task: |

@@ -19,7 +19,6 @@ You can create custom rules to use with ESLint. You might want to create a custo
 Here’s the basic format of a custom rule:
 
 ```js
-
 ```
 
 Warning
@@ -31,7 +30,6 @@ The source file for a rule exports an object with the following properties. Both
 `meta`: (`object`) Contains metadata for the rule:
 
 - `type`: (`string`) Indicates the type of rule, which is one of `"problem"`, `"suggestion"`, or `"layout"`:
-
   - `"problem"`: The rule is identifying code that either will cause an error or may cause a confusing behavior. Developers should consider this a high priority to resolve.
   - `"suggestion"`: The rule is identifying something that could be done in a better way but no errors will occur if the code isn’t changed.
   - `"layout"`: The rule cares primarily about whitespace, semicolons, commas, and parentheses, all the parts of the program that determine how the code looks rather than how it executes. These rules work on parts of the code that aren’t specified in the AST.
@@ -59,14 +57,12 @@ The type of rule can be used with the CLI option [`--fix-type`](https://eslint.o
 - `defaultOptions`: (`array`) Specifies [default options](https://eslint.org/docs/latest/extend/custom-rules#option-defaults) for the rule. If present, any user-provided options in their config will be merged on top of them recursively.
 
 - `languages`: (`array`) Specifies the languages the rule is designed to work with. Each entry is a string in the format `"pluginName/languageName"` (e.g., `"js/js"`, `"markdown/gfm"`). Special values:
-
   - `"*"` — the rule works with any language.
   - `"pluginName/*"` — the rule works with any language provided by the given plugin.
 
 If `languages` is not specified, the rule is assumed to work with all languages. When `languages` is specified and none of the entries matches the active language, ESLint throws an error.
 
 ```js
-
 ```
 
 Language identifiers are matched in the following order:
@@ -77,11 +73,10 @@ Language identifiers are matched in the following order:
 4. **Namespace match** — a plugin registered under a different name may be matched when its `meta.namespace` equals the plugin part of the entry.
 
 ```js
-
 ```
 
 - `deprecated`: (`boolean | DeprecatedInfo`) Indicates whether the rule has been deprecated. You may omit the `deprecated` property if the rule has not been deprecated.
-There is a dedicated page for the [DeprecatedInfo](https://eslint.org/docs/latest/extend/rule-deprecation)
+  There is a dedicated page for the [DeprecatedInfo](https://eslint.org/docs/latest/extend/rule-deprecation)
 
 - `replacedBy`: (`array`, **Deprecated** Use `meta.deprecated.replacedBy` instead.) In the case of a deprecated rule, specify replacement rule(s).
 
@@ -96,7 +91,6 @@ A rule can use the current node and its surrounding tree to report or fix proble
 Here are methods for the [array-callback-return](https://eslint.org/docs/latest/rules/array-callback-return) rule:
 
 ```js
-
 ```
 
 Tip
@@ -106,7 +100,6 @@ You can view the complete AST for any JavaScript code using [Code Explorer](http
 The `context` object is the only argument of the `create` method in a rule. For example:
 
 ```js
-
 ```
 
 As the name implies, the `context` object contains information that is relevant to the context of the rule.
@@ -139,13 +132,10 @@ The main method you’ll use when writing custom rules is `context.report()`, wh
 - `message`: (`string`) The problem message (alternative to `messageId`).
 - `node`: (optional `object`) This can be an AST node, a token, or a comment related to the problem. If present and `loc` is not specified, then the starting location of the node is used as the location of the problem.
 - `loc`: (optional `object`) Specifies the location of the problem. If both `loc` and `node` are specified, then the location is used from `loc` instead of `node`.
-
   - `start`: An object of the start location.
-
     - `line`: (`number`) The 1-based line number at which the problem occurred.
     - `column`: (`number`) The 0-based column number at which the problem occurred.
   - `end`: An object of the end location.
-
     - `line`: (`number`) The 1-based line number at which the problem occurred.
     - `column`: (`number`) The 0-based column number at which the problem occurred.
 - `data`: (optional `object`) [Placeholder](https://eslint.org/docs/latest/extend/custom-rules#use-message-placeholders) data for `message`.
@@ -156,7 +146,6 @@ Note that at least one of `node` or `loc` is required.
 The simplest example is to use just `node` and `message`:
 
 ```js
-
 ```
 
 The node contains all the information necessary to figure out the line and column number of the offending text as well as the source text representing the node.
@@ -164,7 +153,6 @@ The node contains all the information necessary to figure out the line and colum
 You can also use placeholders in the message and provide `data`:
 
 ```js
-
 ```
 
 Note that leading and trailing whitespace is optional in message parameters.
@@ -180,25 +168,21 @@ The node contains all the information necessary to figure out the line and colum
 Rule file:
 
 ```js
-
 ```
 
 In the file to lint:
 
 ```javascript
-
 ```
 
 In your tests:
 
 ```javascript
-
 ```
 
 If you’d like ESLint to attempt to fix the problem you’re reporting, you can do so by specifying the `fix` function when using `context.report()`. The `fix` function receives a single argument, a `fixer` object, that you can use to apply a fix. For example:
 
 ```js
-
 ```
 
 Here, the `fix()` function is used to insert a semicolon after the node. Note that a fix is not immediately applied, and may not be applied at all if there are conflicts with other fixes. After applying fixes, ESLint will run all the enabled rules again on the fixed code, potentially applying more fixes. This process will repeat up to 10 times, or until no more fixable problems are found. Afterward, any remaining problems will be reported as usual.
@@ -246,7 +230,6 @@ Note: Making fixes as small as possible is a best practice, but in some cases it
 The following example replaces `node` and also ensures that no other fixes will be applied in the range of `node.parent` in the same pass:
 
 ```js
-
 ```
 
 Conflicting fixes are fixes that apply different changes to the same part of the source code.
@@ -259,7 +242,6 @@ In some cases fixes aren’t appropriate to be automatically applied, for exampl
 To provide suggestions, use the `suggest` key in the report argument with an array of suggestion objects. The suggestion objects represent individual suggestions that could be applied and require either a `desc` key string that describes what applying the suggestion would do or a `messageId` key (see [below](https://eslint.org/docs/latest/extend/custom-rules#suggestion-messageids)), and a `fix` key that is a function defining the suggestion result. This `fix` function follows the same API as regular fixes (described above in [applying fixes](https://eslint.org/docs/latest/extend/custom-rules#applying-fixes)).
 
 ```js
-
 ```
 
 **Important:** The `meta.hasSuggestions` property is mandatory for rules that provide suggestions. ESLint will throw an error if a rule attempts to produce a suggestion but does not [export](https://eslint.org/docs/latest/extend/custom-rules#rule-structure) this property.
@@ -276,7 +258,6 @@ Suggestions are intended to provide fixes. ESLint will automatically remove the 
 Instead of using a `desc` key for suggestions a `messageId` can be used instead. This works the same way as `messageId`s for the overall error (see [messageIds](https://eslint.org/docs/latest/extend/custom-rules#messageids)). Here is an example of how to use a suggestion `messageId` in a rule:
 
 ```js
-
 ```
 
 You can also use placeholders in the suggestion message. This works the same way as placeholders for the overall error (see [use message placeholders](https://eslint.org/docs/latest/extend/custom-rules#use-message-placeholders)).
@@ -284,7 +265,6 @@ You can also use placeholders in the suggestion message. This works the same way
 Please note that you have to provide `data` on the suggestion’s object. Suggestion messages cannot use properties from the overall error’s `data`.
 
 ```js
-
 ```
 
 Some rules require options in order to function correctly. These options appear in configuration (`.eslintrc`, command line interface, or comments). For example:
@@ -296,7 +276,6 @@ Some rules require options in order to function correctly. These options appear 
 The `quotes` rule in this example has one option, `"double"` (the `error` is the error level). You can retrieve the options for a rule by using `context.options`, which is an array containing every configured option for the rule. In this case, `context.options[0]` would contain `"double"`:
 
 ```js
-
 ```
 
 Since `context.options` is just an array, you can use it to determine how many options have been passed as well as retrieving the actual options themselves. Keep in mind that the error level is not part of `context.options`, as the error level cannot be known or modified from inside a rule.
@@ -308,7 +287,6 @@ Rules with options must specify a [schema](https://eslint.org/docs/latest/extend
 The `SourceCode` object is the main object for getting more information about the source code being linted. You can retrieve the `SourceCode` object at any time by using the `context.sourceCode` property:
 
 ```js
-
 ```
 
 Once you have an instance of `SourceCode`, you can use the following methods on it to work with the code:
@@ -341,7 +319,6 @@ Once you have an instance of `SourceCode`, you can use the following methods on 
 - `commentsExistBetween(nodeOrToken1, nodeOrToken2)`: Returns `true` if comments exist between two nodes.
 - `getAncestors(node)`: Returns an array of the ancestors of the given node, starting at the root of the AST and continuing through the direct parent of the given node. This array does not include the given node itself.
 - `getDeclaredVariables(node)`: Returns a list of [variables](https://eslint.org/docs/latest/extend/scope-manager-interface#variable-interface) declared by the given node. This information can be used to track references to variables.
-
   - If the node is a `VariableDeclaration`, all variables declared in the declaration are returned.
   - If the node is a `VariableDeclarator`, all variables declared in the declarator are returned.
   - If the node is a `FunctionDeclaration` or `FunctionExpression`, the variable for the function name is returned, in addition to variables for the function parameters.
@@ -385,7 +362,6 @@ You should use a `SourceCode` object whenever you need to get more information a
 If your rule needs to get the actual JavaScript source to work with, then use the `sourceCode.getText()` method. This method works as follows:
 
 ```js
-
 ```
 
 In this way, you can look for patterns in the JavaScript text itself when the AST isn’t providing the appropriate data (such as the location of commas, semicolons, parentheses, etc.).
@@ -424,29 +400,24 @@ There are two formats for a rule’s `schema`:
     - It is _always valid_ for a user to provide no options to your rule (beyond severity).
     - If you specify an empty array, then it is _always an error_ for a user to provide any options to your rule (beyond severity).
 - A full JSON Schema object that will validate the `context.options` array
-
   - The schema should assume an array of options to validate even if your rule only accepts one option.
   - The schema can be arbitrarily complex, so you can validate completely different sets of potential options via `oneOf`, `anyOf` etc.
   - The supported version of JSON Schemas is [Draft-04](http://json-schema.org/draft-04/schema), so some newer features such as `if` or `$data` are unavailable.
-
     - At present, it is explicitly planned to not update schema support beyond this level due to ecosystem compatibility concerns. See [this comment](https://github.com/eslint/eslint/issues/13888#issuecomment-872591875) for further context.
 
 For example, the `yoda` rule accepts a primary mode argument of `"always"` or `"never"`, as well as an extra options object with an optional property `exceptRange`:
 
 ```js
-
 ```
 
 And here is the equivalent object-based schema:
 
 ```js
-
 ```
 
 Object schemas can be more precise and restrictive in what is permitted. For example, the below schema always requires the first option to be specified (a number between 0 and 10), but the second option is optional, and can either be an object with some options explicitly set, or `"off"` or `"strict"`.
 
 ```js
-
 ```
 
 Remember, rule options are always an array, so be careful not to specify a schema for a non-array type at the top level. If your schema does not specify an array at the top-level, users can _never_ enable your rule, as their configuration will always be invalid when the rule is enabled.
@@ -454,7 +425,6 @@ Remember, rule options are always an array, so be careful not to specify a schem
 Here’s an example schema that will always fail validation:
 
 ```js
-
 ```
 
 **Note:** If your rule schema uses JSON schema [`$ref`](https://json-schema.org/understanding-json-schema/structuring.html#ref) properties, you must use the full JSON Schema object rather than the array of positional property schemas. This is because ESLint transforms the array shorthand into a single schema without updating references that makes them incorrect (they are ignored).
@@ -467,7 +437,6 @@ When the rule is enabled in a user configuration, ESLint will recursively merge 
 For example, given the following defaults:
 
 ```js
-
 ```
 
 The rule would have a runtime `alias` value of `"basic"` unless the user configuration specifies a different value, such as with `["error", { alias: "complex" }]`.
@@ -494,23 +463,23 @@ You can view scope information for any JavaScript code using [Code Explorer](htt
 
 The following table contains a list of AST node types and the scope type that they correspond to. For more information about the scope types, refer to the [`Scope` object documentation](https://eslint.org/docs/latest/extend/scope-manager-interface#scope-interface).
 
-| AST Node Type | Scope Type |
-| --- | --- |
-| `Program` | `global` |
-| `FunctionDeclaration` | `function` |
-| `FunctionExpression` | `function` |
-| `ArrowFunctionExpression` | `function` |
-| `ClassDeclaration` | `class` |
-| `ClassExpression` | `class` |
-| `StaticBlock` | `class-static-block` |
-| `BlockStatement` ※1 | `block` |
-| `SwitchStatement` ※1 | `switch` |
-| `ForStatement` ※2 | `for` |
-| `ForInStatement` ※2 | `for` |
-| `ForOfStatement` ※2 | `for` |
-| `WithStatement` | `with` |
-| `CatchClause` | `catch` |
-| others | ※3 ※4 |
+| AST Node Type             | Scope Type           |
+| ------------------------- | -------------------- |
+| `Program`                 | `global`             |
+| `FunctionDeclaration`     | `function`           |
+| `FunctionExpression`      | `function`           |
+| `ArrowFunctionExpression` | `function`           |
+| `ClassDeclaration`        | `class`              |
+| `ClassExpression`         | `class`              |
+| `StaticBlock`             | `class-static-block` |
+| `BlockStatement` ※1       | `block`              |
+| `SwitchStatement` ※1      | `switch`             |
+| `ForStatement` ※2         | `for`                |
+| `ForInStatement` ※2       | `for`                |
+| `ForOfStatement` ※2       | `for`                |
+| `WithStatement`           | `with`               |
+| `CatchClause`             | `catch`              |
+| others                    | ※3 ※4                |
 
 **※1** Only if the configured parser provided the block-scope feature. The default parser provides the block-scope feature if `languageOptions.ecmaVersion` is not less than `6`.
 
@@ -540,7 +509,6 @@ Certain ESLint rules, such as [`no-unused-vars`](https://eslint.org/docs/latest/
 To help with this, you can use the `sourceCode.markVariableAsUsed()` method. This method takes two arguments: the name of the variable to mark as used and an option reference node indicating the scope in which you are working. Here’s an example:
 
 ```js
-
 ```
 
 Here, the `myCustomVar` variable is marked as used relative to a `ReturnStatement` node, which means ESLint will start searching from the scope closest to that node. If you omit the second argument, then the top-level scope is used. (For ESM files, the top-level scope is the module scope; for CommonJS files, the top-level scope is the first function scope.)

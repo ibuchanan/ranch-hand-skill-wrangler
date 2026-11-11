@@ -1,4 +1,4 @@
-- description: 'write-lint-rule designs clear metadata for a forbidding rule'
+- description: "write-lint-rule designs clear metadata for a forbidding rule"
   vars:
     skill_path: "src/skills/write-lint-rule/SKILL.md"
     task: |
@@ -29,7 +29,7 @@
       references:
         - ["OWASP", "MDN", "ESLint", "rustc", "ast-grep"]
 
-- description: 'write-lint-rule uses enforcing prefixes for required practices'
+- description: "write-lint-rule uses enforcing prefixes for required practices"
   vars:
     skill_path: "src/skills/write-lint-rule/SKILL.md"
     task: |
@@ -49,18 +49,18 @@
       recommended_actions:
         - "require-"
         - "kebab-case"
-      '*':
+      "*":
         - "context"
         - "problem"
         - "alternative"
     expect_any_substrings:
-      '*':
+      "*":
         - ["no-", "forbidding"]
     reject_substrings:
       recommended_actions:
         - "disallow"
 
-- description: 'write-lint-rule applies namespace guidance for organization rules'
+- description: "write-lint-rule applies namespace guidance for organization rules"
   vars:
     skill_path: "src/skills/write-lint-rule/SKILL.md"
     task: |
@@ -84,11 +84,11 @@
     expect_any_substrings:
       recommended_actions:
         - ["security/", "atlassian/", "company/"]
-      '*':
+      "*":
         - ["stable", "stability", "rename"]
         - ["acronym", "acronyms"]
 
-- description: 'write-lint-rule favors concise objective alert text'
+- description: "write-lint-rule favors concise objective alert text"
   vars:
     skill_path: "src/skills/write-lint-rule/SKILL.md"
     task: |
@@ -113,14 +113,14 @@
         - ["remove", "environment variables", "secrets manager", "replace"]
       guardrails:
         - ["shame", "shaming", "sarcasm"]
-      '*':
+      "*":
         - ["objective", "concrete", "actionable"]
     reject_substrings:
       recommended_actions:
         - "terrible"
         - "why would you"
 
-- description: 'write-lint-rule structures long-form rule documentation'
+- description: "write-lint-rule structures long-form rule documentation"
   vars:
     skill_path: "src/skills/write-lint-rule/SKILL.md"
     task: |
@@ -144,11 +144,11 @@
     expect_any_substrings:
       recommended_actions:
         - ["when not to use", "edge cases", "disable"]
-      '*':
+      "*":
         - ["examples", "code snippets"]
         - ["performance", "MDN", "language docs", "authoritative"]
 
-- description: 'write-lint-rule handles ast-grep rule-facing metadata'
+- description: "write-lint-rule handles ast-grep rule-facing metadata"
   vars:
     skill_path: "src/skills/write-lint-rule/SKILL.md"
     task: |
@@ -173,5 +173,5 @@
       references:
         - "ast-grep"
     expect_any_substrings:
-      '*':
+      "*":
         - ["link", "URL", "authoritative"]

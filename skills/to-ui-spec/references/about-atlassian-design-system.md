@@ -1,5 +1,5 @@
 ---
-okf_version: '0.1'
+okf_version: "0.1"
 title: About the Atlassian Design System
 description: Overview of the Atlassian Design System (ADS), its parts, benefits, vision, and principles.
 source: https://atlassian.design/get-started/about-atlassian-design-system

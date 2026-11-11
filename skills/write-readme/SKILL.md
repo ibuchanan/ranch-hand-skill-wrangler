@@ -78,11 +78,11 @@ For apps and examples, assume readers want to get the project running before the
 
 Use these as review heuristics, not hard limits:
 
-| Size | Guidance |
-|------|----------|
-| Under 100 lines or about 1,200 words | Usually README-sized. Table of contents optional. |
-| 100-200 lines, about 1,200-2,500 words, or more than 10 major sections | Review for scope creep; move contributor-loop details into `DEVELOPMENT.md` and secondary workflows or long explanations into dedicated docs. |
-| Over 200 lines, over 2,500 words, or over 15 major sections | Strong signal that the README is becoming a documentation set; keep the front door and create or link `DEVELOPMENT.md` and `docs/` as appropriate. |
+| Size                                                                   | Guidance                                                                                                                                           |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Under 100 lines or about 1,200 words                                   | Usually README-sized. Table of contents optional.                                                                                                  |
+| 100-200 lines, about 1,200-2,500 words, or more than 10 major sections | Review for scope creep; move contributor-loop details into `DEVELOPMENT.md` and secondary workflows or long explanations into dedicated docs.      |
+| Over 200 lines, over 2,500 words, or over 15 major sections            | Strong signal that the README is becoming a documentation set; keep the front door and create or link `DEVELOPMENT.md` and `docs/` as appropriate. |
 
 Load `references/readmes-and-diataxis.txt` for detailed section-level split rules, the README/`DEVELOPMENT.md` boundary, and Diátaxis routing.
 

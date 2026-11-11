@@ -12,12 +12,12 @@ As projects evolve and grow, so should the according README file. READMEs should
 
 ## README best practices
 
-* Write your README in an approachable, friendly voice.
-* Use strong verbs to describe your project, such as "instruct," "discover," or "build."
-* Be succinct. READMEs can be long, but that doesn't mean users need to read pages to understand why they should be interested in your project.
-* Avoid the passive voice.
-* Focus on why users would want to interact with your project, not just what your project can do.
-* Use all caps to name your file. To make it easier to discover, open source projects name this file in all caps: README.md.
+- Write your README in an approachable, friendly voice.
+- Use strong verbs to describe your project, such as "instruct," "discover," or "build."
+- Be succinct. READMEs can be long, but that doesn't mean users need to read pages to understand why they should be interested in your project.
+- Avoid the passive voice.
+- Focus on why users would want to interact with your project, not just what your project can do.
+- Use all caps to name your file. To make it easier to discover, open source projects name this file in all caps: README.md.
 
 ## Content of the README template guide
 
@@ -35,8 +35,8 @@ Badges highlight important information, such as status indicators, health checks
 
 The project name should be prominent in the README and easy for users to identify. A project name is usually included as an H1 heading. You may also want to consider adding the following to help identify the project:
 
-* Project URLs
-* Names of project owners
+- Project URLs
+- Names of project owners
 
 _Note: Consider the stage your project is at and how much information is required in your README. Names associated with the project may be better located in a separate contact document, such as an Our Team document. [View The Good Docs' Our Team template and guide](https://gitlab.com/tgdp/templates/-/tree/main/our-team)_.
 
@@ -80,11 +80,11 @@ Example: This project is intended for software developers, technical writers, an
 
 List any prerequisites a user needs to interact with your project. You may want to consider including descriptions on why the prerequisites you list are required for your project to provide context and awareness for your users. Include relevant links to installation instructions or resources. Examples of project dependencies include:
 
-* Familiarity with an application
-* Software and tools
-* Environments
-* Authentication and authorization information
-* Guides or informative documents
+- Familiarity with an application
+- Software and tools
+- Environments
+- Authentication and authorization information
+- Guides or informative documents
 
 ### About the "Instructions for using project" section
 
@@ -118,25 +118,25 @@ _Note: Consider the stage your project is at. While most contributing guidelines
 
 Provide additional documentation for users by including links and brief descriptions. Examples of additional documentation include:
 
-* Project website
-* Twitter handles of project/project owners
-* Relevant examples
-* Next steps
-* Features planned
-* Known bugs
-* Documentation files
-* Sub-READMEs
-* Help commands
+- Project website
+- Twitter handles of project/project owners
+- Relevant examples
+- Next steps
+- Features planned
+- Known bugs
+- Documentation files
+- Sub-READMEs
+- Help commands
 
 ### About the "How to get help" section
 
 Provide guidance for users seeking assistance by including links and brief descriptions. Examples of help resources include:
 
-* Google group/mailing list
-* Email addresses
-* IRC, Slack, or Discord channels
-* Bug trackers
-* Stack Overflow
+- Google group/mailing list
+- Email addresses
+- IRC, Slack, or Discord channels
+- Bug trackers
+- Stack Overflow
 
 ### About the "Terms of use" section
 

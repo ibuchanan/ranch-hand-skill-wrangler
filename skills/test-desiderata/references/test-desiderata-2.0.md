@@ -1,14 +1,14 @@
 # Test Desiderata 2.0
 
-**By Emily Bache** | *December 8, 2025*
+**By Emily Bache** | _December 8, 2025_
 
 Kent Beck is one of the original authors of [JUnit](https://junit.org/),
-an open source tool that kick-started a huge shift in programmer behaviour 
-that I and others have found immensely valuable. 
-In 2019 he published his “[Test Desiderata](https://testdesiderata.com/)” 
-with advice about the properties he values in tests. 
-I have found this list useful, 
-but at the same time confusing and incomplete. 
+an open source tool that kick-started a huge shift in programmer behaviour
+that I and others have found immensely valuable.
+In 2019 he published his “[Test Desiderata](https://testdesiderata.com/)”
+with advice about the properties he values in tests.
+I have found this list useful,
+but at the same time confusing and incomplete.
 In this post I’m going to propose an update – Test Desiderata 2.0.
 
 ## Programmer Tests
@@ -40,30 +40,34 @@ A note on Inspiring – my view is that whether your tests inspire confidence de
 I believe that all of Beck’s 9 other desiderata are useful for assessing individual test cases. I would also include additional desiderata that I found other authors have written about. In the sections below I will go through each of the four macro test suite properties and suggest the main properties of individual tests which support them. Of course some of these support more than one, but I have aimed to allocate each to the one they support most clearly. I have also changed the names of some of Beck’s desiderata where I felt either I or other authors could describe them more clearly. (See below for links to additional authors).
 
 ## Test Desiderata that lead to “Predict Success in Production”
-* Sensitive to Behaviour (Beck’s “Behavioral”)
-* Sensitive to Execution Qualities such as performance
+
+- Sensitive to Behaviour (Beck’s “Behavioral”)
+- Sensitive to Execution Qualities such as performance
 
 ## Test Desiderata that lead to “Fast to get Feedback”
-* Minimal data
-* Run in any Order (Beck’s “Isolated”)
-* Run in Parallel
+
+- Minimal data
+- Run in any Order (Beck’s “Isolated”)
+- Run in Parallel
 
 ## Test Desiderata that lead to “Minimize Total Cost of Ownership”
-* Automated (Beck)
-* Deterministic (Beck)
-* Diagnosable (Bazuzi, Beck’s “Specific”)
-* Easy to Read (Beck’s “Readable”)
-* Easy to Update
-* Easy to Write (Beck’s “Writeable”)
-* Insensitive to Code Structure (Beck’s “Structure Insensitive”)
+
+- Automated (Beck)
+- Deterministic (Beck)
+- Diagnosable (Bazuzi, Beck’s “Specific”)
+- Easy to Read (Beck’s “Readable”)
+- Easy to Update
+- Easy to Write (Beck’s “Writeable”)
+- Insensitive to Code Structure (Beck’s “Structure Insensitive”)
 
 ## Test Desiderata the lead to “Support Ongoing Code Design Changes”
-* Composable (Beck)
-* Documents Intent (Shore)
-* Durable, remains valuable throughout the product lifetime (Cunningham)
-* Necessary, Guide Development Choices (Farley)
-* Organized, easy to locate corresponding test and code (Bazuzi, Rainsberger)
-* Positive Design Pressure
+
+- Composable (Beck)
+- Documents Intent (Shore)
+- Durable, remains valuable throughout the product lifetime (Cunningham)
+- Necessary, Guide Development Choices (Farley)
+- Organized, easy to locate corresponding test and code (Bazuzi, Rainsberger)
+- Positive Design Pressure
 
 ```mermaid
 graph TD
@@ -111,33 +115,35 @@ graph TD
 ```
 
 ## Influences and Credits
+
 In coming up with my list I have been inspired by many different authors. In addition to Beck’s desiderata and my own list “Principles for Agile Test Automation“, these are the sources I have studied in this process:
 
-* Arlo Belshee “What makes a good test suite?”
-* Jay Bazuzi “What makes a great test?”
-* Lisa Crispin “What makes a good test suite?“
-* Ward Cunningham “What makes a good test suite?“
-* Kent C. Dodds “How to know what to test“
-* Urs Enzler (private communication)
-* Markus Gaertner “What makes a good test suite?“
-* Corey Haines “What makes a good test suite?“
-* Elisabeth Hendrickson “What makes a good test suite?“
-* Llewellyn Falco “What makes a good test suite?“
-* David Farley “Properties of Good Automated Tests“
-* Michael Feathers “Working Effectively with Legacy Code” book from 2004, specifically the chapter “What is unit testing?”
-* Steve Freeman “What makes a good test suite?“
-* Kevlin Henney “Program with GUTs” from “97 things every Java Programmer Should Know”
-* Jim Humelsine “Attributes of Effective Unit Tests“
-* Ron Jeffries “What makes a good test suite?“
-* Vladimir Khorikov “4 pillars of a good unit test” from his book “Unit Testing Principles, Practices and Patterns”
-* Lasse Koskela “Effective Unit Testing” book, chapter 2
-* Roy Osherove “Art of Unit Testing” book, table 10.1
-* Ottinger & Schuchert “FIRST properties of unit tests“
-* J. B. Rainsberger “What makes a good test suite?“
-* James Shore “What Does a Good Test Suite Look Like?“
-* Milan Todorov “About them automated tests“
+- Arlo Belshee “What makes a good test suite?”
+- Jay Bazuzi “What makes a great test?”
+- Lisa Crispin “What makes a good test suite?“
+- Ward Cunningham “What makes a good test suite?“
+- Kent C. Dodds “How to know what to test“
+- Urs Enzler (private communication)
+- Markus Gaertner “What makes a good test suite?“
+- Corey Haines “What makes a good test suite?“
+- Elisabeth Hendrickson “What makes a good test suite?“
+- Llewellyn Falco “What makes a good test suite?“
+- David Farley “Properties of Good Automated Tests“
+- Michael Feathers “Working Effectively with Legacy Code” book from 2004, specifically the chapter “What is unit testing?”
+- Steve Freeman “What makes a good test suite?“
+- Kevlin Henney “Program with GUTs” from “97 things every Java Programmer Should Know”
+- Jim Humelsine “Attributes of Effective Unit Tests“
+- Ron Jeffries “What makes a good test suite?“
+- Vladimir Khorikov “4 pillars of a good unit test” from his book “Unit Testing Principles, Practices and Patterns”
+- Lasse Koskela “Effective Unit Testing” book, chapter 2
+- Roy Osherove “Art of Unit Testing” book, table 10.1
+- Ottinger & Schuchert “FIRST properties of unit tests“
+- J. B. Rainsberger “What makes a good test suite?“
+- James Shore “What Does a Good Test Suite Look Like?“
+- Milan Todorov “About them automated tests“
 
 ## Research Method
+
 I studied as many lists of good test properties as I could find, trying to understand where they overlap and where they differ. I began with Beck’s 12 desiderata as columns in a table, with rows for each other author’s list. I tried to map each item onto one or more of Beck’s properties, and if I failed, put them in a new ‘desiderata’ column at the end. I wanted to see if any desiderata were rarely mentioned, and what additional ones there were. I also wanted to see if other people had better names for some of these desiderata.
 
 I started with lists I knew from people like Farley and Khorikov, and added ones others people suggested to me when I asked on social media. Not all of these people are answering the same question as Beck, and I have undoubtedly misunderstood some of them. Almost all these lists are referring to unit tests written with a framework like JUnit. Most do not mention macro properties of all the tests a programmer has in their suite.
@@ -147,18 +153,20 @@ I have used my own judgement in creating a new list of test desiderata, influenc
 Specific Desiderata Explanations
 Many of the new desiderata I am proposing can be directly traced back to authors I have studied, although I have invented shorter names for some of them. This is a summary of the additional desiderata:
 
-* **Sensitive to Execution Qualities** – Tests should not only be sensitive to functional behaviour changes but also changes in performance and other non-functional execution qualities in the system under test. Beck may have intended that ‘behaviour’ includes these qualities but I thought it was better to be explicit.
-* **Minimal Data** – less test data means faster test execution. It also improves test readability and updatability which are related to minimizing costs.
-* **Easy to Update** – When the system under test changes and the test case becomes out of date, it should be easy to update it to match the new requirements.
-* **Positive Design Pressure** – this is an effect I observe in Test Driven Development, where writing the test pushes the developer towards a better design – clearer APIs, better encapsulation, smaller units.
-* **Run in Parallel** – Run a test in parallel with other tests, or other copies of itself, without that influencing the result. This is a higher bar than being able to run your tests in any order.
+- **Sensitive to Execution Qualities** – Tests should not only be sensitive to functional behaviour changes but also changes in performance and other non-functional execution qualities in the system under test. Beck may have intended that ‘behaviour’ includes these qualities but I thought it was better to be explicit.
+- **Minimal Data** – less test data means faster test execution. It also improves test readability and updatability which are related to minimizing costs.
+- **Easy to Update** – When the system under test changes and the test case becomes out of date, it should be easy to update it to match the new requirements.
+- **Positive Design Pressure** – this is an effect I observe in Test Driven Development, where writing the test pushes the developer towards a better design – clearer APIs, better encapsulation, smaller units.
+- **Run in Parallel** – Run a test in parallel with other tests, or other copies of itself, without that influencing the result. This is a higher bar than being able to run your tests in any order.
 
 ## How to use this Test Desiderata 2.0
+
 I have similar goals to Beck in that I want to help developers to write better tests. I hope to follow up this article with some more specific analysis of particular kinds of tests.
 
 ## Updates to the model
+
 This model is a work in progress and after I hit publish I realized I wanted to change a couple of things.
 
 2025-12-09 – Added ‘Run in parallel’ and moved ‘Insensitive to code structure’ from ‘support ongoing code design changes’ to ‘Minimize cost of ownership’.
 
-*Note: This model is a work in progress by Emily Bache (last updated Dec 2025).*
+_Note: This model is a work in progress by Emily Bache (last updated Dec 2025)._

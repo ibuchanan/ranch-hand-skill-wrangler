@@ -1,16 +1,16 @@
 # Die Kunst des README
 
-*Dieser Artikel wurde aus dem [Englischen](README.md) übersetzt.*
+_Dieser Artikel wurde aus dem [Englischen](README.md) übersetzt._
 
-*Dieser Artikel kann auch auf [Chinesisch](README-zh.md), 
+_Dieser Artikel kann auch auf [Chinesisch](README-zh.md),
 [Brasilianisches Portugiesisch](README-pt-BR.md),
-[Spanisch](README-es-ES.md) und [Französisch](README-fr.md) gelesen werden.*
+[Spanisch](README-es-ES.md) und [Französisch](README-fr.md) gelesen werden._
 
 ## Etymologie
 
 Woher stammt der Begriff "README"?
 
-Die Bezeichnung geht *mindestens* zurück auf die 70er Jahre
+Die Bezeichnung geht _mindestens_ zurück auf die 70er Jahre
 [und den PDP-10](http://pdp-10.trailing-edge.com/decuslib10-04/01/43,50322/read.me.html),
 auch wenn es sogar noch weiter zurückliegen könnte, zu den Tagen, als
 informative Papiernotizen auf einen Stapel Lochkarten gestapelt wurden
@@ -18,9 +18,9 @@ mit „LIES MICH!” bekritzelt, um ihren Zweck zu beschreiben.
 
 Ein Leser<sup>[1](#footnote-1)</sup> schlug vor, dass der Title README eine
 humorvolle Anspielung auf
-*Alice im Wunderland* von Lewis Caroll seien könnte, in der es
-einen Trank und einen Kuchen mit der Bezeichung *"DRINK ME"* beziehungsweise
-*"EAT ME"* gibt.
+_Alice im Wunderland_ von Lewis Caroll seien könnte, in der es
+einen Trank und einen Kuchen mit der Bezeichung _"DRINK ME"_ beziehungsweise
+_"EAT ME"_ gibt.
 
 Das Muster, das README komplett in Großbuchstaben erscheint, ist eine
 konsistente Facette durch die Geschichte. Nicht nur dank der visuellen
@@ -29,8 +29,8 @@ UNIX-Systeme Großbuchstaben vor Kleinbuchstaben sortieren würden, was die
 README bequemerweise vor den Rest des Ordnerinhalts
 platzierte<sup>[2](#footnote-2)</sup>.
 
-Die Absicht ist klar: *"Dies ist wichtige Information für den Nutzer, die
-gelesen sollte, bevor weitergemacht wird."* Lasst uns zusammen erkunden,
+Die Absicht ist klar: _"Dies ist wichtige Information für den Nutzer, die
+gelesen sollte, bevor weitergemacht wird."_ Lasst uns zusammen erkunden,
 was "wichtige Informationen" in der heutigen Moderne ausmacht.
 
 ## Für Ersteller, für Konsumierende
@@ -53,7 +53,7 @@ Lektionen sich genauso gut auf andere Programmierumgebungen anwenden lassen.
 ## Viele Module: einige gut, andere schlecht
 
 Das Node.js-Ökosystem basiert auf seinen Modulen. [npm](https://npmjs.org) ist
-die Magie dahinter, die es alles *vorantreibt*. Innerhalb einer Woche werten
+die Magie dahinter, die es alles _vorantreibt_. Innerhalb einer Woche werten
 Node.js-Entwickler Dutzende Module aus, ob sie sie für ihre Projekte nutzen
 sollen. Damit wird täglich eine Menge Macht freigesetzt, die nur darauf wartet
 genutzt zu werden, indem `npm install` geschrieben wird.
@@ -92,7 +92,7 @@ kleineren Lehnsgütern abgesehen sind es die Einzweck-Gutsherren, die aufgrund
 ihrer schieren Anzahl das Node.js-Königreich beherrschen.
 
 Diese Situation hat eine natürliche Konsequenz: Es kann schwer sein,
-*hochwertige* Module zu finden, die genau das machen, was du willst.
+_hochwertige_ Module zu finden, die genau das machen, was du willst.
 
 **Das ist in Ordnung**. Wirklich. Eine niedrige Eintrittsbarriere und das
 Auffindbarkeits-Problem sind unendlich besser als ein Kulturproblem, bei dem
@@ -110,7 +110,7 @@ Einige erfahrene Node.js-Entwickler haben sich zusammengetan, um eine
 [kuratierte Liste](https://github.com/sindresorhus/awesome-nodejs) hochwertiger
 Module zu erstellen.
 Entwickler nutzen ihre langjährige Erfahrung beim Untersuchen von Hunderten
-verschiedener Module, um mit Neulingen die *crème de la crème* zu teilen:
+verschiedener Module, um mit Neulingen die _crème de la crème_ zu teilen:
 die besten Module in jeder Kategorie.
 Dies kann auch in Form von RSS-Feeds und Mailinglisten geschehen, die neue
 Module vorstellen, die von vertrauenswürdigen Mitgliedern der Community als
@@ -147,7 +147,7 @@ Deine Aufgabe ist es,
 3. zu zeigen, wie es genutzt wird
 4. alle weiteren relevante Details aufzuzählen
 
-Dies ist *deine* Aufgabe. Es liegt an den Modulersteller zu beweisen, dass
+Dies ist _deine_ Aufgabe. Es liegt an den Modulersteller zu beweisen, dass
 ihre Arbeit ein glänzender Edelstein im Meer von schludrigen Modulen ist.
 Da so viele Entwickleraugen zuerst die README finden werden, ist Qualität hier
 dein öffentlichkeitswirksames Maß deiner Arbeit.
@@ -195,7 +195,7 @@ Die Perl-Mönche haben hierzu eine Weisheit zu teilen:
 >
 > Zur Erinnerung: Die Dokumentation, nicht der Quellcode, bestimmt darüber,
 > was ein Modul macht.
--- [Ken Williams](http://mathforum.org/ken/perl_modules.html#document)
+> -- [Ken Williams](http://mathforum.org/ken/perl_modules.html#document)
 
 ### Schlüsselelemente
 
@@ -210,12 +210,12 @@ führt mich zu
 [`collide-2d-aabb-aabb`](https://github.com/noffle/collide-2d-aabb-aabb). Ich
 beginne damit, es von oben nach unten zu durchforsten:
 
-1. *Name* -- am besten selbsterklärend. `collide-2d-aabb-aabb` klingt
+1. _Name_ -- am besten selbsterklärend. `collide-2d-aabb-aabb` klingt
    vielversprechend, auch wenn es annimmt, dass ich weiß, was "aabb" ist. Wenn
    der Name zu vage oder unbezogen klingt, kann das ein Signal sein, woanders
    weiterzusuchen.
 
-2. *Einzeiler* -- ein Einzeiler zur Beschreibung des Moduls kann nützlich sein,
+2. _Einzeiler_ -- ein Einzeiler zur Beschreibung des Moduls kann nützlich sein,
    um eine Idee davon zu bekommen, was das Modul in etwa macht.
    `collide-2d-aabb-aabb` sagt, dass es
 
@@ -225,14 +225,14 @@ beginne damit, es von oben nach unten zu durchforsten:
    Fantastisch: es definiert AABB und was das Modul macht. Jetzt zum Abschätzen,
    wie gut es in meinen Code passen wird:
 
-3. *Benutzung* -- anstatt sich direkt in die API-Dokumentation zu vertiefen,
+3. _Benutzung_ -- anstatt sich direkt in die API-Dokumentation zu vertiefen,
    wäre es toll zu sehen, wie das Modul in Aktion aussieht. Ich kann schnell
    bestimmen, ob das Beispiel-JavaScript den gewünschtem Stil und Problem
    entspricht. Die Leute haben viele Meinungen dazu, wie Dinge wie
    Promises/Callbacks und ES6 aussehen sollten. Falls es den Vorstellungen
    entspricht, dann kann ich mit mehr Details fortfahren.
 
-4. *API* -- der Name, die Beschreibung und die Benutzung des Moduls klingen
+4. _API_ -- der Name, die Beschreibung und die Benutzung des Moduls klingen
    allesamt vielversprechend für mich. Ich bin an dieser Stelle sehr dazu
    geneigt, das Modul zu benutzen. Ich muss nur noch das API überfliegen, um zu
    sehen, ob es genau das macht, was ich brauche und werde es dann leicht in
@@ -241,7 +241,7 @@ beginne damit, es von oben nach unten zu durchforsten:
    im Detail beschreiben. Typen sollten einbezogen werden, wenn sie nicht
    offensichtlich sind. Warnungen sollten klar gemacht werden.
 
-5. *Installation* -- wenn ich bis hierhin gelesen habe, bin ich bereit, dass
+5. _Installation_ -- wenn ich bis hierhin gelesen habe, bin ich bereit, dass
    Modul zu installieren. Falls die Installationsbeschreibung vom Standard
    abweicht, sollte es hier stehen, selbst wenn es nur ein reguläres
    `npm install` ist, würde ich das gerne erwähnt sehen. Ständig fangen neue
@@ -249,7 +249,7 @@ beginne damit, es von oben nach unten zu durchforsten:
    Installationsbefehl ihnen die Ressourcen an die Hand gibt, um herauszufinden,
    wie Node.js-Module funktionieren.
 
-6. *Lizenz* -- viele Module platzieren dies ganz am Ende, aber es könnte weiter
+6. _Lizenz_ -- viele Module platzieren dies ganz am Ende, aber es könnte weiter
    oben besser aufgehoben sein; du wirst ein Modul wohl sehr schnell
    ausschließen, wenn die Lizenz mit deiner Arbeit unkompatibel ist. Generell
    tendiere ich zu MIT/BSD/X11/ISC-Varianten. Falls du eine non-permissive
@@ -273,7 +273,7 @@ Daher ist es für eine README vorteilhaft, folgendes zu besitzen:
 1. ein vorhersehbares Format
 2. das Vorhandensein bestimmter Schlüsselelemente
 
-Du musst nicht *dieses* Format nutzen, aber versuche konsistent zu sein, um
+Du musst nicht _dieses_ Format nutzen, aber versuche konsistent zu sein, um
 deinen Nutzern wertvolle Runden der Erkenntnis zu ersparen.
 
 Die hier gewählte Reihenfolge wird auch liebevoll als "Wahrnehmungstrichter"
@@ -336,7 +336,7 @@ README zu erhöhen und dessen Nützlichkeit für andere zu maximieren:
    anderen Ökosystemen beruht. Die Funktion von
    [`bisecting-between`](https://github.com/noffle/bisecting-between) ist nicht
    jedem sofort klar anhand des Namens, so das es einen ausführlichen Abschnitt
-   *Hintergrund* hat, um die großen Konzepte zu definieren und zu verlinken,
+   _Hintergrund_ hat, um die großen Konzepte zu definieren und zu verlinken,
    sowie die Abstraktionen zu erklären, die jemand verstehen muss, um es zu
    benutzen. Dies ist auch ein toller Platz, um die Motivation hinter dem
    Modul zu erklären, falls ähnliche Module bereits auf npm existieren.
@@ -381,22 +381,22 @@ README zu erhöhen und dessen Nützlichkeit für andere zu maximieren:
    c. für `opts` Objekt-Parameter, alle akzeptierten Schlüssel-Wert-Paare
 
    d. schrecke nicht davor zurück, ein winziges Beispiel der Benutzung einer
-      API-Funktion zu geben, sofern es nicht offensichtlich oder im Abschnitt
-      **Benutzung** behandlet wurde.
-      Dies kann aber auch ein starker Hinweis darauf sein, dass die Funktion zu
-      komplex ist und refactort, in kleinere Funktionen aufgebrochen oder
-      komplett entfernt werden muss
+   API-Funktion zu geben, sofern es nicht offensichtlich oder im Abschnitt
+   **Benutzung** behandlet wurde.
+   Dies kann aber auch ein starker Hinweis darauf sein, dass die Funktion zu
+   komplex ist und refactort, in kleinere Funktionen aufgebrochen oder
+   komplett entfernt werden muss
 
    e. verlinke spezielle Terminologie! In Markdown kannst du
-      [Fußnoten](https://daringfireball.net/projects/markdown/syntax#link) am
-      Ende deines Dokuments einfügen, so dass das erneute Verweisen von ihnen
-      sehr billig ist. Einige meiner persönlichen Präferenzen hinsichtlich
-      API-Formatierung lassen sich
-      [hier](https://github.com/noffle/common-readme/blob/master/api_formatting.md)
-      finden
+   [Fußnoten](https://daringfireball.net/projects/markdown/syntax#link) am
+   Ende deines Dokuments einfügen, so dass das erneute Verweisen von ihnen
+   sehr billig ist. Einige meiner persönlichen Präferenzen hinsichtlich
+   API-Formatierung lassen sich
+   [hier](https://github.com/noffle/common-readme/blob/master/api_formatting.md)
+   finden
 
 7. Falls dein Modul sich aus einer Sammlung zustandsloser Funktionen
-   zusammensetzt, kann der Abschnitt **Benutzung** als 
+   zusammensetzt, kann der Abschnitt **Benutzung** als
    [Node REPL session](https://github.com/noffle/bisecting-between#example) von
    Funktionsaufrufen und -ergebnissen vielleicht den Gebrauch klarer ausdrücken
    als das Ausführen einer Datei.
@@ -416,7 +416,7 @@ README zu erhöhen und dessen Nützlichkeit für andere zu maximieren:
     Anforderungen ändern sich über die Zeit, aber anstatt Annahmen von
     vornherein in das API deiner Module zu packen, hebe sie eine
     Abstraktionsebene höher: dem Modul selber. Sofern sich die Änderungen
-    *tatsächlich* ändern und 'mach-eine-konkrete-Sache' nicht länger Sinn
+    _tatsächlich_ ändern und 'mach-eine-konkrete-Sache' nicht länger Sinn
     ergibt, erstelle ein neues Modul, dass die Aufgabe erledigt. Das
     'mach-eine-konkrete-Sache'-Modul bleibt weiterhin gültig und ein wertvolles
     Modell für das npm-Ökosystem, und deine Kurskorrektur kostet dich nichts
@@ -425,10 +425,10 @@ README zu erhöhen und dessen Nützlichkeit für andere zu maximieren:
 11. Schlussendlich, erinnere dich bitte, dass deine Versionskontroll-Repository
     und die README darin dein [repository host](https://github.com) überleben
     wird und ebenso alles, worauf du einen Link setzt -- insbesondere Bilder --
-    so *inkludiere* alles, was wesentlich ist für künftige Nutzer, um deine
+    so _inkludiere_ alles, was wesentlich ist für künftige Nutzer, um deine
     Arbeit zu verstehen.
 
-## Bonus: *common-readme*
+## Bonus: _common-readme_
 
 Nicht zufälligerweise wird das vorgestellte Format auch von
 [**common-readme**](https://github.com/noffle/common-readme) verwendet, einer
@@ -554,7 +554,7 @@ des README ins Deutsche! Die folgenden Nutzer haben auch Beiträge eingebracht:
 
 Dank an [@Manfred Madelaine](https://github.com/Manfred-Madelaine-pro) und
 [@Ruben Madelaine](https://github.com/Ruben-Madelaine)
-für das Übersetzen der Kunst des README ins Französisch! 
+für das Übersetzen der Kunst des README ins Französisch!
 
 Abschließend dank an alle für ihr Feedback! Bitte teilt eure Kommentare
 [als issue](https://github.com/noffle/art-of-readme/issues)!

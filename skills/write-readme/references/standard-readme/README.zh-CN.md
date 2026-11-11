@@ -13,14 +13,14 @@ README 文件是人们通常最先看到的第一个东西。它应该告诉人�
 3. 一个创建标准 README 的[生成器](https://github.com/RichardLitt/generator-standard-readme)。
 4. 一个指向该规范的[徽章](#徽章)。
 5. [标准 README 的实例](example-readmes/) - 比如你正在读的这个文件。
-标准 Readme 是为了开源组件设计的。尽管它的[背景](#背景)是为了服务于 Node 和 npm 项目, 它同时也可以应用到其他编程语言和包管理器中去。
+   标准 Readme 是为了开源组件设计的。尽管它的[背景](#背景)是为了服务于 Node 和 npm 项目, 它同时也可以应用到其他编程语言和包管理器中去。
 
 ## 内容列表
 
 - [背景](#背景)
 - [安装](#安装)
 - [使用说明](#使用说明)
-	- [生成器](#生成器)
+  - [生成器](#生成器)
 - [徽章](#徽章)
 - [示例](#示例)
 - [相关仓库](#相关仓库)
@@ -73,7 +73,8 @@ $ standard-readme-spec
 有一个全局的可执行文件来运行包里的生成器，生成器的别名叫 `standard-readme`。
 
 ## 徽章
-如果你的项目遵循 Standard-Readme 而且项目位于 Github 上，非常希望你能把这个徽章加入你的项目。它可以更多的人访问到这个项目，而且采纳 Stand-README。 加入徽章**并非强制的**。 
+
+如果你的项目遵循 Standard-Readme 而且项目位于 Github 上，非常希望你能把这个徽章加入你的项目。它可以更多的人访问到这个项目，而且采纳 Stand-README。 加入徽章**并非强制的**。
 
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 
@@ -100,14 +101,12 @@ $ standard-readme-spec
 
 非常欢迎你的加入！[提一个 Issue](https://github.com/RichardLitt/standard-readme/issues/new) 或者提交一个 Pull Request。
 
-
 标准 Readme 遵循 [Contributor Covenant](http://contributor-covenant.org/version/1/3/0/) 行为规范。
 
 ### 贡献者
 
 感谢以下参与项目的人：
 <a href="graphs/contributors"><img src="https://opencollective.com/standard-readme/contributors.svg?width=890&button=false" /></a>
-
 
 ## 使用许可
 

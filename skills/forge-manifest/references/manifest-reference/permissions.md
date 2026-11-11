@@ -1,5 +1,5 @@
 ---
-okf_version: '0.2.0'
+okf_version: "0.2.0"
 type: Web Scrape
 title: "Forge Manifest Reference — Permissions"
 description: "The permissions.* section common to every Forge app: OAuth scopes, content/script CSP sources, and external egress (fetch, fonts, styles, frames, images, media, scripts)."
@@ -7,11 +7,11 @@ sources:
   - id: manifest-reference-permissions
     resource: "https://developer.atlassian.com/platform/forge/manifest-reference/permissions/"
     title: "Permissions"
-    last_modified: '2026-07-29'
+    last_modified: "2026-07-29"
     author: "org:Atlassian"
 generated:
   by: agent:claude
-  at: '2026-07-29T00:00:00Z'
+  at: "2026-07-29T00:00:00Z"
 ---
 
 # Permissions
@@ -71,13 +71,13 @@ permissions:
       - "unsafe-hashes"
 ```
 
-| Source | Description |
-|--------|-------------|
-| `unsafe-inline` | Allows inline `<script>` elements, `javascript:` URLs, inline event handlers |
-| `unsafe-hashes` | Allows specific inline event handlers |
-| `unsafe-eval` | Allows `eval()` and similar code-generation methods |
-| `blob:` | Allows `blob:` URIs as content source |
-| `<sha-algorithm>-<base64-value>` | Allows specific scripts matching hash (sha256, sha384, sha512) |
+| Source                           | Description                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------- |
+| `unsafe-inline`                  | Allows inline `<script>` elements, `javascript:` URLs, inline event handlers |
+| `unsafe-hashes`                  | Allows specific inline event handlers                                        |
+| `unsafe-eval`                    | Allows `eval()` and similar code-generation methods                          |
+| `blob:`                          | Allows `blob:` URIs as content source                                        |
+| `<sha-algorithm>-<base64-value>` | Allows specific scripts matching hash (sha256, sha384, sha512)               |
 
 ### Styles
 
@@ -90,8 +90,8 @@ permissions:
       - "unsafe-inline"
 ```
 
-| Source | Description |
-|--------|-------------|
+| Source          | Description                                       |
+| --------------- | ------------------------------------------------- |
 | `unsafe-inline` | Allows inline resources and inline event handlers |
 
 ## External Permissions
@@ -102,9 +102,9 @@ Declares external resources accessible to Forge UI apps and external domains For
 
 ### Configuration properties
 
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `external.configurable.enabled` | `boolean` | No | Enables customer-managed egress capability (immutable once deployed to production). |
+| Property                        | Type      | Required | Description                                                                         |
+| ------------------------------- | --------- | -------- | ----------------------------------------------------------------------------------- |
+| `external.configurable.enabled` | `boolean` | No       | Enables customer-managed egress capability (immutable once deployed to production). |
 
 ### EgressPermission type
 
@@ -118,11 +118,11 @@ permissions:
           inScopeEUD: false
 ```
 
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `address` | `string` | Yes | Target address for egress (following valid domain formats). |
-| `category` | `enum` | No | Only `analytics` supported (pre-approved domains only); defaults `inScopeEUD` to `true`. |
-| `inScopeEUD` | `boolean` | No | Indicates in-scope End-User Data egressing for analytics; defaults `true`; if `true`, app is ineligible for "Runs on Atlassian." |
+| Property     | Type      | Required | Description                                                                                                                      |
+| ------------ | --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `address`    | `string`  | Yes      | Target address for egress (following valid domain formats).                                                                      |
+| `category`   | `enum`    | No       | Only `analytics` supported (pre-approved domains only); defaults `inScopeEUD` to `true`.                                         |
+| `inScopeEUD` | `boolean` | No       | Indicates in-scope End-User Data egressing for analytics; defaults `true`; if `true`, app is ineligible for "Runs on Atlassian." |
 
 ### Valid domain formats
 

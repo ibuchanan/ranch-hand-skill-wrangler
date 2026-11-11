@@ -27,8 +27,8 @@ rule:
   pattern: await $_
   inside:
     any:
-    - kind: for_in_statement
-    - kind: while_statement
+      - kind: for_in_statement
+      - kind: while_statement
 
 # Other linting related fields
 message: Don't use await inside of loops
@@ -146,15 +146,15 @@ Rules can be applied to only certain files in a codebase with `files`. `files` s
 
 ```yaml
 files:
-- "tests/**"
-- "integration_tests/test.py"
+  - "tests/**"
+  - "integration_tests/test.py"
 ```
 
 Similarly, you can use `ignores` to ignore applying a rule to certain files. `ignores` supports a list of glob patterns:
 
 ```yaml
 ignores:
-- "tests/config/**"
+  - "tests/config/**"
 ```
 
 `ignores` and `files` can be used together. `ignores` will be tested before `files`. See [reference](https://astgrep.com/reference/yaml#ignores) for more details.
@@ -180,14 +180,14 @@ The label config object contains two fields: the required `style` and the option
 
 Note, a `label` meta-variable must have a corresponding AST node in the matched code because highlighting requires a range in the code for label. That is, the **label meta-variables must be defined in `rule` or `constraints`**. Meta-variables in `transform` cannot be used in `labels` as they are not part of the matched AST node.
 
-* * *
+---
 
 Let's see an example. Suppose we have a [rule](https://astgrep.com/playground#eyJtb2RlIjoiQ29uZmlnIiwibGFuZyI6ImphdmFzY3JpcHQiLCJxdWVyeSI6IiIsInJld3JpdGUiOiIiLCJzdHJpY3RuZXNzIjoic21hcnQiLCJzZWxlY3RvciI6IiIsImNvbmZpZyI6InJ1bGU6XG4gIHBhdHRlcm46XG4gICAgY29udGV4dDogJ2NsYXNzIEggeyAkTUVUSE9EKCkgeyAkJCQgfSB9J1xuICAgIHNlbGVjdG9yOiBtZXRob2RfZGVmaW5pdGlvblxuICBpbnNpZGU6XG4gICAgcGF0dGVybjogY2xhc3MgJENMQVNTIHsgJCQkIH1cbiAgICBzdG9wQnk6IGVuZCIsInNvdXJjZSI6ImNsYXNzIE5vdENvbXBvbmVudCB7XG4gICAgbmdPbkluaXQoKSB7fVxufSJ9) that matches method declaration in a class.
 
 ```yaml
 rule:
   pattern:
-    context: 'class H { $METHOD() { $$$ } }'
+    context: "class H { $METHOD() { $$$ } }"
     selector: method_definition
   inside:
     pattern: class $CLASS { $$$ }

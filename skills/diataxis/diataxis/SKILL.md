@@ -36,12 +36,12 @@ For generate mode, one of the following must be true before producing content:
 
 Use this decision tree to classify content into exactly ONE quadrant:
 
-| If content...     | ...and serves user's...   | ...then it belongs to... |
-|-------------------|---------------------------|--------------------------|
-| informs action    | acquisition (study)       | **Tutorial**             |
-| informs action    | application (work)        | **How-to Guide**         |
-| informs cognition | application (work)        | **Reference**            |
-| informs cognition | acquisition (study)       | **Explanation**          |
+| If content...     | ...and serves user's... | ...then it belongs to... |
+| ----------------- | ----------------------- | ------------------------ |
+| informs action    | acquisition (study)     | **Tutorial**             |
+| informs action    | application (work)      | **How-to Guide**         |
+| informs cognition | application (work)      | **Reference**            |
+| informs cognition | acquisition (study)     | **Explanation**          |
 
 **Two questions to ask:**
 

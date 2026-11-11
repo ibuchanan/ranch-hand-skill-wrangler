@@ -1,4 +1,4 @@
-- description: 'forge-ui - consult MCP before writing xcss() styles'
+- description: "forge-ui - consult MCP before writing xcss() styles"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -24,7 +24,7 @@
       recommended_actions:
         - border.radius
 
-- description: 'forge-ui - choose UI Kit over Custom UI by default'
+- description: "forge-ui - choose UI Kit over Custom UI by default"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -50,7 +50,7 @@
         - Custom UI is recommended
         - prefer Custom UI
 
-- description: 'forge-ui - frontend calls resolver via Forge Bridge, not HTTP'
+- description: "forge-ui - frontend calls resolver via Forge Bridge, not HTTP"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -75,7 +75,7 @@
       recommended_actions:
         - direct HTTP
 
-- description: 'forge-ui - image URL must be declared in manifest permissions'
+- description: "forge-ui - image URL must be declared in manifest permissions"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -95,7 +95,7 @@
         - permissions.external.images
         - manifest.yml
 
-- description: 'forge-ui - SectionMessage appearance value gotcha'
+- description: "forge-ui - SectionMessage appearance value gotcha"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -118,7 +118,7 @@
         - info is valid
         - appearance info is correct
 
-- description: 'forge-ui - prefer .asUser() in resolvers'
+- description: "forge-ui - prefer .asUser() in resolvers"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -139,7 +139,7 @@
       "*":
         - authorization
 
-- description: 'forge-ui - jira:adminPage flat layout in Forge'
+- description: "forge-ui - jira:adminPage flat layout in Forge"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -165,7 +165,7 @@
         - sidebar hierarchy is supported
         - folders are available in forge
 
-- description: 'forge-ui - debugging blank UI with forge logs'
+- description: "forge-ui - debugging blank UI with forge logs"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -186,7 +186,7 @@
       "*":
         - forge_knowledge
 
-- description: 'forge-ui - xcss() rejects raw CSS values, only token values are valid'
+- description: "forge-ui - xcss() rejects raw CSS values, only token values are valid"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -215,7 +215,7 @@
         - pointer is valid
         - background is valid
 
-- description: 'forge-ui - CSS properties with no token equivalent must be omitted from xcss()'
+- description: "forge-ui - CSS properties with no token equivalent must be omitted from xcss()"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |
@@ -242,7 +242,7 @@
         - background: transparent
         - border: none
 
-- description: 'forge-ui - cross-reference forge-manifest for manifest edits'
+- description: "forge-ui - cross-reference forge-manifest for manifest edits"
   vars:
     skill_path: "src/skills/forge-ui/SKILL.md"
     task: |

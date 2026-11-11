@@ -11,13 +11,13 @@ The core principle: your rule's human-facing text should prioritize **Clarity**,
 
 ## Quick Reference
 
-| Element | Standard | Example |
-| --- | --- | --- |
-| **Rule ID** | Kebab-case, "no-" prefix for forbidding | `no-eval`, `react-hooks-exhaustive-deps` |
-| **Message** | [Context] + [Problem] + [Alternative] | `Avoid 'forEach' when mapping data. Use 'map' to preserve immutability.` |
-| **Tone** | Objective, imperative, helpful | ✅ `Ensure all async functions…` ❌ `Async functions are supposed to…` |
-| **Length** | Messages: under 120 chars; docs: full rationale | Keep CLI output scannable; full docs in repo/site |
-| **Long Description / Note** | URL reference + philosophy + context | Prefer links to authoritative sources over inline examples |
+| Element                     | Standard                                        | Example                                                                  |
+| --------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------ |
+| **Rule ID**                 | Kebab-case, "no-" prefix for forbidding         | `no-eval`, `react-hooks-exhaustive-deps`                                 |
+| **Message**                 | [Context] + [Problem] + [Alternative]           | `Avoid 'forEach' when mapping data. Use 'map' to preserve immutability.` |
+| **Tone**                    | Objective, imperative, helpful                  | ✅ `Ensure all async functions…` ❌ `Async functions are supposed to…`   |
+| **Length**                  | Messages: under 120 chars; docs: full rationale | Keep CLI output scannable; full docs in repo/site                        |
+| **Long Description / Note** | URL reference + philosophy + context            | Prefer links to authoritative sources over inline examples               |
 
 ## Workflow: Three Layers
 
@@ -49,7 +49,7 @@ The core principle: your rule's human-facing text should prioritize **Clarity**,
 
 ### 2. Rule Message (The Alert Text)
 
-**Goal:** Concisely explain *why* the rule triggered and *how to fix it*.
+**Goal:** Concisely explain _why_ the rule triggered and _how to fix it_.
 
 #### The Message Blueprint: [Context] + [Problem] + [Alternative]
 
@@ -60,11 +60,13 @@ A strong message follows this structure:
 ```
 
 **Weak examples (avoid):**
+
 - `Don't use bad array methods.` — No context, no alternative
 - `forEach is not allowed.` — No explanation of why
 - `Use immutable operations.` — Too vague, no concrete suggestion
 
 **Strong examples:**
+
 - ✅ `Avoid using 'forEach' when mapping data. Use 'map' instead to preserve immutability.`
 - ✅ `The variable "$NAME" is assigned but never read. Consider removing it.`
 - ✅ `Ensure all async functions contain a try/catch block to handle potential errors.`
@@ -109,16 +111,20 @@ The note should be a concise long-form rationale with at least one URL to an aut
 Structure your long-form rule documentation as:
 
 ##### a) **Rule Overview** (1–2 sentences)
+
 Explain exactly what the rule enforces and the philosophy behind it (Performance, Security, Style, Best Practice).
 
 ##### b) **Rationale & Context**
+
 Provide the "why" behind the rule. Link to authoritative sources where possible:
+
 - **Security rules:** Link to OWASP, CWE, or security best practices
 - **Performance rules:** Link to performance benchmarks or platform documentation
 - **Style rules:** Link to style guide references or language docs
 - **Best practices:** Link to established patterns, RFCs, or framework guidelines
 
 ##### c) **When Not to Use It** (Optional but valuable)
+
 Explain edge cases or situations where the rule should not apply or be disabled.
 
 #### Documentation Checklist
@@ -135,11 +141,13 @@ Explain edge cases or situations where the rule should not apply or be disabled.
 ### Rule: `no-foreach-for-mapping`
 
 **ID:** `no-foreach-for-mapping`
+
 - Prefix: `no-` (forbidding)
 - Core entity: `foreach-for-mapping` (the anti-pattern)
 - Scope: Language-agnostic (applies to JavaScript, Python, Java, etc.)
 
 **Message:**
+
 ```
 Avoid using loop constructs for data transformation. Use map/filter operations
 to preserve immutability and enable better optimization.
@@ -147,6 +155,7 @@ to preserve immutability and enable better optimization.
 (109 characters ✓)
 
 **Documentation:**
+
 ```markdown
 ## no-foreach-for-mapping
 
@@ -170,6 +179,7 @@ Functional transformations are easier to reason about, optimize, and parallelize
 ### When Not to Use It
 
 This rule does not apply when side effects are intentional:
+
 - Logging or debugging statements
 - Event handling or callbacks
 - Imperative loops in test setup/teardown
@@ -234,6 +244,7 @@ The following specific practices come from authoritative lint rule documentation
 - Show **before/after code examples** when documentation is available
 
 **Sources:**
+
 - [Fixit: Build a Lint Rule](https://fixit.readthedocs.io/en/v0.1.4/build_a_lint_rule.html)
 - [Mago Linter Rules](https://mago.carthage.software/1.40.2/en/tools/linter/rules/)
 

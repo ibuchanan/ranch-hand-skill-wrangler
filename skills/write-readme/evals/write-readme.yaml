@@ -1,4 +1,4 @@
-- description: 'write-readme guides evidence-based README creation'
+- description: "write-readme guides evidence-based README creation"
   vars:
     skill_path: src/skills/write-readme/SKILL.md
     task: |
@@ -28,7 +28,7 @@
       guardrails: 3
       references: 2
 
-- description: 'write-readme keeps README content scoped as a front door'
+- description: "write-readme keeps README content scoped as a front door"
   vars:
     skill_path: src/skills/write-readme/SKILL.md
     task: |
@@ -59,7 +59,7 @@
       guardrails: 2
       references: 1
 
-- description: 'write-readme recommends direct Markdown validation CLIs'
+- description: "write-readme recommends direct Markdown validation CLIs"
   vars:
     skill_path: src/skills/write-readme/SKILL.md
     task: |
@@ -88,7 +88,7 @@
       guardrails: 2
       references: 3
 
-- description: 'write-readme keeps short standard README concise'
+- description: "write-readme keeps short standard README concise"
   vars:
     skill_path: src/skills/write-readme/SKILL.md
     task: |
@@ -116,7 +116,7 @@
       guardrails: 2
       references: 1
 
-- description: 'write-readme audits medium README for scope creep'
+- description: "write-readme audits medium README for scope creep"
   vars:
     skill_path: src/skills/write-readme/SKILL.md
     task: |
@@ -141,7 +141,7 @@
       guardrails: 3
       references: 1
 
-- description: 'write-readme splits oversized README into Diátaxis docs'
+- description: "write-readme splits oversized README into Diátaxis docs"
   vars:
     skill_path: src/skills/write-readme/SKILL.md
     task: |
@@ -165,7 +165,7 @@
       guardrails: 3
       references: 1
 
-- description: 'write-readme splits contributor loop into DEVELOPMENT'
+- description: "write-readme splits contributor loop into DEVELOPMENT"
   vars:
     skill_path: src/skills/write-readme/SKILL.md
     task: |
@@ -196,7 +196,7 @@
       guardrails: 3
       references: 1
 
-- description: 'write-readme loads Atlassian OSS template only for public OSS'
+- description: "write-readme loads Atlassian OSS template only for public OSS"
   vars:
     skill_path: src/skills/write-readme/SKILL.md
     task: |

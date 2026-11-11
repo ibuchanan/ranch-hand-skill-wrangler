@@ -1,4 +1,4 @@
-- description: 'diataxis distinguishes documentation quadrants'
+- description: "diataxis distinguishes documentation quadrants"
   vars:
     skill_path: src/skills/diataxis/diataxis/SKILL.md
     task: |
@@ -24,7 +24,7 @@
       guardrails: 2
       references: 1
 
-- description: 'diataxis treats root README as controlled exception'
+- description: "diataxis treats root README as controlled exception"
   vars:
     skill_path: src/skills/diataxis/diataxis/SKILL.md
     task: |

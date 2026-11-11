@@ -1,4 +1,4 @@
-- description: 'forge-manifest - add a new Jira scope'
+- description: "forge-manifest - add a new Jira scope"
   vars:
     skill_path: "src/skills/forge-manifest/SKILL.md"
     task: |
@@ -28,7 +28,7 @@
           - least privilege
           - only what is strictly required
 
-- description: 'forge-manifest - wire a new function to a module'
+- description: "forge-manifest - wire a new function to a module"
   vars:
     skill_path: "src/skills/forge-manifest/SKILL.md"
     task: |
@@ -60,7 +60,7 @@
         - create_file
         - find_and_replace_code
 
-- description: 'forge-manifest - declare external egress for an image'
+- description: "forge-manifest - declare external egress for an image"
   vars:
     skill_path: "src/skills/forge-manifest/SKILL.md"
     task: |
@@ -88,7 +88,7 @@
         - create_file
         - find_and_replace_code
 
-- description: 'forge-manifest - diagnose a forge lint error'
+- description: "forge-manifest - diagnose a forge lint error"
   vars:
     skill_path: "src/skills/forge-manifest/SKILL.md"
     task: |
@@ -118,7 +118,7 @@
       recommended_actions:
         - keyConfigurations is valid
 
-- description: 'forge-manifest - read current state before editing'
+- description: "forge-manifest - read current state before editing"
   vars:
     skill_path: "src/skills/forge-manifest/SKILL.md"
     task: |
@@ -142,7 +142,7 @@
       recommended_actions:
         - open_files
 
-- description: 'forge-manifest - MCP server before adding a new module'
+- description: "forge-manifest - MCP server before adding a new module"
   vars:
     skill_path: "src/skills/forge-manifest/SKILL.md"
     task: |

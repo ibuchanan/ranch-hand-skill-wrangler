@@ -1,6 +1,7 @@
 ---
 name: forge-manifest
-description: Use this skill when reading, writing, or validating a Forge app's manifest.yml,
+description:
+  Use this skill when reading, writing, or validating a Forge app's manifest.yml,
   choosing or verifying module types, declaring permissions/egress/CSP, wiring
   functions to extension points, or diagnosing manifest-related lint or deploy
   errors. Trigger on any mention of manifest.yml, Forge modules, scopes,
@@ -30,27 +31,32 @@ All UI surfaces, functions, scopes, egress, and CSP are declared in `manifest.ym
 Once a manifest has more than 3–4 modules, **always query targeted paths rather than opening the whole file** — this keeps context clean and avoids loading irrelevant sections.
 
 Read a single value:
+
 ```bash
 yq '.permissions.scopes' manifest.yml          # list declared scopes
 yq '.permissions.external.fetch.backend' manifest.yml  # list egress URLs
 ```
 
 List all function keys and their handlers:
+
 ```bash
 yq '.function[] | .key + " → " + .handler' manifest.yml
 ```
 
 List all modules by type:
+
 ```bash
 yq '.modules | keys' manifest.yml
 ```
 
 Find all entries for a specific module type:
+
 ```bash
 yq '.modules["jira:issuePanel"]' manifest.yml
 ```
 
 Check a specific module's resource and function reference:
+
 ```bash
 yq '.modules["jira:issuePanel"][0] | pick(["key", "resource", "function"])' manifest.yml
 ```
@@ -66,10 +72,12 @@ Always follow this sequence for every edit:
 1. Query the relevant path with `yq` (read-only) to confirm current state before changing it.
 2. Make the targeted change — prefer `yq -i` for surgical edits (adding/updating a single property) to avoid accidentally corrupting YAML structure.
 3. Validate YAML syntax with `yq`:
+
    ```bash
    yq '.' manifest.yml
    ```
 4. Validate against the Forge manifest schema with:
+
    ```bash
    forge lint
    ```
@@ -78,16 +86,19 @@ Always follow this sequence for every edit:
 ### Write patterns
 
 Add a new scope:
+
 ```bash
 yq -i '.permissions.scopes += ["read:jira-work"]' manifest.yml
 ```
 
 Add an egress URL:
+
 ```bash
 yq -i '.permissions.external.fetch.backend += ["https://example.com"]' manifest.yml
 ```
 
 Set a function handler:
+
 ```bash
 yq -i '.function[0].handler = "index.myHandler"' manifest.yml
 ```

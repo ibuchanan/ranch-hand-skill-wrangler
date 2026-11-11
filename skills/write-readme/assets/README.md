@@ -81,8 +81,8 @@ npm test
 
 [Document essential configuration only. Link to generated reference docs, schemas, or runbooks for long or frequently changing configuration. Remove this section if no configuration is required.]
 
-| Setting | Required | Description | Source of truth |
-| --- | --- | --- | --- |
+| Setting          | Required | Description        | Source of truth                           |
+| ---------------- | -------- | ------------------ | ----------------------------------------- |
 | `[SETTING_NAME]` | [yes/no] | [what it controls] | [schema, config file, docs, or code path] |
 
 ## Documentation

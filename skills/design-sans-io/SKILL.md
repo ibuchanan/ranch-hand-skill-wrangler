@@ -17,11 +17,11 @@ All three describe the same principle: **put I/O, side effects, and platform dep
 
 ## The three-layer model
 
-| Layer | Responsibility | Side effects? |
-|---|---|---|
-| **Pure core** | Parses, validates, transforms, manages state; works on values/bytes/events | ❌ Never |
-| **I/O shell** | Reads/writes sockets, files, databases, HTTP; calls `await`, `recv`, `send` | ✅ Yes |
-| **Application** | Orchestrates: calls shell to get data, passes it to core, passes results back to shell | ✅ Yes |
+| Layer           | Responsibility                                                                         | Side effects? |
+| --------------- | -------------------------------------------------------------------------------------- | ------------- |
+| **Pure core**   | Parses, validates, transforms, manages state; works on values/bytes/events             | ❌ Never      |
+| **I/O shell**   | Reads/writes sockets, files, databases, HTTP; calls `await`, `recv`, `send`            | ✅ Yes        |
+| **Application** | Orchestrates: calls shell to get data, passes it to core, passes results back to shell | ✅ Yes        |
 
 The core is the functional core / imperative shell model applied generally. Sans-IO is this model applied specifically to network protocol parsing.
 
@@ -41,11 +41,13 @@ The core is the functional core / imperative shell model applied generally. Sans
 Ask: "What would this code look like if it had no idea how it was called?" Everything that answers "just fine" belongs in the core. Everything that requires a runtime, a network, a clock, or a framework belongs in the shell.
 
 The core may only:
+
 - Accept plain values, bytes, or typed events as inputs
 - Return plain values, bytes, or typed events as outputs
 - Raise exceptions on invalid input
 
 The core must never:
+
 - Import `socket`, `asyncio`, `trio`, `threading`, `select`, `requests`, `httpx`
 - Call `time.time()`, `datetime.now()`, `random()`, or any other non-deterministic function
 - Read environment variables, config files, or databases
@@ -106,12 +108,14 @@ Events are the contract between core and shell. They are plain values — no cal
 ### 4. Choose an event emission style and stick to it
 
 **Option A — Named send methods** (most common; used by `hyper-h2`):
+
 ```python
 protocol.send_headers({"content-type": "text/plain"})
 out = protocol.data_to_send()
 ```
 
 **Option B — Symmetric send/receive events** (used by `h11`):
+
 ```python
 protocol.send(Response(status_code=200, headers=[...]))
 out = protocol.data_to_send()

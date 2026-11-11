@@ -40,17 +40,17 @@ LL | more code
 ```
 
 - Level (`error`, `warning`, etc.). It indicates the severity of the message.
-(See [diagnostic levels](https://rustc-dev-guide.rust-lang.org/diagnostics.html#diagnostic-levels))
+  (See [diagnostic levels](https://rustc-dev-guide.rust-lang.org/diagnostics.html#diagnostic-levels))
 - Code (for example, for “mismatched types”, it is `E0308`).
-It helps users get more information about the current error through an extended
-description of the problem in the error code index.
-Not all diagnostic have a code.
-For example, diagnostics created by lints don’t have one.
+  It helps users get more information about the current error through an extended
+  description of the problem in the error code index.
+  Not all diagnostic have a code.
+  For example, diagnostics created by lints don’t have one.
 - Message.
-It is the main description of the problem.
-It should be general and able to stand on its own, so that it can make sense even in isolation.
+  It is the main description of the problem.
+  It should be general and able to stand on its own, so that it can make sense even in isolation.
 - Diagnostic window.
-This contains several things:
+  This contains several things:
   - The path, line number and column of the beginning of the primary span.
   - The users’ affected code and its surroundings.
   - Primary and secondary spans underlying the users’ code.
@@ -66,11 +66,11 @@ This contains several things:
       spans depending on whether the arms are all in the same line, if one of
       the arms is empty and if none of those cases applies.
 - Sub-diagnostics.
-Any error can have multiple sub-diagnostics that look similar to the main part of the error.
-These are used for cases where the
-order of the explanation might not correspond with the order of the code.
-If the order of the explanation can be “order free”, leveraging secondary labels
-in the main diagnostic is preferred, as it is typically less verbose.
+  Any error can have multiple sub-diagnostics that look similar to the main part of the error.
+  These are used for cases where the
+  order of the explanation might not correspond with the order of the code.
+  If the order of the explanation can be “order free”, leveraging secondary labels
+  in the main diagnostic is preferred, as it is typically less verbose.
 
 The text should be matter of fact and avoid capitalization and periods, unless
 multiple sentences are _needed_:
@@ -119,14 +119,14 @@ there are some grey areas.
 Here are a few examples:
 
 - Borrow checker errors: these are fixed errors.
-The user cannot adjust the level of these diagnostics to silence the borrow checker.
+  The user cannot adjust the level of these diagnostics to silence the borrow checker.
 - Dead code: this is a lint.
-While the user probably doesn’t want dead code in
-their crate, making this a hard error would make refactoring and development very painful.
+  While the user probably doesn’t want dead code in
+  their crate, making this a hard error would make refactoring and development very painful.
 - [future-incompatible lints](https://rustc-dev-guide.rust-lang.org/diagnostics.html#future-incompatible-lints): these are silenceable lints.
-It was decided that making them fixed errors would cause too much breakage,
-so warnings are instead emitted,
-and will eventually be turned into fixed (hard) errors.
+  It was decided that making them fixed errors would cause too much breakage,
+  so warnings are instead emitted,
+  and will eventually be turned into fixed (hard) errors.
 
 Hard-coded warnings (those using methods like `span_warn`) should be avoided
 for normal code, preferring to use lints instead.
@@ -138,33 +138,33 @@ use an error-level lint instead of a fixed error.
 ## [Diagnostic output style guide](https://rustc-dev-guide.rust-lang.org/diagnostics.html)
 
 - Write in plain simple English.
-If your message, when shown on a – possibly
-small – screen (which hasn’t been cleaned for a while), cannot be understood
-by a normal programmer, who just came out of bed after a night partying,
-it’s too complex.
+  If your message, when shown on a – possibly
+  small – screen (which hasn’t been cleaned for a while), cannot be understood
+  by a normal programmer, who just came out of bed after a night partying,
+  it’s too complex.
 - `Error`, `Warning`, `Note`, and `Help` messages start with a lowercase
-letter and do not end with punctuation.
+  letter and do not end with punctuation.
 - Error messages should be succinct.
-Users will see these error messages many
-times, and more verbose descriptions can be viewed with the `--explain` flag.
-That said, don’t make it so terse that it’s hard to understand.
+  Users will see these error messages many
+  times, and more verbose descriptions can be viewed with the `--explain` flag.
+  That said, don’t make it so terse that it’s hard to understand.
 - The word “illegal” is illegal.
-Prefer “invalid” or a more specific word instead.
+  Prefer “invalid” or a more specific word instead.
 - Errors should document the span of code where they occur (use
-[`rustc_errors::DiagCtxt`](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_errors/struct.DiagCtxt.html)’s
-`span_*` methods or a diagnostic struct’s `#[primary_span]` to easily do this).
-Also `note` other spans that have contributed to the error if the span isn’t too large.
+  [`rustc_errors::DiagCtxt`](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_errors/struct.DiagCtxt.html)’s
+  `span_*` methods or a diagnostic struct’s `#[primary_span]` to easily do this).
+  Also `note` other spans that have contributed to the error if the span isn’t too large.
 - When emitting a message with span, try to reduce the span to the smallest
-amount possible that still signifies the issue
+  amount possible that still signifies the issue
 - Try not to emit multiple error messages for the same error.
-This may require detecting duplicates.
+  This may require detecting duplicates.
 - When the compiler has too little information for a specific error message,
-consult with the compiler team to add new attributes for library code that
-allow adding more information.
-For example, see [`#[rustc_on_unimplemented]`](https://rustc-dev-guide.rust-lang.org/diagnostics.html#rustc_on_unimplemented).
-Use these annotations when available!
+  consult with the compiler team to add new attributes for library code that
+  allow adding more information.
+  For example, see [`#[rustc_on_unimplemented]`](https://rustc-dev-guide.rust-lang.org/diagnostics.html#rustc_on_unimplemented).
+  Use these annotations when available!
 - Keep in mind that Rust’s learning curve is rather steep, and that the
-compiler messages are an important learning tool.
+  compiler messages are an important learning tool.
 - When talking about the compiler, call it `the compiler`, not `Rust` or `rustc`.
 - Use the [Oxford comma](https://en.wikipedia.org/wiki/Serial_comma) when writing lists of items.
 
@@ -178,20 +178,20 @@ For example, “allow `deprecated` items” and “allow `dead_code`” makes se
 `unsafe_block`” is ungrammatical (should be plural).
 
 - Lint names should state the bad thing being checked for, e.g. `deprecated`,
-so that `#[allow(deprecated)]` (items) reads correctly.
-Thus, `ctypes` is not an appropriate name; `improper_ctypes` is.
+  so that `#[allow(deprecated)]` (items) reads correctly.
+  Thus, `ctypes` is not an appropriate name; `improper_ctypes` is.
 
 - Lints that apply to arbitrary items (like the stability lints) should just
-mention what they check for: use `deprecated` rather than `deprecated_items`.
-This keeps lint names short.
-(Again, think “allow _lint-name_ items”.)
+  mention what they check for: use `deprecated` rather than `deprecated_items`.
+  This keeps lint names short.
+  (Again, think “allow _lint-name_ items”.)
 
 - If a lint applies to a specific grammatical class, mention that class and
-use the plural form: use `unused_variables` rather than `unused_variable`.
-This makes `#[allow(unused_variables)]` read correctly.
+  use the plural form: use `unused_variables` rather than `unused_variable`.
+  This makes `#[allow(unused_variables)]` read correctly.
 
 - Lints that catch unnecessary, unused, or useless aspects of code should use
-the term `unused`, e.g. `unused_imports`, `unused_typecasts`.
+  the term `unused`, e.g. `unused_imports`, `unused_typecasts`.
 
 - Use snake case in the same way you would for function names.
 
@@ -200,13 +200,13 @@ the term `unused`, e.g. `unused_imports`, `unused_typecasts`.
 Guidelines for different diagnostic levels:
 
 - `error`: emitted when the compiler detects a problem that makes it unable to
-compile the program, either because the program is invalid or the programmer
-has decided to make a specific `warning` into an error.
+  compile the program, either because the program is invalid or the programmer
+  has decided to make a specific `warning` into an error.
 
 - `warning`: emitted when the compiler detects something odd about a program.
-Care should be taken when adding warnings to avoid warning fatigue, and
-avoid false-positives where there really isn’t a problem with the code.
-Some examples of when it is appropriate to issue a warning:
+  Care should be taken when adding warnings to avoid warning fatigue, and
+  avoid false-positives where there really isn’t a problem with the code.
+  Some examples of when it is appropriate to issue a warning:
   - A situation where the user _should_ take action, such as swap out a
     deprecated item, or use a `Result`, but otherwise doesn’t prevent compilation.
   - Unnecessary syntax that can be removed without affecting the semantics of the code.
@@ -225,17 +225,17 @@ Some examples of when it is appropriate to issue a warning:
     Other stylistic choices should
     either be allow-by-default lints, or part of other tools like Clippy or rustfmt.
 - `help`: emitted following an `error` or `warning` to give additional
-information to the user about how to solve their problem.
-These messages often include a suggestion string and [`rustc_errors::Applicability`](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_errors/enum.Applicability.html)
-confidence level to guide automated source fixes by tools.
-See the [Suggestions](https://rustc-dev-guide.rust-lang.org/diagnostics.html#suggestions) section for more details.
+  information to the user about how to solve their problem.
+  These messages often include a suggestion string and [`rustc_errors::Applicability`](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_errors/enum.Applicability.html)
+  confidence level to guide automated source fixes by tools.
+  See the [Suggestions](https://rustc-dev-guide.rust-lang.org/diagnostics.html#suggestions) section for more details.
 
 The error or warning portion should _not_ suggest how to fix the problem,
 only the “help” sub-diagnostic should.
 
 - `note`: emitted to give more context and identify additional circumstances
-and parts of the code that caused the warning or error.
-For example, the borrow checker will note any previous conflicting borrows.
+  and parts of the code that caused the warning or error.
+  For example, the borrow checker will note any previous conflicting borrows.
 
 `help` vs `note`: `help` should be used to show changes the user can
 possibly make to fix the problem.
@@ -247,12 +247,12 @@ Not to be confused with _lint levels_, whose guidelines are:
 - `forbid`: Lints should never default to `forbid`.
 
 - `deny`: Equivalent to `error` diagnostic level.
-Some examples:
+  Some examples:
   - A future-incompatible or edition-based lint that has graduated from the warning level.
   - Something that has an extremely high confidence that is incorrect, but
     still want an escape hatch to allow it to pass.
 - `warn`: Equivalent to the `warning` diagnostic level.
-See `warning` above for guidelines.
+  See `warning` above for guidelines.
 
 - `allow`: Examples of the kinds of lints that should default to `allow`:
   - The lint has a too high false positive rate.
@@ -271,23 +271,24 @@ book](https://doc.rust-lang.org/nightly/rustc/lints/levels.html) and the [refere
 There are three main ways to find where a given error is emitted:
 
 - `grep` for either a sub-part of the error message/label or error code.
-This usually works well and is straightforward, but there are some cases where
-the code emitting the error is removed from the code where the error is
-constructed behind a relatively deep call-stack.
-Even then, it is a good way to get your bearings.
+  This usually works well and is straightforward, but there are some cases where
+  the code emitting the error is removed from the code where the error is
+  constructed behind a relatively deep call-stack.
+  Even then, it is a good way to get your bearings.
 
 - Invoking `rustc` with the nightly-only flag `-Z treat-err-as-bug=1`
-will treat the first error being emitted as an Internal Compiler Error, which
-allows you to get a stack trace at the point the error has been emitted.
-Change the `1` to something else if you wish to trigger on a later error.
+  will treat the first error being emitted as an Internal Compiler Error, which
+  allows you to get a stack trace at the point the error has been emitted.
+  Change the `1` to something else if you wish to trigger on a later error.
 
 There are limitations with this approach:
-  - Some calls get elided from the stack trace because they get inlined in the compiled `rustc`.
-  - The _construction_ of the error is far away from where it is _emitted_,
-    a problem similar to the one we faced with the `grep` approach.
-    In some cases, we buffer multiple errors in order to emit them in order.
+
+- Some calls get elided from the stack trace because they get inlined in the compiled `rustc`.
+- The _construction_ of the error is far away from where it is _emitted_,
+  a problem similar to the one we faced with the `grep` approach.
+  In some cases, we buffer multiple errors in order to emit them in order.
 - Invoking `rustc` with `-Z track-diagnostics` will print error creation
-locations alongside the error.
+  locations alongside the error.
 
 The regular development practices apply: judicious use of `debug!()` statements
 and use of a debugger to trigger break points in order to figure out in what
@@ -389,9 +390,9 @@ The message that accompanies them should be understandable in the following cont
 
 - shown as an independent sub-diagnostic (this is the default output)
 - shown as a label pointing at the affected span (this is done automatically if
-some heuristics for verbosity are met)
+  some heuristics for verbosity are met)
 - shown as a `help` sub-diagnostic with no content (used for cases where the
-suggestion is obvious from the text, but we still want to let tools to apply them)
+  suggestion is obvious from the text, but we still want to let tools to apply them)
 - not shown (used for _very_ obvious cases, but we still want to allow tools to apply them)
 
 For example, to make our `qux` suggestion machine-applicable, we would do:
@@ -454,25 +455,25 @@ The possible values of [`Applicability`](https://doc.rust-lang.org/nightly/night
 
 - `MachineApplicable`: Can be applied mechanically.
 - `HasPlaceholders`: Cannot be applied mechanically because it has placeholder
-text in the suggestions.
-For example: ``try adding a type: `let x: <type>```.
+  text in the suggestions.
+  For example: ``try adding a type: `let x: <type>```.
 - `MaybeIncorrect`: Cannot be applied mechanically because the suggestion may
-or may not be a good one.
+  or may not be a good one.
 - `Unspecified`: Cannot be applied mechanically because we don’t know which
-of the above cases it falls into.
+  of the above cases it falls into.
 
 ### [Suggestion Style Guide](https://rustc-dev-guide.rust-lang.org/diagnostics.html)
 
 - Suggestions should not be a question.
-In particular, language like “did you mean” should be avoided.
-Sometimes, it’s unclear why a particular suggestion is being made.
-In these cases, it’s better to be upfront about what the suggestion is.
+  In particular, language like “did you mean” should be avoided.
+  Sometimes, it’s unclear why a particular suggestion is being made.
+  In these cases, it’s better to be upfront about what the suggestion is.
 
 Compare “did you mean: `Foo`” vs.
 “there is a struct with a similar name: `Foo`”.
 
 - The message should not contain any phrases like “the following”, “as shown”,
-etc. Use the span to convey what is being talked about.
+  etc. Use the span to convey what is being talked about.
 
 - The message may contain further instruction such as “to do xyz, use” or “to do xyz, use abc”.
 
@@ -490,23 +491,23 @@ within a pass are processed together via a single visitor.
 Some of the passes are:
 
 - Pre-expansion pass: Works on [AST nodes](https://rustc-dev-guide.rust-lang.org/the-parser.html) before [macro expansion](https://rustc-dev-guide.rust-lang.org/macro-expansion.html).
-This should generally be avoided.
+  This should generally be avoided.
   - Example: [`keyword_idents`](https://doc.rust-lang.org/rustc/lints/listing/allowed-by-default.html#keyword-idents) checks for identifiers that will become
     keywords in future editions, but is sensitive to identifiers used in macros.
 - Early lint pass: Works on [AST nodes](https://rustc-dev-guide.rust-lang.org/the-parser.html) after [macro expansion](https://rustc-dev-guide.rust-lang.org/macro-expansion.html) and name
-resolution, just before [AST lowering](https://rustc-dev-guide.rust-lang.org/hir/lowering.html).
-These lints are for purely syntactical lints.
+  resolution, just before [AST lowering](https://rustc-dev-guide.rust-lang.org/hir/lowering.html).
+  These lints are for purely syntactical lints.
   - Example: The [`unused_parens`](https://doc.rust-lang.org/rustc/lints/listing/warn-by-default.html#unused-parens) lint checks for parenthesized-expressions
     in situations where they are not needed, like an `if` condition.
 - Late lint pass: Works on [HIR nodes](https://rustc-dev-guide.rust-lang.org/hir.html), towards the end of [analysis](https://rustc-dev-guide.rust-lang.org/part-4-intro.html) (after
-borrow checking, etc.). These lints have full type information available.
-Most lints are late.
+  borrow checking, etc.). These lints have full type information available.
+  Most lints are late.
   - Example: The [`invalid_value`](https://doc.rust-lang.org/rustc/lints/listing/warn-by-default.html#invalid-value) lint (which checks for obviously invalid
     uninitialized values) is a late lint because it needs type information to
     figure out whether a type allows being left uninitialized.
 - MIR pass: Works on [MIR nodes](https://rustc-dev-guide.rust-lang.org/mir/index.html).
-This isn’t quite the same as other passes;
-lints that work on MIR nodes have their own methods for running.
+  This isn’t quite the same as other passes;
+  lints that work on MIR nodes have their own methods for running.
   - Example: The [`arithmetic_overflow`](https://doc.rust-lang.org/rustc/lints/listing/deny-by-default.html#arithmetic-overflow) lint is emitted when it detects a
     constant value that may overflow.
 
@@ -531,11 +532,11 @@ generally based on how they are registered.
 
 - _Built-in_ lints are defined inside the compiler source.
 - _Driver-registered_ lints are registered when the compiler driver is created
-by an external driver.
-This is the mechanism used by Clippy, for example.
+  by an external driver.
+  This is the mechanism used by Clippy, for example.
 - _Tool_ lints are lints with a path prefix like `clippy::` or `rustdoc::`.
 - _Internal_ lints are the `rustc::` scoped tool lints that only run on the
-rustc source tree itself and are defined in the compiler source like a regular built-in lint.
+  rustc source tree itself and are defined in the compiler source like a regular built-in lint.
 
 More information about lint registration can be found in the [LintStore](https://rustc-dev-guide.rust-lang.org/diagnostics/lintstore.html) chapter.
 
@@ -670,15 +671,15 @@ written may not compile in the future.
 In general, future-incompatible code exists for two reasons:
 
 - The user has written unsound code that the compiler mistakenly accepted.
-While it is within Rust’s backwards compatibility guarantees to fix the soundness hole
-(breaking the user’s code), the lint is there to warn the user that this will happen
-in some upcoming version of rustc _regardless of which edition the code uses_. This is the
-meaning that rustc exclusively exposes to users as “future incompatible”.
+  While it is within Rust’s backwards compatibility guarantees to fix the soundness hole
+  (breaking the user’s code), the lint is there to warn the user that this will happen
+  in some upcoming version of rustc _regardless of which edition the code uses_. This is the
+  meaning that rustc exclusively exposes to users as “future incompatible”.
 - The user has written code that will either no longer compiler _or_ will change
-meaning in an upcoming _edition_. These are often called “edition lints” and can be
-typically seen in the various “edition compatibility” lint groups (e.g., `rust_2021_compatibility`)
-that are used to lint against code that will break if the user updates the crate’s edition.
-See [migration lints](https://rustc-dev-guide.rust-lang.org/guides/editions.html#migration-lints) for more details.
+  meaning in an upcoming _edition_. These are often called “edition lints” and can be
+  typically seen in the various “edition compatibility” lint groups (e.g., `rust_2021_compatibility`)
+  that are used to lint against code that will break if the user updates the crate’s edition.
+  See [migration lints](https://rustc-dev-guide.rust-lang.org/guides/editions.html#migration-lints) for more details.
 
 A future-incompatible lint should be declared with the `@future_incompatible` additional “field”:
 
@@ -901,22 +902,22 @@ application of these fields with `on`.
 You can filter on the following boolean flags:
 
 - `crate_local`: whether the code causing the trait bound to not be
-fulfilled is part of the user’s crate.
-This is used to avoid suggesting code changes that would require modifying a dependency.
+  fulfilled is part of the user’s crate.
+  This is used to avoid suggesting code changes that would require modifying a dependency.
 - `direct`: whether this is a user-specified rather than derived obligation.
 - `from_desugaring`: whether we are in some kind of desugaring, like `?`
-or a `try` block for example.
-This flag can also be matched on, see below.
+  or a `try` block for example.
+  This flag can also be matched on, see below.
 
 You can match on the following names and values, using `name = "value"`:
 
 - `cause`: Match against one variant of the `ObligationCauseCode` enum.
-Only `"MainFunctionType"` is supported.
+  Only `"MainFunctionType"` is supported.
 - `from_desugaring`: Match against a particular variant of the `DesugaringKind` enum.
-The desugaring is identified by its variant name, for example
-`"QuestionMark"` for `?` desugaring, or `"TryBlock"` for `try` blocks.
+  The desugaring is identified by its variant name, for example
+  `"QuestionMark"` for `?` desugaring, or `"TryBlock"` for `try` blocks.
 - `Self` and any generic arguments of the trait, like `Self = "alloc::string::String"`
-or `Rhs="i32"`.
+  or `Rhs="i32"`.
 
 The compiler can provide several values to match on, for example:
 
@@ -990,9 +991,9 @@ The following parameter names are valid:
 - `This`: the name of the trait the attribute is on, without generics.
 - `This:path`: the full path of the trait the attribute is on, with unresolved generics.
 - `This:resolved`: the full path of the trait the attribute is on, with resolved generics.
-Additionally, this will “sugar” the `Fn(...)` traits.
+  Additionally, this will “sugar” the `Fn(...)` traits.
 - `ItemContext`: the kind of `hir::Node` we’re in, things like `"an async block"`,
-`"a function"`, `"an async function"`, etc.
+  `"a function"`, `"an async function"`, etc.
 
 Something like:
 
@@ -1019,6 +1020,6 @@ Will format the message into
 "Self = `i8`, T = `i32`, this = `From`, trait = `From<i32>`, context = `a function`"
 ```
 
-* * *
+---
 
 1. This rule of thumb was suggested by **@estebank** [here](https://github.com/rust-lang/rustc-dev-guide/pull/967#issuecomment-733218283). [↩](https://rustc-dev-guide.rust-lang.org/diagnostics.html#fr-estebank-1)

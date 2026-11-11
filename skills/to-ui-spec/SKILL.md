@@ -38,6 +38,7 @@ Interview the user to sharpen the design. Walk down each branch of the design tr
 2.  **One Decision at a Time:** Ask questions one at a time. Provide a recommended answer for each. Wait for feedback before continuing.
 
 **Key Questions to Resolve:**
+
 - **Posture:** Is this **Sovereign** (deep work), **Transient** (quick triage), or **Auxiliary** (sidebar)?
 - **Mental Model:** What is the primary user goal (e.g., "Feel confident the deploy won't fail") versus the tactical task?
 - **Placement:** Where in the Atlassian lifecycle (Issue Glance, Project Tab, Modal, JSM Portal) does this live?
@@ -54,22 +55,26 @@ Once all decisions are resolved, synthesize them into a `UI_SPEC.md` file using 
 # UI Specification: [Feature Name]
 
 ## 1. Strategy & Scope
+
 - **User Goal:** [Ultimate outcome]
 - **Posture:** [Sovereign | Transient | Auxiliary]
 - **Placement:** [Location in Jira/Confluence/etc.]
 
 ## 2. Structure & Skeleton
+
 - **Hero Element:** [Primary data point]
 - **Hierarchy:** [Layout breakdown]
 - **Interaction Flow:** [Step-by-step description]
 
 ## 3. The State Matrix
+
 - **Ideal:** [Populated state]
 - **Empty:** [First-use / no-data guidance]
 - **Loading:** [Skeleton / Spinner logic]
 - **Error:** [Failure handling for bridge/permissions]
 
 ## 4. Edge Cases
+
 - [Truncation, density, etc.]
 ```
 

@@ -42,9 +42,9 @@ This project is intended for {target user} who wants to {user objective}.
 
 Before using {Project Name}, ensure you have:
 
-* Prerequisite 1
-* Prerequisite 2
-* Prerequisite 3...
+- Prerequisite 1
+- Prerequisite 2
+- Prerequisite 3...
 
 ## Instructions for using {Project Name}
 
@@ -54,15 +54,15 @@ Get started with {Project Name} by {write the first step a user needs to start u
 
 1. {Write the step here.}
 
-    {Explanatory text here}
+   {Explanatory text here}
 
-    {Optional: Include a code sample or screenshot that helps your users complete this step}
+   {Optional: Include a code sample or screenshot that helps your users complete this step}
 
 2. {Write the step here.}
 
-    a. {Substep 1}
+   a. {Substep 1}
 
-    b. {Substep 2}
+   b. {Substep 2}
 
 ### Configure {Project Name}
 
@@ -116,9 +116,9 @@ Get started with {Project Name} by {write the first step a user needs to start u
 
 Other troubleshooting supports:
 
-* {Link to FAQs}
-* {Link to runbooks}
-* {Link to other relevant support information}
+- {Link to FAQs}
+- {Link to runbooks}
+- {Link to other relevant support information}
 
 ## Contributing guidelines
 
@@ -130,17 +130,17 @@ Other troubleshooting supports:
 
 For more information:
 
-* Reference link 1
-* Reference link 2
-* Reference link 3...
+- Reference link 1
+- Reference link 2
+- Reference link 3...
 
 ## How to get help
 
 {Include links and brief descriptions for support resources. Examples provided in README template guide.}
 
-* Reference link 1
-* Reference link 2
-* Reference link 3...
+- Reference link 1
+- Reference link 2
+- Reference link 3...
 
 ## Terms of use
 

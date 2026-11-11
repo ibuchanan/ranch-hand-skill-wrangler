@@ -33,13 +33,11 @@ The custom rule in this tutorial requires that all `const` variables named `foo`
 For example, say you had the following `foo.js` file:
 
 ```javascript
-
 ```
 
 Running ESLint with the rule would flag `"baz123"` as an incorrect value for variable `foo`. If ESLint is running in autofix mode, then ESLint would fix the file to contain the following:
 
 ```javascript
-
 ```
 
 First, create a new project for your custom rule. Create a new directory, initiate a new npm project in it, and create a new file for the custom rule:
@@ -51,7 +49,6 @@ First, create a new project for your custom rule. Create a new directory, initia
 In the `enforce-foo-bar.js` file, add some scaffolding for the `enforce-foo-bar` custom rule. Also, add a `meta` object with some basic information about the rule.
 
 ```javascript
-
 ```
 
 Before writing the rule, add some metadata to the rule object. ESLint uses this information when running the rule.
@@ -61,7 +58,6 @@ Start by exporting an object with a `meta` property containing the rule’s meta
 Because this rule targets JavaScript, we also add `languages: ["js/js"]` to declare that it only applies to the built-in JavaScript language. ESLint will throw an error if this rule is enabled for a non-JavaScript language.
 
 ```javascript
-
 ```
 
 To learn more about rule metadata, refer to [Rule Structure](https://eslint.org/docs/latest/extend/custom-rules#rule-structure).
@@ -78,7 +74,6 @@ Inside the `VariableDeclarator` visitor method, check if the node represents a `
 If the `const foo` declaration is assigned a value of `"bar"`, then the rule does nothing. If `const foo` **is not** assigned a value of `"bar"`, then `context.report()` reports an error to ESLint. The error report includes information about the error and how to fix it.
 
 ```javascript
-
 ```
 
 With the rule written, you can test it to make sure it’s working as expected.
@@ -114,7 +109,6 @@ npmyarnpnpmbun
 And add a test script to your `package.json` file to run the tests:
 
 ```javascript
-
 ```
 
 To write the test using `RuleTester`, import the class and your custom rule into the `enforce-foo-bar.test.js` file.
@@ -123,7 +117,6 @@ The `RuleTester#run()` method tests the rule against valid and invalid test case
 `RuleTester` requires that at least one valid and one invalid test scenario be present.
 
 ```javascript
-
 ```
 
 Run the test with the following command:
@@ -151,7 +144,6 @@ And now write the plugin code. Plugins are just exported JavaScript objects. To 
 To learn more about creating plugins, refer to [Create Plugins](https://eslint.org/docs/latest/extend/plugins).
 
 ```javascript
-
 ```
 
 You can use a locally defined plugin to execute the custom rule in your project. To use a local plugin, specify the path to the plugin in the `plugins` property of your ESLint configuration file.
@@ -170,7 +162,6 @@ Before you can add the plugin to the project, create an ESLint configuration for
 Then, add the following code to `eslint.config.js`:
 
 ```javascript
-
 ```
 
 Before you can test the rule, you must create a file to test the rule on.
@@ -184,7 +175,6 @@ Create a file `example.js`:
 Add the following code to `example.js`:
 
 ```javascript
-
 ```
 
 Now you’re ready to test the custom rule with the locally defined plugin.
@@ -226,7 +216,6 @@ To publish a plugin containing a rule to npm, you need to configure the `package
 A complete annotated example of what a plugin’s `package.json` file should look like:
 
 ```javascript
-
 ```
 
 To publish the package, run `npm publish` and follow the CLI prompts.
@@ -258,7 +247,6 @@ npmyarnpnpmbun
 Update the `eslint.config.js` to use the packaged version of the plugin:
 
 ```javascript
-
 ```
 
 Now you’re ready to test the custom rule.
@@ -314,7 +302,6 @@ npmyarnpnpmbun
 There is no error output in the terminal when you run this, but you can see the fix applied in `example.js`. You should see the following:
 
 ```javascript
-
 ```
 
 In this tutorial, you’ve made a custom rule that requires all `const` variables named `foo` to be assigned the string `"bar"` and suggests replacing any other value assigned to `const foo` with `"bar"`. You’ve also added the rule to a plugin, and published the plugin on npm.

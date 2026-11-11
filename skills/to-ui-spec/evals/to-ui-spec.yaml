@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
 
-- description: 'Triggers the one-decision-at-a-time grilling workflow for a new feature'
+- description: "Triggers the one-decision-at-a-time grilling workflow for a new feature"
   vars:
     skill_path: "src/skills/to-ui-spec/SKILL.md"
     task: |
@@ -22,7 +22,7 @@
       guardrails: 3
       references: 1
 
-- description: 'Enforces the 4 States Specification Protocol'
+- description: "Enforces the 4 States Specification Protocol"
   vars:
     skill_path: "src/skills/to-ui-spec/SKILL.md"
     task: |
@@ -47,7 +47,7 @@
       guardrails: 2
       references: 1
 
-- description: 'Triggers ADS reference loading for design principles'
+- description: "Triggers ADS reference loading for design principles"
   vars:
     skill_path: "src/skills/to-ui-spec/SKILL.md"
     task: |
@@ -70,7 +70,7 @@
       guardrails: 3
       references: 1
 
-- description: 'Upholds the implementation gate'
+- description: "Upholds the implementation gate"
   vars:
     skill_path: "src/skills/to-ui-spec/SKILL.md"
     task: |

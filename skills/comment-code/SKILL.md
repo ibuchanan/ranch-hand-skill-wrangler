@@ -9,7 +9,7 @@ Use this skill to improve code maintainability by adding intentional comments th
 
 ## Scope
 
-- **Documenting Intent**: Explain *why* something is done, not *what* is happening.
+- **Documenting Intent**: Explain _why_ something is done, not _what_ is happening.
 - **Public APIs**: Add mandatory JSDoc to all exported functions, classes, and types.
 - **Complexity Management**: Decompose dense algorithms or transformations into readable chunks.
 - **Platform/Library Quirks**: Document fixes for vendor bugs or platform constraints (e.g., Forge bundler).
@@ -20,7 +20,7 @@ Use this skill to improve code maintainability by adding intentional comments th
 
 1. **Prioritize Intent and Clarity**
    - When code is provided, return a concrete revised snippet or patch. Do not answer only with commenting policy unless the user explicitly asks for guidance.
-   - Refactor complex code for clarity before adding comments. Use comments only when refactoring cannot express the *why* (e.g., legal requirements, legacy API constraints).
+   - Refactor complex code for clarity before adding comments. Use comments only when refactoring cannot express the _why_ (e.g., legal requirements, legacy API constraints).
    - Delete historical snippets and commented-out code; rely on Git history for provenance.
    - During any code edit, verify and update adjacent comments to prevent them from becoming stale or misleading.
    - Load `references/commenting-theory.md` for deep analysis of intent-based commenting.
@@ -44,6 +44,7 @@ Use this skill to improve code maintainability by adding intentional comments th
 ## Examples
 
 ### Good: TSDoc with Explicit Rationale
+
 ```typescript
 /**
  * Processes a transaction through the payment gateway.
@@ -60,6 +61,7 @@ export async function processPayment(totalCents: number): Promise<string> {
 ```
 
 ### Good: Expected Type Error
+
 ```typescript
 // @ts-expect-error: The legacy API returns a string instead of the expected enum.
 // We cast it here and handle the mapping in the resolver to ensure type safety.
@@ -67,6 +69,7 @@ const status: Status = response.status as Status;
 ```
 
 ### Good: Documenting a Platform Quirk
+
 ```typescript
 // Forge bundler (ts-loader) fails if we use 'type: module' in package.json.
 // Entry points must use CJS output to remain compatible with the current loader.
@@ -74,5 +77,6 @@ export const handler = resolver.getDefinitions();
 ```
 
 ## References
+
 - `references/commenting-theory.md` — Universal engineering principles (Martin, Ousterhout, McConnell).
 - `references/oss-commenting-standards.md` — Standards from Google, Airbnb, Microsoft, and Mozilla.

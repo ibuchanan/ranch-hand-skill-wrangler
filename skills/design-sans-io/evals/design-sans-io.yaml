@@ -3,7 +3,7 @@
 # datagram vs stream, functional core framing, presentation separation,
 # and guardrail enforcement.
 
-- description: 'Explains sans-IO and recommends it for the multi-framework use case'
+- description: "Explains sans-IO and recommends it for the multi-framework use case"
   vars:
     skill_path: "src/skills/design-sans-io/SKILL.md"
     task: |
@@ -25,7 +25,7 @@
   array_min_lengths:
     recommended_actions: 3
 
-- description: 'Designs a correct byte-stream core interface for a WebSocket library'
+- description: "Designs a correct byte-stream core interface for a WebSocket library"
   vars:
     skill_path: "src/skills/design-sans-io/SKILL.md"
     task: |
@@ -44,7 +44,7 @@
     recommended_actions: 3
     guardrails: 2
 
-- description: 'Diagnoses and fixes sans-IO violations in existing code'
+- description: "Diagnoses and fixes sans-IO violations in existing code"
   vars:
     skill_path: "src/skills/design-sans-io/SKILL.md"
     task: |
@@ -67,7 +67,7 @@
     recommended_actions: 3
     guardrails: 2
 
-- description: 'Explains no-mock testing strategy for a sans-IO implementation'
+- description: "Explains no-mock testing strategy for a sans-IO implementation"
   vars:
     skill_path: "src/skills/design-sans-io/SKILL.md"
     task: |
@@ -88,7 +88,7 @@
   array_min_lengths:
     recommended_actions: 3
 
-- description: 'Distinguishes datagram vs stream interface design for DNS'
+- description: "Distinguishes datagram vs stream interface design for DNS"
   vars:
     skill_path: "src/skills/design-sans-io/SKILL.md"
     task: |
@@ -105,7 +105,7 @@
   array_min_lengths:
     recommended_actions: 2
 
-- description: 'Applies Functional Core / Imperative Shell to non-network business logic'
+- description: "Applies Functional Core / Imperative Shell to non-network business logic"
   vars:
     skill_path: "src/skills/design-sans-io/SKILL.md"
     task: |
@@ -130,7 +130,7 @@
     recommended_actions: 3
     guardrails: 2
 
-- description: 'Applies Presentation Domain Separation to a tangled web handler'
+- description: "Applies Presentation Domain Separation to a tangled web handler"
   vars:
     skill_path: "src/skills/design-sans-io/SKILL.md"
     task: |
@@ -178,7 +178,7 @@
     recommended_actions: 2
     guardrails: 2
 
-- description: 'Recognises the pattern applies outside Python'
+- description: "Recognises the pattern applies outside Python"
   vars:
     skill_path: "src/skills/design-sans-io/SKILL.md"
     task: |

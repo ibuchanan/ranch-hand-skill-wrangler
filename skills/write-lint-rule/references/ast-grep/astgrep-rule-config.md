@@ -103,58 +103,53 @@ Full Rule ObjectTS Interface
 ```yaml
 rule:
   # atomic rule
-  pattern: 'search.pattern'
-  kind: 'tree_sitter_node_kind'
-  regex: 'rust|regex'
+  pattern: "search.pattern"
+  kind: "tree_sitter_node_kind"
+  regex: "rust|regex"
   # relational rule
-  inside: { pattern: 'sub.rule' }
-  has: { kind: 'sub_rule' }
-  follows: { regex: 'can|use|any' }
-  precedes: { kind: 'multi_keys', pattern: 'in.sub' }
+  inside: { pattern: "sub.rule" }
+  has: { kind: "sub_rule" }
+  follows: { regex: "can|use|any" }
+  precedes: { kind: "multi_keys", pattern: "in.sub" }
   # composite rule
-  all: [ {pattern: 'match.all'}, {kind: 'match_all'} ]
-  any: [ {pattern: 'match.any'}, {kind: 'match_any'} ]
-  not: { pattern: 'not.this' }
-  matches: 'utility-rule'
+  all: [{ pattern: "match.all" }, { kind: "match_all" }]
+  any: [{ pattern: "match.any" }, { kind: "match_any" }]
+  not: { pattern: "not.this" }
+  matches: "utility-rule"
 ```
 
 ```typescript
 interface RuleObject {
   // atomic rule
-  pattern?: string | Pattern
-  kind?: string
-  regex?: string
+  pattern?: string | Pattern;
+  kind?: string;
+  regex?: string;
   // relational rule
-  inside?: RuleObject & Relation
-  has?: RuleObject & Relation
-  follows?: RuleObject & Relation
-  precedes?: RuleObject & Relation
+  inside?: RuleObject & Relation;
+  has?: RuleObject & Relation;
+  follows?: RuleObject & Relation;
+  precedes?: RuleObject & Relation;
   // composite rule
-  all?: RuleObject[]
-  any?: RuleObject[]
-  not?: RuleObject
-  matches?: string
+  all?: RuleObject[];
+  any?: RuleObject[];
+  not?: RuleObject;
+  matches?: string;
 }
 
 // See Atomic rule for explanation
 interface Pattern {
-  context: string
-  selector: string
-  strictness?: Strictness
+  context: string;
+  selector: string;
+  strictness?: Strictness;
 }
 
 // See https://astgrep.com/advanced/match-algorithm
-type Strictness =
-  | 'cst'
-  | 'smart'
-  | 'ast'
-  | 'relaxed'
-  | 'signature'
+type Strictness = "cst" | "smart" | "ast" | "relaxed" | "signature";
 
 // See Relation rule for explanation
 interface Relation {
-  stopBy?: 'neighbor' | 'end' | RuleObject
-  field?: string
+  stopBy?: "neighbor" | "end" | RuleObject;
+  field?: string;
 }
 ```
 

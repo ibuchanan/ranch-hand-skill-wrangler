@@ -4,9 +4,9 @@ Canonical source: <https://sans-io.readthedocs.io/>
 
 ## What these files contain
 
-| File | Contents |
-| --- | --- |
-| `index.md` | Landing page: motivation, registry of 19+ real-world Python implementations, helper libraries |
+| File                | Contents                                                                                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index.md`          | Landing page: motivation, registry of 19+ real-world Python implementations, helper libraries                                                          |
 | `how-to-sans-io.md` | Full how-to guide: definitions, benefits (simplicity/testability/correctness/reusability), design techniques (inputs/outputs, events, I/O integration) |
 
 ## Key points for the agent
@@ -15,10 +15,10 @@ Canonical source: <https://sans-io.readthedocs.io/>
 
 **Why it matters (from the source):**
 
-- *Simplicity* — no sockets means no unexpected failure modes; the only concern is buffering.
-- *Testability* — pass raw bytes in, assert bytes/events out; no mocking, no event loops, 100% branch coverage is realistic.
-- *Correctness* — fewer control-flow paths → higher confidence in interoperability.
-- *Reusability* — one protocol core works with asyncio, Twisted, Trio, threads, WASM, or any future I/O model without changes.
+- _Simplicity_ — no sockets means no unexpected failure modes; the only concern is buffering.
+- _Testability_ — pass raw bytes in, assert bytes/events out; no mocking, no event loops, 100% branch coverage is realistic.
+- _Correctness_ — fewer control-flow paths → higher confidence in interoperability.
+- _Reusability_ — one protocol core works with asyncio, Twisted, Trio, threads, WASM, or any future I/O model without changes.
 
 **Two event-emission styles (from how-to-sans-io.md):**
 

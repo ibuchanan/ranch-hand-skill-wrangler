@@ -1,4 +1,5 @@
 # README的艺术
+
 <!--
 Notes on Chinese formatting:
 
@@ -6,6 +7,7 @@ Notes on Chinese formatting:
 * Do not try to use line breaks for Chinese, or you get a bunch of extra spaces. If you find the source ugly without linebreak, blame markdown and let it be.
 -->
 ## 词源
+
 “README”（读我）这个词从何而来？
 
 正式命名的日期可以追溯到**至少** 1970 年和 [PDP-10](http://pdp-10.trailing-edge.com/decuslib10-04/01/43,50322/read.me.html)；不过也有可能是来自更早之前放在打孔卡片上的便签纸，上面潦草地写着的“READ ME!”。
@@ -26,7 +28,6 @@ README 是写给模块创建者的。模块创建者的工作是创建一些能�
 README 也是写给模块使用者的。每个模块的作者同时也是该模块的使用者。Node 有一个非常健康的依赖关联度：没人会处在依赖树的底部。
 
 尽管内容主要是跟 Node 相关，也同样适用于其它语言的生态系统。
-
 
 ## 很多模块，有好有坏
 
@@ -90,7 +91,6 @@ README 必须要有，但是 README 内容的长度和质量没什么关系。�
 
 事实证明 Perl 社区的[圣僧们](http://perlmonks.org)在编写[高质量 README](http://search.cpan.org/~kane/Archive-Tar/lib/Archive/Tar.pm)方面很有经验。CPAN 是值得仔细阅读的优秀资源， 可以学到一个社区如何能够始终如一的编写出高质量的文档。
 
-
 ### 没有 README 就没有抽象
 
 没有 README 意味着开发者需要阅读源码才能理解你的模块。
@@ -100,8 +100,7 @@ Perl 圣僧们所分享的智慧：
 > 只要你的文档是完备的，用户就可以直接使用你的模块而无需去阅读源码。这是非常重要的。通过文档可以在很大程度上将你的模块的外部接口和内部实现进行分离。这样就可以在保持接口不变的情况下，灵活的修改内部实现。
 >
 > 记住: 对模块进行定义的是文档而不是代码。
-——[Ken Williams](http://mathforum.org/ken/perl_modules.html#document)
-
+> ——[Ken Williams](http://mathforum.org/ken/perl_modules.html#document)
 
 ### 关键要素
 
@@ -194,7 +193,7 @@ Perl 圣僧们所分享的智慧：
     c. 对于 `opts` 对象参数，描述它所接受的所有的 keys 和 values
 
     d. 为每个API提供一个小的调用示例，如果它们的用法不明显或是在 **用法** 部分没有体现。
-      不过，也有可能是函数太复杂了，需要进行重构，划分成更细粒度的函数，或者整体删除。
+    不过，也有可能是函数太复杂了，需要进行重构，划分成更细粒度的函数，或者整体删除。
 
     e. 为特殊术语建立链接! 在markdown中你可以把[脚注](https://daringfireball.net/projects/markdown/syntax#link) 放在文档的末尾，可以很方便的多次引用它们。[这儿](https://github.com/noffle/common-readme/blob/master/api_formatting.md)有一些我的API文档格式的个人偏好。
 
@@ -208,7 +207,7 @@ Perl 圣僧们所分享的智慧：
 
 11. 最后，请记住你的代码仓库和其中的README存在的时间要比你的[代码仓库托管主机](https://github.com)和你链接到的其它任何东西--特别是图片--的时间都要长久。所以**内嵌**任何对将来要获取你的作品的用户来说是重要的东西。
 
-## 奖励：*common-readme*
+## 奖励：_common-readme_
 
 不是巧合， 这也是
 [**common-readme**](https://github.com/noffle/common-readme)用的文档格式，一个README写作指南和方便的command-line生成器。如果你喜欢这儿的内容，通过`common-readme`你可以节省编写README的时间。你也可以找到使用这个格式的真实的模块的例子。
@@ -219,15 +218,15 @@ Perl 圣僧们所分享的智慧：
 
 理论总是好的，但优秀的README长什么样呢？这里有一些我认为体现了本文原则的实例：
 
-*   [https://github.com/noffle/ice-box](https://github.com/noffle/ice-box)
-*   [https://github.com/substack/quote-stream](https://github.com/substack/quote-stream)
-*   [https://github.com/feross/bittorrent-dht](https://github.com/feross/bittorrent-dht)
-*   [https://github.com/mikolalysenko/box-intersect](https://github.com/mikolalysenko/box-intersect)
-*   [https://github.com/freeman-lab/pixel-grid](https://github.com/freeman-lab/pixel-grid)
-*   [https://github.com/mafintosh/torrent-stream](https://github.com/mafintosh/torrent-stream)
-*   [https://github.com/pull-stream/pull-stream](https://github.com/pull-stream/pull-stream)
-*   [https://github.com/substack/tape](https://github.com/substack/tape)
-*   [https://github.com/yoshuawuyts/vmd](https://github.com/yoshuawuyts/vmd)
+-   [https://github.com/noffle/ice-box](https://github.com/noffle/ice-box)
+-   [https://github.com/substack/quote-stream](https://github.com/substack/quote-stream)
+-   [https://github.com/feross/bittorrent-dht](https://github.com/feross/bittorrent-dht)
+-   [https://github.com/mikolalysenko/box-intersect](https://github.com/mikolalysenko/box-intersect)
+-   [https://github.com/freeman-lab/pixel-grid](https://github.com/freeman-lab/pixel-grid)
+-   [https://github.com/mafintosh/torrent-stream](https://github.com/mafintosh/torrent-stream)
+-   [https://github.com/pull-stream/pull-stream](https://github.com/pull-stream/pull-stream)
+-   [https://github.com/substack/tape](https://github.com/substack/tape)
+-   [https://github.com/yoshuawuyts/vmd](https://github.com/yoshuawuyts/vmd)
 
 如果你遇到了认为不错的例子，请向我发起[pull request](https://github.com/noffle/art-of-readme/pulls)!
 
@@ -246,7 +245,6 @@ Perl 圣僧们所分享的智慧：
 - [x] 不要依赖图片传递关键信息
 - [x] 许可证
 
-
 ## 作者
 
 我是 [noffle](http://blog.eight45.net/about/)。联系方式：
@@ -255,7 +253,6 @@ Perl 圣僧们所分享的智慧：
 
 这个小项目于5月份诞生在柏林的squatconf，在那儿我钻研Perl的圣僧们怎么编写他们的文档，同时叹息在Node生态系统中的我写的README。它促使我创建了
 [common-readme](https://github.com/noffle/common-readme)。尽管"README Tips"部分满是tips，我仍然决定集中写一篇关于如何编写README的文章。于是，Art of README诞生了!
-
 
 ## 脚注
 

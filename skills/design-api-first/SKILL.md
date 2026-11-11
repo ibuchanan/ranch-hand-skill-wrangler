@@ -31,7 +31,7 @@ Design and iterate on API specifications using a contract-first approach. Priori
 4.  **Feedback & Iteration**.
     - Share the specification and mock with stakeholders (PMs, Developers, Architects).
     - Collect feedback on naming, structure, and usability.
-    - Iterate on the specification *before* writing any implementation code.
+    - Iterate on the specification _before_ writing any implementation code.
 5.  **Validate & Enforce**.
     - Run API linting (e.g., `spectral`) to ensure compliance with organizational style guides.
     - Check for breaking changes against previous versions using schema comparison tools.
@@ -54,4 +54,3 @@ Do not load these by default. Read the smallest reference that answers the curre
 - **Truth at Source**: The specification is the source of truth. Documentation and mocks must be auto-generated from the spec to prevent drift.
 - **Consumer Focus**: Design for the consumer's needs, not the backend's internal implementation details.
 - **Backward Compatibility**: Plan versioning (SemVer) and deprecation paths from the start to avoid breaking consumers.
-

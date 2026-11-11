@@ -1,4 +1,4 @@
-- description: 'forge-connection-config guides a Forge admin connection setup review'
+- description: "forge-connection-config guides a Forge admin connection setup review"
   vars:
     skill_path: "src/skills/forge-connection-config/SKILL.md"
     task: |

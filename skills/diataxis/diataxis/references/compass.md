@@ -8,8 +8,8 @@ Diátaxis is built on two fundamental dimensions of craft:
 
 ### Axis 1: Action vs Cognition
 
-- **Action**: Practical knowledge—knowing *how*, what we do
-- **Cognition**: Theoretical knowledge—knowing *that*, what we think
+- **Action**: Practical knowledge—knowing _how_, what we do
+- **Cognition**: Theoretical knowledge—knowing _that_, what we think
 
 ### Axis 2: Acquisition vs Application
 
@@ -55,12 +55,12 @@ Use these two questions to classify any content:
 
 ### The Compass Table
 
-| Content informs... | And serves... | Therefore it's... |
-|--------------------|---------------|-------------------|
-| Action | Acquisition (study) | **Tutorial** |
-| Action | Application (work) | **How-to Guide** |
-| Cognition | Application (work) | **Reference** |
-| Cognition | Acquisition (study) | **Explanation** |
+| Content informs... | And serves...       | Therefore it's... |
+| ------------------ | ------------------- | ----------------- |
+| Action             | Acquisition (study) | **Tutorial**      |
+| Action             | Application (work)  | **How-to Guide**  |
+| Cognition          | Application (work)  | **Reference**     |
+| Cognition          | Acquisition (study) | **Explanation**   |
 
 ## Applying the Compass
 
@@ -70,20 +70,22 @@ The compass is applied by examining the content against two criteria:
 
 The following signals indicate orientation:
 
-| Signal | Indicates |
-|--------|-----------|
-| Steps to follow | Action-oriented |
-| Descriptions of how things are | Cognition-oriented |
-| Learning context assumed | Acquisition-oriented |
-| Working context assumed | Application-oriented |
+| Signal                         | Indicates            |
+| ------------------------------ | -------------------- |
+| Steps to follow                | Action-oriented      |
+| Descriptions of how things are | Cognition-oriented   |
+| Learning context assumed       | Acquisition-oriented |
+| Working context assumed        | Application-oriented |
 
 ### Axis Determination
 
 **Action vs Cognition signals:**
+
 - Procedures, commands, things to do → Action
 - Descriptions, facts, concepts → Cognition
 
 **Acquisition vs Application signals:**
+
 - Reader is learning/studying → Acquisition
 - Reader is working/doing their job → Application
 
@@ -97,17 +99,17 @@ The compass questions can be asked in different ways:
 
 ### For Action vs Cognition
 
-- "Is this about what to *do* or what to *know*?"
-- "Am I writing about *activities* or *information*?"
-- "Will the reader *perform* something or *understand* something?"
-- "Does this contain *instructions* or *descriptions*?"
+- "Is this about what to _do_ or what to _know_?"
+- "Am I writing about _activities_ or _information_?"
+- "Will the reader _perform_ something or _understand_ something?"
+- "Does this contain _instructions_ or _descriptions_?"
 
 ### For Acquisition vs Application
 
-- "Is the reader at *study* or at *work*?"
-- "Is this for *learning* or *doing the job*?"
-- "Is the reader *gaining* skills or *using* skills?"
-- "Would this be read *before* or *during* work?"
+- "Is the reader at _study_ or at _work_?"
+- "Is this for _learning_ or _doing the job_?"
+- "Is the reader _gaining_ skills or _using_ skills?"
+- "Would this be read _before_ or _during_ work?"
 
 ## Compass Examples
 
@@ -116,6 +118,7 @@ The compass questions can be asked in different ways:
 > **Content**: "The `/users` endpoint accepts GET and POST requests. GET returns a list of users; POST creates a new user. Required fields: name (string), email (string)."
 
 **Analysis**:
+
 - Action or Cognition? → **Cognition** (describes what the endpoint does)
 - Acquisition or Application? → **Application** (used while building)
 
@@ -127,6 +130,7 @@ The compass questions can be asked in different ways:
 > **Content**: "In this guide, we'll build a simple web application. First, create a new project directory. Then initialize npm..."
 
 **Analysis**:
+
 - Action or Cognition? → **Action** (steps to follow)
 - Acquisition or Application? → **Acquisition** (learning the system)
 
@@ -138,6 +142,7 @@ The compass questions can be asked in different ways:
 > **Content**: "To enable SSL for your domain: 1. Generate a certificate signing request. 2. Submit to certificate authority. 3. Install the certificate..."
 
 **Analysis**:
+
 - Action or Cognition? → **Action** (procedures to follow)
 - Acquisition or Application? → **Application** (doing a work task)
 
@@ -149,6 +154,7 @@ The compass questions can be asked in different ways:
 > **Content**: "Microservices emerged as a response to the limitations of monolithic architecture. When a system grows, a monolith becomes increasingly difficult to modify..."
 
 **Analysis**:
+
 - Action or Cognition? → **Cognition** (concepts and reasoning)
 - Acquisition or Application? → **Acquisition** (understanding, not working)
 
@@ -167,11 +173,11 @@ Conflicting signals typically indicate one of three conditions:
 
 ### Confidence Levels
 
-| Confidence | Criteria |
-|------------|----------|
-| High | Clear signals on both axes |
-| Medium | Clear on one axis, uncertain on the other |
-| Low | Signals conflict or are weak |
+| Confidence | Criteria                                  |
+| ---------- | ----------------------------------------- |
+| High       | Clear signals on both axes                |
+| Medium     | Clear on one axis, uncertain on the other |
+| Low        | Signals conflict or are weak              |
 
 Classification reports include evidence supporting the determination.
 
@@ -215,12 +221,12 @@ Typically mixed: introduction (explanation), quick start (tutorial), installatio
 
 The classification process follows this sequence:
 
-| Phase | Activity |
-|-------|----------|
-| Input | Content (or request for content) is examined |
-| Axis 1 | Action or Cognition determination |
-| Axis 2 | Acquisition or Application determination |
-| Resolution | Cross-reference yields quadrant |
-| Validation | Check for conflicting signals |
-| Output | Classification with confidence and evidence |
-| Exception | Mixed content triggers restructuring recommendation |
+| Phase      | Activity                                            |
+| ---------- | --------------------------------------------------- |
+| Input      | Content (or request for content) is examined        |
+| Axis 1     | Action or Cognition determination                   |
+| Axis 2     | Acquisition or Application determination            |
+| Resolution | Cross-reference yields quadrant                     |
+| Validation | Check for conflicting signals                       |
+| Output     | Classification with confidence and evidence         |
+| Exception  | Mixed content triggers restructuring recommendation |

@@ -6,11 +6,11 @@ This reference documents common documentation violations, how to detect them, an
 
 When flagging violations, calibrate confidence as follows:
 
-| Confidence | Criteria |
-|------------|----------|
-| **high** | Multiple strong signals; pattern is unambiguous |
+| Confidence | Criteria                                                      |
+| ---------- | ------------------------------------------------------------- |
+| **high**   | Multiple strong signals; pattern is unambiguous               |
 | **medium** | Clear signals present but context could justify; needs review |
-| **low** | Weak signals; could be intentional; flag for human judgment |
+| **low**    | Weak signals; could be intentional; flag for human judgment   |
 
 ---
 
@@ -35,30 +35,35 @@ Explanation within tutorials interrupts the action sequence. Cognitive load incr
 ### Positive Counterexample
 
 **Violation:**
+
 ```markdown
 ## Step 3: Create the Database
 
-Before we create the database, it's important to understand how PostgreSQL 
-handles tablespaces. A tablespace is a location on disk where PostgreSQL 
-stores data files. By default, PostgreSQL creates two tablespaces: pg_default 
+Before we create the database, it's important to understand how PostgreSQL
+handles tablespaces. A tablespace is a location on disk where PostgreSQL
+stores data files. By default, PostgreSQL creates two tablespaces: pg_default
 and pg_global. The pg_default tablespace is used for...
 [500 words of explanation]
 ...Now, run this command:
 ```
 
 **Compliant:**
-```markdown
+
+````markdown
 ## Step 3: Create the Database
 
 Run:
+
 ```bash
 createdb myapp_development
 ```
+````
 
-You'll see no output if successful. We're using PostgreSQL's default settings, 
-which work well for development. (For tablespace configuration, see the 
+You'll see no output if successful. We're using PostgreSQL's default settings,
+which work well for development. (For tablespace configuration, see the
 Reference guide.)
-```
+
+````
 
 ### Compliant Pattern
 
@@ -100,10 +105,11 @@ process of making your application available to users. There are many ways
 to deploy: you could use a traditional server, a cloud platform, or containers.
 
 Let's start by learning about environments. An environment is...
-```
+````
 
 **Compliant:**
-```markdown
+
+````markdown
 # How to Deploy to Production
 
 Prerequisites: Application passing CI, production credentials configured.
@@ -111,23 +117,28 @@ Prerequisites: Application passing CI, production credentials configured.
 ## Steps
 
 1. Tag the release:
+
    ```bash
    git tag -a v1.2.0 -m "Release 1.2.0"
    git push origin v1.2.0
    ```
+````
 
 2. Deploy to production:
+
    ```bash
    ./scripts/deploy.sh production v1.2.0
    ```
 
 3. Verify the deployment:
+
    ```bash
    curl https://api.example.com/health
    ```
 
 If deployment fails, see Troubleshooting: Failed Deployments.
-```
+
+````
 
 ### Compliant Pattern
 
@@ -168,19 +179,20 @@ When setting up logging, you'll first want to think about your log levels.
 I personally recommend starting with INFO level for production because it 
 gives you enough detail without overwhelming your storage. You should also 
 consider where you want your logs to go...
-```
+````
 
 **Compliant:**
+
 ```markdown
 # Configuration Options
 
 ## Logging
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `log_level` | string | `"INFO"` | Minimum level to log. Values: `DEBUG`, `INFO`, `WARN`, `ERROR` |
-| `log_output` | string | `"stdout"` | Log destination. Values: `stdout`, `stderr`, `file`, `syslog` |
-| `log_file` | string | `null` | Path to log file. Required if `log_output` is `file` |
+| Option       | Type   | Default    | Description                                                    |
+| ------------ | ------ | ---------- | -------------------------------------------------------------- |
+| `log_level`  | string | `"INFO"`   | Minimum level to log. Values: `DEBUG`, `INFO`, `WARN`, `ERROR` |
+| `log_output` | string | `"stdout"` | Log destination. Values: `stdout`, `stderr`, `file`, `syslog`  |
+| `log_file`   | string | `null`     | Path to log file. Required if `log_output` is `file`           |
 
 See How-to: Configure Logging for setup guidance.
 ```
@@ -217,23 +229,27 @@ Procedures interrupt discursive flow. Reader context switches between understand
 ### Positive Counterexample
 
 **Violation:**
-```markdown
+
+````markdown
 # Understanding Authentication
 
 Authentication in our system uses JWT tokens. Here's how to set it up:
 
 1. First, install the auth library:
+
    ```bash
    npm install @our/auth
    ```
+````
 
 2. Configure the secret key:
+
    ```javascript
    auth.configure({ secret: process.env.JWT_SECRET });
    ```
 
 3. Add the middleware to your routes...
-```
+````
 
 **Compliant:**
 ```markdown
@@ -258,7 +274,7 @@ favors JWT.
 The cryptographic guarantee depends entirely on secret management. A 
 compromised secret invalidates all tokens and requires rotation. See 
 How-to: Rotate JWT Secrets for the operational procedure.
-```
+````
 
 ### Compliant Pattern
 
@@ -306,20 +322,26 @@ Multiple user needs addressed in single document. Reader must filter for relevan
 ### Positive Counterexample
 
 **Violation:**
+
 ```markdown
 # User Authentication
 
 ## Introduction (Explanation)
+
 Authentication is the process of verifying identity...
 
 ## Getting Started (Tutorial)
+
 Let's build a login form. First, create a new component...
 
 ## API Reference (Reference)
+
 ### `authenticate(credentials)`
+
 Parameters: username, password...
 
 ## Configuring SSO (How-to)
+
 To enable single sign-on, follow these steps...
 ```
 
@@ -327,7 +349,7 @@ To enable single sign-on, follow these steps...
 Split into four documents:
 
 - `tutorials/authentication-basics.md` - Tutorial
-- `how-to/configure-sso.md` - How-to guide  
+- `how-to/configure-sso.md` - How-to guide
 - `reference/auth-api.md` - Reference
 - `explanation/auth-architecture.md` - Explanation
 
@@ -348,12 +370,12 @@ Compliant documentation sets exhibit these characteristics:
 
 Some quadrant pairs are frequently confused because they share one axis:
 
-| Blur Zone | Shared Axis | Distinction |
-|-----------|-------------|-------------|
-| Tutorial ↔ How-to | Action | Study vs Work |
-| Reference ↔ Explanation | Cognition | Work vs Study |
-| Tutorial ↔ Explanation | Acquisition | Action vs Cognition |
-| How-to ↔ Reference | Application | Action vs Cognition |
+| Blur Zone               | Shared Axis | Distinction         |
+| ----------------------- | ----------- | ------------------- |
+| Tutorial ↔ How-to       | Action      | Study vs Work       |
+| Reference ↔ Explanation | Cognition   | Work vs Study       |
+| Tutorial ↔ Explanation  | Acquisition | Action vs Cognition |
+| How-to ↔ Reference      | Application | Action vs Cognition |
 
 When classification is unclear, ask:
 

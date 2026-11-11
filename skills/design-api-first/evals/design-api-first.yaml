@@ -1,4 +1,4 @@
-- description: 'design-api-first walks through a new REST API from scratch'
+- description: "design-api-first walks through a new REST API from scratch"
   vars:
     skill_path: "src/skills/design-api-first/SKILL.md"
     task: |
@@ -28,7 +28,7 @@
       guardrails: 2
       references: 2
 
-- description: 'design-api-first flags Atlassian governance and AI-agent design concerns'
+- description: "design-api-first flags Atlassian governance and AI-agent design concerns"
   vars:
     skill_path: "src/skills/design-api-first/SKILL.md"
     task: |

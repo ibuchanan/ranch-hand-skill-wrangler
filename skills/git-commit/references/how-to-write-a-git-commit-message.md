@@ -3,7 +3,7 @@
 > Source: https://chris.beams.io/posts/git-commit/
 > Author: Chris Beams (cbeams), 31 Aug 2014
 
-Commit messages matter. A well-crafted Git commit message is the best way to communicate *context* about a change to fellow developers (and to your future self). A diff tells you *what* changed, but only the commit message can properly tell you *why*.
+Commit messages matter. A well-crafted Git commit message is the best way to communicate _context_ about a change to fellow developers (and to your future self). A diff tells you _what_ changed, but only the commit message can properly tell you _why_.
 
 ## The Seven Rules of a Great Git Commit Message
 
@@ -13,7 +13,7 @@ Commit messages matter. A well-crafted Git commit message is the best way to com
 4. Do not end the subject line with a period
 5. Use the imperative mood in the subject line
 6. Wrap the body at 72 characters
-7. Use the body to explain *what* and *why* vs. *how*
+7. Use the body to explain _what_ and _why_ vs. _how_
 
 ### Template
 
@@ -85,10 +85,10 @@ Imperative mood means "written as if giving a command or instruction." Git itsel
 
 **Test:** a properly formed subject line should complete the sentence: *"If applied, this commit will ___"*
 
-- ✅ If applied, this commit will *refactor subsystem X for readability*
-- ✅ If applied, this commit will *remove deprecated methods*
-- ❌ If applied, this commit will *~~fixed bug with Y~~*
-- ❌ If applied, this commit will *~~changing behavior of X~~*
+- ✅ If applied, this commit will _refactor subsystem X for readability_
+- ✅ If applied, this commit will _remove deprecated methods_
+- ❌ If applied, this commit will _~~fixed bug with Y~~_
+- ❌ If applied, this commit will _~~changing behavior of X~~_
 
 > Use of the imperative is important only in the subject line. You can relax this restriction in the body.
 
@@ -98,7 +98,7 @@ Git never wraps text automatically. Wrap manually at 72 characters so Git has ro
 
 ### 7. Use the body to explain what and why vs. how
 
-Focus on making clear *why* you made the change — the way things worked before, what was wrong with that, and why you solved it the way you did. The code explains *how*; the commit message explains *why*.
+Focus on making clear _why_ you made the change — the way things worked before, what was wrong with that, and why you solved it the way you did. The code explains _how_; the commit message explains _why_.
 
 ## Why commit messages matter
 

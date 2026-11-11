@@ -1,6 +1,7 @@
 ---
 name: forge-ui
-description: Use this skill when building, reviewing, or debugging the UI layer of an
+description:
+  Use this skill when building, reviewing, or debugging the UI layer of an
   Atlassian Forge app — choosing between UI Kit and Custom UI, writing xcss()
   styles with design tokens, wiring frontend components to backend resolvers via
   Forge Bridge, declaring image/egress permissions in manifest.yml, or
@@ -31,10 +32,10 @@ accurate information — do not rely on memory alone:
 
 Forge offers two UI models; pick based on requirements:
 
-| Need | Use |
-|------|-----|
-| Native Atlassian look, faster dev, sandboxed security | **UI Kit** (`@forge/react`) |
-| Full control, arbitrary npm packages, complex state | **Custom UI** (iframe + Forge Bridge) |
+| Need                                                  | Use                                   |
+| ----------------------------------------------------- | ------------------------------------- |
+| Native Atlassian look, faster dev, sandboxed security | **UI Kit** (`@forge/react`)           |
+| Full control, arbitrary npm packages, complex state   | **Custom UI** (iframe + Forge Bridge) |
 
 Always prefer UI Kit unless the user explicitly needs something UI Kit cannot
 provide. Custom UI requires additional CSP and egress declarations in
@@ -49,27 +50,27 @@ provide. Custom UI requires additional CSP and egress declarations in
     border-width family)
   - Border width: `"border.width"`
 - `xcss()` accepts **only design token values** — raw CSS property values like
- `"auto"`, `"pointer"`, `"none"`, `"solid"`, or `"transparent"` are
- **invalid** and will cause bundler failures at deploy time. Every value must
- be a token (e.g. `"space.050"`, `"color.background.neutral"`).
+  `"auto"`, `"pointer"`, `"none"`, `"solid"`, or `"transparent"` are
+  **invalid** and will cause bundler failures at deploy time. Every value must
+  be a token (e.g. `"space.050"`, `"color.background.neutral"`).
 - Raw CSS property names that have **no token equivalent** (e.g. `background`,
- `border`, `cursor`) cannot be expressed in `xcss()` at all — omit them and
- rely on the component's default rendering. `Pressable`, for example, naturally
- renders without a visible background or border.
+  `border`, `cursor`) cannot be expressed in `xcss()` at all — omit them and
+  rely on the component's default rendering. `Pressable`, for example, naturally
+  renders without a visible background or border.
 ### Known-unsupported xcss() properties
 
 `tsc` will **not** catch these — they pass TypeScript but fail silently at
 render time (the browser ignores unsupported properties) or cause bundler
 errors. When reviewing any `xcss()` call, scan for these and remove them:
 
-| Property | Why unsupported | Alternative |
-|----------|----------------|-------------|
-| `background` | No token equivalent | Omit; use `backgroundColor` with a color token |
-| `border` | Shorthand; no token equivalent | Use `borderWidth`, `borderStyle`, `borderColor` separately with tokens |
-| `cursor` | No token equivalent | Omit; interactive components (`Pressable`, `Button`) set cursor natively |
-| `flex` | Not in xcss() allowlist | Use `grow="fill"` on `Inline` |
-| `flexBasis` | Not in xcss() allowlist | Use explicit `width`/`height` with size tokens or pixel values |
-| `flexGrow` | Not in xcss() allowlist | Use `grow="fill"` on `Inline` |
+| Property     | Why unsupported                | Alternative                                                              |
+| ------------ | ------------------------------ | ------------------------------------------------------------------------ |
+| `background` | No token equivalent            | Omit; use `backgroundColor` with a color token                           |
+| `border`     | Shorthand; no token equivalent | Use `borderWidth`, `borderStyle`, `borderColor` separately with tokens   |
+| `cursor`     | No token equivalent            | Omit; interactive components (`Pressable`, `Button`) set cursor natively |
+| `flex`       | Not in xcss() allowlist        | Use `grow="fill"` on `Inline`                                            |
+| `flexBasis`  | Not in xcss() allowlist        | Use explicit `width`/`height` with size tokens or pixel values           |
+| `flexGrow`   | Not in xcss() allowlist        | Use `grow="fill"` on `Inline`                                            |
 
 This list is a living record — add newly discovered unsupported properties here.
 

@@ -70,6 +70,7 @@ The SKILL.md file has been enhanced with an "Industry Reference Guidance" sectio
 ## Reference File Processing
 
 All reference files were:
+
 - ✅ Enhanced with OKF-compatible frontmatter
 - ✅ Cleaned of web navigation noise (sidebars, breadcrumbs, search elements)
 - ✅ Code blocks formatted with inline language tags (yaml, javascript, typescript, bash, etc.)
@@ -86,15 +87,15 @@ When authoring lint rule content, consult:
 
 ## Key Takeaways
 
-| Aspect | Standard | Source |
-|--------|----------|--------|
-| **Naming** | Kebab-case, "allow" test | Rustc Dev Guide |
-| **Message Structure** | [Context] + [Problem] + [Alternative] | SKILL.md, ESLint |
-| **Tone** | Objective, imperative, no shame | SKILL.md, ESLint |
-| **Documentation** | Brief + links to authoritative sources | Fixit, Mago |
-| **Categorization** | Clarity, Security, Best Practice, etc. | Mago |
-| **Code in Messages** | Wrap in backticks | Rustc Dev Guide |
-| **Suggestions** | Include applicability level | ESLint, Rustc |
+| Aspect                | Standard                               | Source           |
+| --------------------- | -------------------------------------- | ---------------- |
+| **Naming**            | Kebab-case, "allow" test               | Rustc Dev Guide  |
+| **Message Structure** | [Context] + [Problem] + [Alternative]  | SKILL.md, ESLint |
+| **Tone**              | Objective, imperative, no shame        | SKILL.md, ESLint |
+| **Documentation**     | Brief + links to authoritative sources | Fixit, Mago      |
+| **Categorization**    | Clarity, Security, Best Practice, etc. | Mago             |
+| **Code in Messages**  | Wrap in backticks                      | Rustc Dev Guide  |
+| **Suggestions**       | Include applicability level            | ESLint, Rustc    |
 
 ## Next Steps
 

@@ -4,15 +4,15 @@ This reference provides detailed characteristics for each of the four Diátaxis 
 
 ## Overview Table
 
-| Aspect | Tutorial | How-to | Reference | Explanation |
-|--------|----------|--------|-----------|-------------|
-| **Orientation** | Learning | Goals | Information | Understanding |
-| **Purpose** | Enable acquisition of skill | Enable completion of task | Provide accurate information | Provide context and understanding |
-| **Form** | A lesson | A series of steps | Dry description | Discursive discussion |
-| **User context** | Study | Work | Work | Study |
-| **Content type** | Action | Action | Cognition | Cognition |
-| **Answers** | "Can you teach me...?" | "How do I...?" | "What is...?" | "Why...?" |
-| **Analogy** | Teaching a child to cook | A recipe | Food packaging information | Article on culinary history |
+| Aspect           | Tutorial                    | How-to                    | Reference                    | Explanation                       |
+| ---------------- | --------------------------- | ------------------------- | ---------------------------- | --------------------------------- |
+| **Orientation**  | Learning                    | Goals                     | Information                  | Understanding                     |
+| **Purpose**      | Enable acquisition of skill | Enable completion of task | Provide accurate information | Provide context and understanding |
+| **Form**         | A lesson                    | A series of steps         | Dry description              | Discursive discussion             |
+| **User context** | Study                       | Work                      | Work                         | Study                             |
+| **Content type** | Action                      | Action                    | Cognition                    | Cognition                         |
+| **Answers**      | "Can you teach me...?"      | "How do I...?"            | "What is...?"                | "Why...?"                         |
+| **Analogy**      | Teaching a child to cook    | A recipe                  | Food packaging information   | Article on culinary history       |
 
 ---
 
@@ -60,12 +60,12 @@ Effective tutorials typically exhibit these patterns:
 
 ### Language Patterns
 
-| Do Use | Avoid |
-|--------|-------|
-| "In this tutorial, we will..." | "In this tutorial, you will learn..." |
-| "First, do X" | "First, you need to understand X" |
-| "Now, do Y" | "You might want to consider Y" |
-| "You'll notice that..." | "This is because..." |
+| Do Use                               | Avoid                                  |
+| ------------------------------------ | -------------------------------------- |
+| "In this tutorial, we will..."       | "In this tutorial, you will learn..."  |
+| "First, do X"                        | "First, you need to understand X"      |
+| "Now, do Y"                          | "You might want to consider Y"         |
+| "You'll notice that..."              | "This is because..."                   |
 | "We're using X because it's simpler" | "X works by..." [extended explanation] |
 
 ### Food Analogy
@@ -118,12 +118,12 @@ Effective how-to guides typically exhibit these patterns:
 
 ### Language Patterns
 
-| Do Use | Avoid |
-|--------|-------|
-| "This guide shows you how to..." | "Let's learn how to..." |
-| "To do X, do Y" | "Before we begin, let's understand..." |
-| "If you want X, then..." | "First, you need to know that..." |
-| "Refer to the reference for options" | [Complete list of all options inline] |
+| Do Use                               | Avoid                                  |
+| ------------------------------------ | -------------------------------------- |
+| "This guide shows you how to..."     | "Let's learn how to..."                |
+| "To do X, do Y"                      | "Before we begin, let's understand..." |
+| "If you want X, then..."             | "First, you need to know that..."      |
+| "Refer to the reference for options" | [Complete list of all options inline]  |
 
 ### Food Analogy
 
@@ -175,12 +175,12 @@ Effective reference documentation typically exhibits these patterns:
 
 ### Language Patterns
 
-| Do Use | Avoid |
-|--------|-------|
-| "X is..." | "You should use X when..." |
-| "The options are: A, B, C" | "I recommend using A because..." |
-| "Returns: Y" | "This will give you Y, which you can then..." |
-| "Parameters: name (string)" | "First, pass the name parameter..." |
+| Do Use                      | Avoid                                         |
+| --------------------------- | --------------------------------------------- |
+| "X is..."                   | "You should use X when..."                    |
+| "The options are: A, B, C"  | "I recommend using A because..."              |
+| "Returns: Y"                | "This will give you Y, which you can then..." |
+| "Parameters: name (string)" | "First, pass the name parameter..."           |
 
 ### Food Analogy
 
@@ -232,13 +232,13 @@ Effective explanation documentation typically exhibits these patterns:
 
 ### Language Patterns
 
-| Do Use | Avoid |
-|--------|-------|
-| "The reason for X is..." | "To do X, first..." |
-| "This is because..." | "Step 1: ..." |
-| "Consider that..." | "Run the following command..." |
-| "An alternative approach would be..." | "The function returns..." |
-| "Historically, this arose from..." | "In this tutorial, we'll..." |
+| Do Use                                | Avoid                          |
+| ------------------------------------- | ------------------------------ |
+| "The reason for X is..."              | "To do X, first..."            |
+| "This is because..."                  | "Step 1: ..."                  |
+| "Consider that..."                    | "Run the following command..." |
+| "An alternative approach would be..." | "The function returns..."      |
+| "Historically, this arose from..."    | "In this tutorial, we'll..."   |
 
 ### Food Analogy
 
@@ -251,6 +251,7 @@ Explanation is like **an article on culinary social history**: why we eat what w
 ### Tutorial ↔ How-to (Action axis)
 
 Both inform action, but:
+
 - **Tutorial**: User is learning (acquisition), instructor is responsible
 - **How-to**: User is working (application), user is responsible
 
@@ -259,6 +260,7 @@ Both inform action, but:
 ### Reference ↔ Explanation (Cognition axis)
 
 Both inform cognition, but:
+
 - **Reference**: User is working, needs facts to apply
 - **Explanation**: User is studying, wants to understand
 
@@ -267,6 +269,7 @@ Both inform cognition, but:
 ### Tutorial ↔ Explanation (Acquisition axis)
 
 Both serve acquisition, but:
+
 - **Tutorial**: User learns by doing (action)
 - **Explanation**: User learns by understanding (cognition)
 
@@ -275,6 +278,7 @@ Both serve acquisition, but:
 ### How-to ↔ Reference (Application axis)
 
 Both serve application, but:
+
 - **How-to**: User needs to do something (action)
 - **Reference**: User needs to know something (cognition)
 

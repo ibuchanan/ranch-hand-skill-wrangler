@@ -6,12 +6,12 @@ Use this reference when a README documents commands, examples, APIs, package met
 
 Classify each README promise by how it can be kept true:
 
-| Promise type | Examples | Preferred evidence |
-| --- | --- | --- |
-| Runnable | install commands, quick starts, CLI examples, first-run paths | execute in tests or smoke checks |
-| Structural | headings, required sections, links, referenced files | Markdown/static checks |
-| Source-of-truth | package name, scripts, exports, license, env vars, config keys | compare to manifests, schemas, generated docs, or code |
-| Human judgment | value proposition, caveats, audience fit, support expectations | evidence-check against repo/product facts and keep honest |
+| Promise type    | Examples                                                       | Preferred evidence                                        |
+| --------------- | -------------------------------------------------------------- | --------------------------------------------------------- |
+| Runnable        | install commands, quick starts, CLI examples, first-run paths  | execute in tests or smoke checks                          |
+| Structural      | headings, required sections, links, referenced files           | Markdown/static checks                                    |
+| Source-of-truth | package name, scripts, exports, license, env vars, config keys | compare to manifests, schemas, generated docs, or code    |
+| Human judgment  | value proposition, caveats, audience fit, support expectations | evidence-check against repo/product facts and keep honest |
 
 Do not document behavior that is not supported by repository evidence, user-provided facts, or a canonical external source.
 
@@ -44,12 +44,12 @@ For open-source libraries/packages, statically check that the README includes th
 
 Classify fenced shell commands before running them:
 
-| Command class | Action |
-| --- | --- |
-| read-only or local validation | may run when safe |
-| build/test/lint | may run as targeted validation |
+| Command class                                           | Action                                        |
+| ------------------------------------------------------- | --------------------------------------------- |
+| read-only or local validation                           | may run when safe                             |
+| build/test/lint                                         | may run as targeted validation                |
 | install, publish, deploy, destructive, external-service | verify existence or document as manual/opt-in |
-| package scripts | verify against `package.json` scripts |
+| package scripts                                         | verify against `package.json` scripts         |
 
 For npm repositories, check that documented `npm run <script>` commands exist. Do not assume another package manager unless the repo declares it.
 
@@ -68,15 +68,15 @@ If examples are illustrative and not executable, label them clearly and avoid im
 
 Compare README facts to canonical repo sources:
 
-| README fact | Source of truth |
-| --- | --- |
-| package name, version policy, license | `package.json`, `LICENSE` |
-| package scripts | `package.json` scripts |
-| dependency/tooling claims | manifests, lockfiles, config files |
-| exports/import paths | package entrypoints, TypeScript declarations, tests |
-| CLI flags/options | CLI parser or generated help |
-| environment variables/config keys | schema/config module |
-| API paths/schemas | OpenAPI spec or generated API docs |
+| README fact                           | Source of truth                                     |
+| ------------------------------------- | --------------------------------------------------- |
+| package name, version policy, license | `package.json`, `LICENSE`                           |
+| package scripts                       | `package.json` scripts                              |
+| dependency/tooling claims             | manifests, lockfiles, config files                  |
+| exports/import paths                  | package entrypoints, TypeScript declarations, tests |
+| CLI flags/options                     | CLI parser or generated help                        |
+| environment variables/config keys     | schema/config module                                |
+| API paths/schemas                     | OpenAPI spec or generated API docs                  |
 
 Prefer generated reference docs or links for large, fast-changing surfaces. Do not copy exhaustive generated facts into the README unless they are automatically checked.
 

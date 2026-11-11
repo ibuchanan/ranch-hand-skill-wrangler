@@ -31,27 +31,27 @@ There are three commands:
 
 ### Comment
 
-| | |
-|---|---|
-| **Syntax** | `<ignored text> <ISSUE_KEY> <ignored text> #comment <comment_string>` |
-| **Example** | `JRA-34 #comment corrected indent issue` |
-| **Notes** | The committer's email address must match exactly one Jira Software user with permission to comment on work items in that space. |
+|             |                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Syntax**  | `<ignored text> <ISSUE_KEY> <ignored text> #comment <comment_string>`                                                           |
+| **Example** | `JRA-34 #comment corrected indent issue`                                                                                        |
+| **Notes**   | The committer's email address must match exactly one Jira Software user with permission to comment on work items in that space. |
 
 ### Time
 
-| | |
-|---|---|
-| **Syntax** | `<ignored text> <ISSUE_KEY> <ignored text> #time <value>w <value>d <value>h <value>m <comment_string>` |
-| **Example** | `JRA-34 #time 1w 2d 4h 30m Total work logged` |
-| **Notes** | Records 1 week, 2 days, 4 hours and 30 minutes against the work item and adds the comment in the Work Log tab. Values for `w`, `d`, `h`, `m` can be decimal numbers. The comment is added automatically without needing `#comment`. Time tracking must be enabled by your Jira admin. |
+|             |                                                                                                                                                                                                                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Syntax**  | `<ignored text> <ISSUE_KEY> <ignored text> #time <value>w <value>d <value>h <value>m <comment_string>`                                                                                                                                                                                |
+| **Example** | `JRA-34 #time 1w 2d 4h 30m Total work logged`                                                                                                                                                                                                                                         |
+| **Notes**   | Records 1 week, 2 days, 4 hours and 30 minutes against the work item and adds the comment in the Work Log tab. Values for `w`, `d`, `h`, `m` can be decimal numbers. The comment is added automatically without needing `#comment`. Time tracking must be enabled by your Jira admin. |
 
 ### Workflow transitions
 
-| | |
-|---|---|
-| **Syntax** | `<ignored text> <ISSUE_KEY> <ignored text> #<transition_name> #comment <comment_string>` |
-| **Example** | `JRA-090 #close #comment Fixed this today` |
-| **Notes** | Executes the named workflow transition. The Smart Commit only considers the part of a transition name before the first space — so `#finish` matches `finish work`. Use hyphens to disambiguate: `#finish-work` vs `#finish-review`. When resolving with `#resolve`, you cannot set the Resolution field via Smart Commits. |
+|             |                                                                                                                                                                                                                                                                                                                            |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Syntax**  | `<ignored text> <ISSUE_KEY> <ignored text> #<transition_name> #comment <comment_string>`                                                                                                                                                                                                                                   |
+| **Example** | `JRA-090 #close #comment Fixed this today`                                                                                                                                                                                                                                                                                 |
+| **Notes**   | Executes the named workflow transition. The Smart Commit only considers the part of a transition name before the first space — so `#finish` matches `finish work`. Use hyphens to disambiguate: `#finish-work` vs `#finish-review`. When resolving with `#resolve`, you cannot set the Resolution field via Smart Commits. |
 
 ## Advanced examples
 
@@ -106,8 +106,8 @@ Logs time, adds a comment, and resolves all three work items.
 
 Smart Commits must be enabled in Jira Software, and your SCM tool must be linked:
 
-| Tool | Steps |
-|---|---|
-| Bitbucket Cloud | Link Jira + Bitbucket accounts, then enable Smart Commits in Jira. |
-| GitHub | Link Jira + GitHub accounts, then enable Smart Commits in Jira. |
-| Fisheye/Crucible | Create an app link, then enable Smart Commits in Jira. |
+| Tool             | Steps                                                              |
+| ---------------- | ------------------------------------------------------------------ |
+| Bitbucket Cloud  | Link Jira + Bitbucket accounts, then enable Smart Commits in Jira. |
+| GitHub           | Link Jira + GitHub accounts, then enable Smart Commits in Jira.    |
+| Fisheye/Crucible | Create an app link, then enable Smart Commits in Jira.             |

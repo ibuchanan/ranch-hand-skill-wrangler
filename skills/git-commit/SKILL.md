@@ -58,19 +58,19 @@ Use `git add .` only after checking `git status` and `.gitignore`, and only when
 
 This repo uses git-cliff, so the type controls changelog grouping and version reasoning.
 
-| Type | SemVer impact | Use for |
-| --- | --- | --- |
-| `feat` | MINOR | New feature |
-| `fix` | PATCH | Bug fix |
-| `BREAKING CHANGE` footer or `!` suffix | MAJOR | Breaking API change |
-| `docs` | none | Documentation only |
-| `refactor` | none | Code restructure, no behavior change |
-| `perf` | none | Performance improvement |
-| `test` | none | Adding or fixing tests |
-| `chore` | none | Maintenance such as ignore rules or dependencies |
-| `build` | none | Build system changes |
-| `ci` | none | CI configuration |
-| `revert` | none | Reverts a previous commit |
+| Type                                   | SemVer impact | Use for                                          |
+| -------------------------------------- | ------------- | ------------------------------------------------ |
+| `feat`                                 | MINOR         | New feature                                      |
+| `fix`                                  | PATCH         | Bug fix                                          |
+| `BREAKING CHANGE` footer or `!` suffix | MAJOR         | Breaking API change                              |
+| `docs`                                 | none          | Documentation only                               |
+| `refactor`                             | none          | Code restructure, no behavior change             |
+| `perf`                                 | none          | Performance improvement                          |
+| `test`                                 | none          | Adding or fixing tests                           |
+| `chore`                                | none          | Maintenance such as ignore rules or dependencies |
+| `build`                                | none          | Build system changes                             |
+| `ci`                                   | none          | CI configuration                                 |
+| `revert`                               | none          | Reverts a previous commit                        |
 
 ### 4. Write the commit message
 

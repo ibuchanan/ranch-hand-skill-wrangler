@@ -1,4 +1,4 @@
-- description: 'test-desiderata maps flaky-suite symptoms to concrete desiderata'
+- description: "test-desiderata maps flaky-suite symptoms to concrete desiderata"
   vars:
     skill_path: src/skills/test-desiderata/SKILL.md
     task: |
@@ -28,7 +28,7 @@
       guardrails: 3
       references: 1
 
-- description: 'test-desiderata avoids mechanical coverage advice'
+- description: "test-desiderata avoids mechanical coverage advice"
   vars:
     skill_path: src/skills/test-desiderata/SKILL.md
     task: |
@@ -59,7 +59,7 @@
       guardrails: 3
       references: 1
 
-- description: 'test-desiderata designs new tests around decisions and risks'
+- description: "test-desiderata designs new tests around decisions and risks"
   vars:
     skill_path: src/skills/test-desiderata/SKILL.md
     task: |
@@ -90,7 +90,7 @@
       guardrails: 3
       references: 1
 
-- description: 'test-desiderata protects refactoring with structure-insensitive tests'
+- description: "test-desiderata protects refactoring with structure-insensitive tests"
   vars:
     skill_path: src/skills/test-desiderata/SKILL.md
     task: |

@@ -176,19 +176,19 @@ entirely from the way I/O is done or the way the API is designed. This provides
 the Python community with huge advantages:
 
 - people who want to experiment with simpler or better API designs can do so
-without needing to write a protocol implementation or being constrained by
-the pre-existing API designs.
+  without needing to write a protocol implementation or being constrained by
+  the pre-existing API designs.
 
 - those who want to pursue unusual asynchronous flow control approaches (e.g.
-[curio](https://curio.readthedocs.io/en/latest/)) can obtain new implementations that are compatible with those new
-approaches with minimal effort and without needing to be an expert in all
-protocols.
+  [curio](https://curio.readthedocs.io/en/latest/)) can obtain new implementations that are compatible with those new
+  approaches with minimal effort and without needing to be an expert in all
+  protocols.
 
 - people with unusual or high-performance I/O requirements can take control of
-their own I/O code without needing to rewrite the entire protocol stack. For
-example, people wanting to write high-performance HTTP/2 implementations will
-want to architect their I/O around the [TCP\_NOTSENT\_LOWAT](https://lwn.net/Articles/560082/) socket option,
-which is not easily possible with most I/O-included implementations.
+  their own I/O code without needing to rewrite the entire protocol stack. For
+  example, people wanting to write high-performance HTTP/2 implementations will
+  want to architect their I/O around the [TCP\_NOTSENT\_LOWAT](https://lwn.net/Articles/560082/) socket option,
+  which is not easily possible with most I/O-included implementations.
 
 This also allows us to centralize our work. If all, or even most, Python
 libraries centre around the same small number of implementations of popular
