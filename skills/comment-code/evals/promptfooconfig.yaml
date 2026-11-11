@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+description: 'Evaluate the comment-code skill'
+
+prompts:
+  - file://prompts/main.json
+
+providers:
+  - openai:chat:gpt-4o-mini
+  - anthropic:messages:claude-3-5-sonnet-20240620
+
+defaultTest:
+  options:
+    # Use a strong model for grading assertions
+    provider: anthropic:messages:claude-3-5-sonnet-20240620
+  assert:
+    - type: latency
+      threshold: 15000
+    - type: cost
+      threshold: 0.1
+
+tests:
+  - file://generate-tests.mjs:createCommentCodeTests

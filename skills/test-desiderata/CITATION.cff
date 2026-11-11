@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this skill or its bundled reference materials, please cite it and the relevant upstream sources below."
+title: "Test Desiderata Agent Skill"
+type: software
+license: Apache-2.0
+authors:
+  - name: "Ranch Forge contributors"
+abstract: >-
+  A reusable agent skill for writing, reviewing, and improving automated tests
+  using the Test Desiderata 2.0 framework. Balances production confidence, fast
+  feedback, maintainability, design support, flakiness, diagnosability,
+  isolation, and test brittleness when designing or reviewing test suites.
+keywords:
+  - testing
+  - test-desiderata
+  - software-quality
+  - agent-skills
+  - test-driven-development
+  - code-review
+references:
+  - type: website
+    title: "Test Desiderata"
+    authors:
+      - family-names: Beck
+        given-names: Kent
+    url: "https://testdesiderata.com/"
+    notes: >-
+      Kent Beck's original Test Desiderata framework, published in 2019.
+      This skill builds on the Test Desiderata 2.0 revision by Emily Bache,
+      which adds macro desiderata and reorganizes the original categories.
+  - type: article
+    title: "Test Desiderata 2.0"
+    authors:
+      - family-names: Bache
+        given-names: Emily
+    year: 2025
+    url: "https://emilybache.com/test-desiderata-2-0/"
+    notes: >-
+      Vendored in references/test-desiderata-2.0.md and summarized in
+      references/summary.md. Proposes four macro desiderata (predict success
+      in production, fast feedback, low total cost of ownership, support
+      ongoing code design change) and reorganizes Kent Beck's individual
+      desiderata into a two-level framework.

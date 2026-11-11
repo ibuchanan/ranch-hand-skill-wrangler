@@ -1,0 +1,19 @@
+- description: 'forge-connection-config guides a Forge admin connection setup review'
+  vars:
+    skill_path: "src/skills/forge-connection-config/SKILL.md"
+    task: |
+      I am adding a Jira Forge app configuration flow for a third-party incident API.
+      The admin needs to enter the API base URL and token from a Configure page, the
+      issue panel should show a setup-required state until the app is configured,
+      and uninstall should clean up stored settings. Review the plan and tell me
+      how to wire storage, secrets, resolvers, manifest permissions, health checks,
+      and validation safely.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 4
+      references: 3

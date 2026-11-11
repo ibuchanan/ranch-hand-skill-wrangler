@@ -1,0 +1,8 @@
+type LegacyResponse = {
+  payload: unknown;
+};
+
+export function readLegacyPayload(response: LegacyResponse): string {
+  // @ts-ignore
+  return response.payload.nonExistent;
+}

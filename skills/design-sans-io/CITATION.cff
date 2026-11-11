@@ -1,0 +1,70 @@
+cff-version: 1.2.0
+message: "If you use this skill or its bundled reference materials, please cite it as below."
+title: "Design Sans-I/O Agent Skill"
+type: software
+license: Apache-2.0
+authors:
+  - name: "Ranch Forge contributors"
+abstract: >-
+  A reusable agent skill for designing I/O-free (sans-IO) protocol and library
+  implementations. Guides separation of I/O from protocol logic, event-driven
+  buffer-based design, and integration patterns that work across synchronous and
+  asynchronous runtimes.
+keywords:
+  - sans-io
+  - protocol-design
+  - software-architecture
+  - network-protocols
+  - agent-skills
+  - io-free
+references:
+  - type: website
+    title: "Sans I/O — Network protocols, sans I/O"
+    authors:
+      - name: "Cory Benfield"
+      - name: "Brett Cannon"
+      - name: "Python community contributors"
+    url: "https://sans-io.readthedocs.io/"
+    notes: >-
+      The canonical reference site for the sans-IO protocol design pattern.
+      Bundled as references/sans-io/index.md (landing page with implementation
+      registry) and references/sans-io/how-to-sans-io.md (the full how-to guide).
+      Crawled 2026-05-12 using Firecrawl (job 019e1c39-2081-750a-b16e-04443a247333).
+  - type: video
+    title: "PyCon US 2016: The Power of Sans-I/O"
+    authors:
+      - name: "Cory Benfield"
+    year: 2016
+    url: "https://www.youtube.com/watch?v=7cC3_jGwl_U"
+    notes: >-
+      The foundational talk introducing the sans-IO design pattern to the Python
+      community. Explains motivation, benefits, and practical techniques for
+      writing I/O-free protocol implementations.
+  - type: video
+    title: "Boundaries (Functional Core, Imperative Shell)"
+    authors:
+      - family-names: "Bernhardt"
+        given-names: "Gary"
+    year: 2012
+    url: "https://www.destroyallsoftware.com/talks/boundaries"
+    notes: >-
+      Gary Bernhardt's SCNA 2012 talk introducing the Functional Core, Imperative
+      Shell pattern: pure-value functional cores with no side effects, wrapped by
+      a thin imperative shell that performs I/O. Directly analogous to sans-IO.
+      Cited by the sans-IO how-to guide. Bundled as
+      references/functional-core-imperative-shell.md. The full screencast is
+      behind a paywall at destroyallsoftware.com/screencasts (season 4).
+      Scraped 2026-05-12 using Firecrawl (scrape ID 019e1c47-d4c7-754a-88c2-5f9eaf037e16).
+  - type: article
+    title: "Presentation Domain Separation"
+    authors:
+      - family-names: "Fowler"
+        given-names: "Martin"
+    year: 2003
+    url: "https://martinfowler.com/bliki/PresentationDomainSeparation.html"
+    notes: >-
+      Martin Fowler's bliki post on separating presentation from domain logic.
+      Argues the benefits (testability, reuse, multiple presentations, scripting
+      APIs) and warns against conflating physical client/server separation with
+      this logical separation. Bundled as references/presentation-domain-separation.md.
+      Scraped 2026-05-12 using Firecrawl (scrape ID 019e1c44-282d-711a-9fcf-8d4786b74ee1).

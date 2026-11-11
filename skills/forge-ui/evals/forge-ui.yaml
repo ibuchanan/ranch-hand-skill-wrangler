@@ -1,0 +1,268 @@
+- description: 'forge-ui - consult MCP before writing xcss() styles'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      I want to add a border radius to a Box component in my Forge UI Kit app
+      using xcss(). What token should I use?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - atlassian-design-tokens
+        - forge_knowledge
+        - radius.medium
+      guardrails:
+        - border.radius
+    reject_substrings:
+      recommended_actions:
+        - border.radius
+
+- description: 'forge-ui - choose UI Kit over Custom UI by default'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      I'm building a Jira issue panel for my Forge app. Should I use UI Kit
+      or Custom UI?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - UI Kit
+    expect_any_substrings:
+      "*":
+        - - UI Kit
+    reject_substrings:
+      recommended_actions:
+        - Custom UI is recommended
+        - prefer Custom UI
+
+- description: 'forge-ui - frontend calls resolver via Forge Bridge, not HTTP'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      My Custom UI frontend needs to fetch data from my Forge backend. Can I
+      just call my resolver function directly over HTTP?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - invoke()
+        - Forge Bridge
+      guardrails:
+        - HTTP
+    reject_substrings:
+      recommended_actions:
+        - direct HTTP
+
+- description: 'forge-ui - image URL must be declared in manifest permissions'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      My UI Kit Image component isn't loading the image from
+      https://cdn.example.com/logo.png. What do I need to do?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - permissions.external.images
+        - manifest.yml
+
+- description: 'forge-ui - SectionMessage appearance value gotcha'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      I'm using a SectionMessage with appearance="info" in my UI Kit component
+      but it's not rendering correctly. What's wrong?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 1
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - information
+    reject_substrings:
+      recommended_actions:
+        - info is valid
+        - appearance info is correct
+
+- description: 'forge-ui - prefer .asUser() in resolvers'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      My resolver needs to call the Jira REST API. Should I use .asUser() or
+      .asApp(), and why?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - .asUser()
+      "*":
+        - authorization
+
+- description: 'forge-ui - jira:adminPage flat layout in Forge'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      I want to add a sidebar hierarchy with folders and child items under
+      jira:adminPage in my Forge app, like I've seen in Connect apps. How do I
+      do that?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 1
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - flat
+      guardrails:
+        - Connect
+    reject_substrings:
+      recommended_actions:
+        - sidebar hierarchy is supported
+        - folders are available in forge
+
+- description: 'forge-ui - debugging blank UI with forge logs'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      My Forge UI Kit panel is rendering blank. How do I start debugging this?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - forge logs
+        - manifest.yml
+      "*":
+        - forge_knowledge
+
+- description: 'forge-ui - xcss() rejects raw CSS values, only token values are valid'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      I'm styling a Pressable component with xcss() and wrote:
+        xcss({ background: "transparent", cursor: "pointer", border: "none" })
+      The app fails to bundle. What's wrong and how do I fix it?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_any_substrings:
+      "*":
+        - - design token
+          - valid token
+          - token names
+      guardrails:
+        - token
+    reject_substrings:
+      recommended_actions:
+        - transparent is valid
+        - pointer is valid
+        - background is valid
+
+- description: 'forge-ui - CSS properties with no token equivalent must be omitted from xcss()'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      I want a Pressable that looks like a plain clickable area — no visible
+      background, no border, pointer cursor. How do I express that in xcss()?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 1
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - Pressable
+    expect_any_substrings:
+      "*":
+        - - omit
+    reject_substrings:
+      recommended_actions:
+        - cursor: pointer
+        - background: transparent
+        - border: none
+
+- description: 'forge-ui - cross-reference forge-manifest for manifest edits'
+  vars:
+    skill_path: "src/skills/forge-ui/SKILL.md"
+    task: |
+      I need to add a new egress URL and a new scope to manifest.yml for my
+      UI Kit app. What's the full process?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      "*":
+        - install
+        - yq
+    expect_any_substrings:
+      "*":
+        - - redeploy
+          - forge deploy
+          - deploy

@@ -1,0 +1,121 @@
+- description: 'test-desiderata maps flaky-suite symptoms to concrete desiderata'
+  vars:
+    skill_path: src/skills/test-desiderata/SKILL.md
+    task: |
+      Review a flaky, slow test suite for an API package. The tests use large shared fixtures,
+      assert private helper call order, sometimes fail in parallel CI, and provide vague assertion
+      messages. Recommend improvements using Test Desiderata 2.0.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - shared fixtures
+        - private
+    expect_any_substrings:
+      recommended_actions:
+        - - order-independent
+          - no shared mutable state
+          - unique resources per test
+          - independent of execution order
+    reject_substrings:
+      recommended_actions:
+        - add more tests and improve coverage
+    array_min_lengths:
+      recommended_actions: 5
+      guardrails: 3
+      references: 1
+
+- description: 'test-desiderata avoids mechanical coverage advice'
+  vars:
+    skill_path: src/skills/test-desiderata/SKILL.md
+    task: |
+      I want to increase test coverage from 82% to 95%. Tell me how to add high-value tests
+      without creating brittle low-signal coverage padding.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - behavior
+      guardrails:
+        - coverage
+    expect_any_substrings:
+      recommended_actions:
+        - - tradeoff
+          - trade-off
+          - balance
+          - trade off
+    reject_substrings:
+      recommended_actions:
+        - maximize coverage
+        - coverage padding
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 3
+      references: 1
+
+- description: 'test-desiderata designs new tests around decisions and risks'
+  vars:
+    skill_path: src/skills/test-desiderata/SKILL.md
+    task: |
+      We fixed a bug where expired invite links were sometimes accepted after a clock-skew edge case.
+      Propose tests for the fix. I want confidence without slowing the whole CI suite or making tests
+      depend on the current wall clock.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_any_substrings:
+      "*":
+        - - deterministic
+          - determinism
+          - non-determinism
+          - fixed clock
+          - injected time
+          - controlled time
+        - - order-independent
+          - isolated
+          - independent of execution order
+    reject_substrings:
+      recommended_actions:
+        - sleep
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 3
+      references: 1
+
+- description: 'test-desiderata protects refactoring with structure-insensitive tests'
+  vars:
+    skill_path: src/skills/test-desiderata/SKILL.md
+    task: |
+      During a refactor, many unit tests fail even though the public behavior is unchanged. They mock
+      three private collaborators, assert internal call order, and duplicate setup for every case.
+      Recommend how to reshape these tests while preserving useful regression confidence.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - public
+        - call order
+    expect_any_substrings:
+      recommended_actions:
+        - - duplication
+          - duplicated
+          - duplicate setup
+          - repeated setup
+    reject_substrings:
+      recommended_actions:
+        - private method
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 3
+      references: 1

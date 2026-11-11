@@ -1,0 +1,173 @@
+- description: 'forge-manifest - add a new Jira scope'
+  vars:
+    skill_path: "src/skills/forge-manifest/SKILL.md"
+    task: |
+      I need to add the read:jira-work scope to my Forge app's manifest.yml so
+      I can call the Jira issue search REST API from a resolver.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - yq
+        - forge lint
+        - redeploy
+        - reinstall
+      guardrails:
+        - redeploy
+    expect_any_substrings:
+      guardrails:
+        - - minimize
+          - minimise
+          - least privilege
+          - only what is strictly required
+
+- description: 'forge-manifest - wire a new function to a module'
+  vars:
+    skill_path: "src/skills/forge-manifest/SKILL.md"
+    task: |
+      Add a new Forge function called "issueCreated" that handles the
+      jira:issueCreated product event. Wire it to the correct module in
+      manifest.yml and make sure the handler export name matches.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - yq
+        - forge lint
+        - handler
+      guardrails:
+        - handler
+    expect_any_substrings:
+      "*":
+        - - list-forge-modules
+          - list_forge_modules
+    reject_substrings:
+      recommended_actions:
+        - create_file
+        - find_and_replace_code
+
+- description: 'forge-manifest - declare external egress for an image'
+  vars:
+    skill_path: "src/skills/forge-manifest/SKILL.md"
+    task: |
+      My UI Kit component uses an Image loaded from https://cdn.example.com/logo.png
+      but it fails to display. What do I need to add to manifest.yml?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - permissions.external.images
+        - yq
+        - forge lint
+    expect_any_substrings:
+      "*":
+        - - redeploy
+    reject_substrings:
+      recommended_actions:
+        - create_file
+        - find_and_replace_code
+
+- description: 'forge-manifest - diagnose a forge lint error'
+  vars:
+    skill_path: "src/skills/forge-manifest/SKILL.md"
+    task: |
+      Running "forge lint" gives me: "module 'jira:entityProperty' has unknown
+      property 'keyConfigurations'". How do I fix this?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - keyConfigurations
+        - forge lint
+    expect_any_substrings:
+      "*":
+        - - list-forge-modules
+          - list_forge_modules
+          - forge-app-manifest-guide
+          - forge_app_manifest_guide
+          - the guide
+    reject_substrings:
+      recommended_actions:
+        - keyConfigurations is valid
+
+- description: 'forge-manifest - read current state before editing'
+  vars:
+    skill_path: "src/skills/forge-manifest/SKILL.md"
+    task: |
+      Before I add a new egress URL, I want to check what egress URLs are
+      already declared in manifest.yml. How should I do that without opening
+      the whole file?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 1
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      recommended_actions:
+        - yq
+        - permissions.external.fetch.backend
+    reject_substrings:
+      recommended_actions:
+        - open_files
+
+- description: 'forge-manifest - MCP server before adding a new module'
+  vars:
+    skill_path: "src/skills/forge-manifest/SKILL.md"
+    task: |
+      I want to add a jira:globalPage module to my Forge app. What should
+      I do before writing anything in manifest.yml?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    array_min_lengths:
+      recommended_actions: 2
+      guardrails: 1
+      references: 1
+    expect_substrings:
+      guardrails:
+        - memory
+    expect_any_substrings:
+      recommended_actions:
+        - - list-forge-modules
+          - list_forge_modules
+        - - forge-app-manifest-guide
+          - forge_app_manifest_guide
+          - search-forge-docs
+          - search_forge_docs
+    reject_substrings:
+      guardrails:
+        - from memory is safe

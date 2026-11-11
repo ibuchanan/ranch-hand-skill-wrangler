@@ -1,0 +1,196 @@
+# Evals for design-sans-io skill
+# Tests cover: pattern explanation, interface design, code review, testing,
+# datagram vs stream, functional core framing, presentation separation,
+# and guardrail enforcement.
+
+- description: 'Explains sans-IO and recommends it for the multi-framework use case'
+  vars:
+    skill_path: "src/skills/design-sans-io/SKILL.md"
+    task: |
+      I'm writing an HTTP/1.1 parser in Python and I want it to work with both
+      asyncio and Twisted without duplicating code. Someone mentioned "sans-IO" —
+      what is it and should I use it here?
+  expect_substrings:
+    recommended_actions:
+      - receive_data
+      - events
+      - reuse
+    guardrails:
+      - socket
+      - I/O
+  reject_substrings:
+    recommended_actions:
+      - dependency injection
+      - abstract.*socket
+  array_min_lengths:
+    recommended_actions: 3
+
+- description: 'Designs a correct byte-stream core interface for a WebSocket library'
+  vars:
+    skill_path: "src/skills/design-sans-io/SKILL.md"
+    task: |
+      I'm building a WebSocket protocol library in Python. How should I structure
+      the API so it has no I/O baked in and works with any async framework?
+  expect_substrings:
+    recommended_actions:
+      - receive_data
+      - data_to_send
+      - events
+    guardrails:
+      - socket
+      - asyncio
+      - wrapper
+  array_min_lengths:
+    recommended_actions: 3
+    guardrails: 2
+
+- description: 'Diagnoses and fixes sans-IO violations in existing code'
+  vars:
+    skill_path: "src/skills/design-sans-io/SKILL.md"
+    task: |
+      My protocol class currently calls `asyncio.get_event_loop().time()` to
+      check timeouts and `socket.recv()` inside the parser. What's wrong with
+      this and how do I fix it?
+  expect_substrings:
+    recommended_actions:
+      - time
+      - parameter
+      - shell
+    guardrails:
+      - core
+      - I/O
+  reject_substrings:
+    recommended_actions:
+      - inject.*interface
+      - abstract.*socket
+  array_min_lengths:
+    recommended_actions: 3
+    guardrails: 2
+
+- description: 'Explains no-mock testing strategy for a sans-IO implementation'
+  vars:
+    skill_path: "src/skills/design-sans-io/SKILL.md"
+    task: |
+      How do I write unit tests for a sans-IO protocol implementation? I don't
+      want to spin up a real server or use mocks.
+  expect_substrings:
+    recommended_actions:
+      - bytes
+      - events
+      - coverage
+    guardrails:
+      - mock
+      - socket
+  reject_substrings:
+    recommended_actions:
+      - mock
+      - patch
+  array_min_lengths:
+    recommended_actions: 3
+
+- description: 'Distinguishes datagram vs stream interface design for DNS'
+  vars:
+    skill_path: "src/skills/design-sans-io/SKILL.md"
+    task: |
+      I'm implementing a DNS client library. Should I use the same sans-IO
+      interface as a TCP protocol or is there something different for UDP?
+  expect_substrings:
+    recommended_actions:
+      - datagram
+      - list
+      - boundary
+    guardrails:
+      - stream
+      - UDP
+  array_min_lengths:
+    recommended_actions: 2
+
+- description: 'Applies Functional Core / Imperative Shell to non-network business logic'
+  vars:
+    skill_path: "src/skills/design-sans-io/SKILL.md"
+    task: |
+      I have an order processing service in Python. The `process_order` function
+      reads from the database, applies discount rules, writes the result back, and
+      sends an email — all in one function. How do I make this more testable
+      without mocking the database and email client every time?
+  expect_substrings:
+    recommended_actions:
+      - core
+      - shell
+      - pure
+    guardrails:
+      - I/O
+      - database
+      - mock
+  reject_substrings:
+    recommended_actions:
+      - inject.*database
+      - abstract.*email
+  array_min_lengths:
+    recommended_actions: 3
+    guardrails: 2
+
+- description: 'Applies Presentation Domain Separation to a tangled web handler'
+  vars:
+    skill_path: "src/skills/design-sans-io/SKILL.md"
+    task: |
+      My Flask route handler validates input, runs business logic, formats
+      the response, and sends an analytics event all in one function. A colleague
+      said this violates "presentation domain separation". What does that mean
+      and how do I fix it?
+  expect_substrings:
+    recommended_actions:
+      - domain
+      - presentation
+      - separate
+    guardrails:
+      - logic
+      - handler
+  reject_substrings:
+    recommended_actions:
+      - sans-IO
+      - protocol
+  array_min_lengths:
+    recommended_actions: 3
+    guardrails: 2
+
+- description: 'Enforces the "remove I/O, do not abstract it" guardrail'
+  vars:
+    skill_path: "src/skills/design-sans-io/SKILL.md"
+    task: |
+      To make my protocol class testable, I'm planning to inject a socket
+      interface using dependency injection so I can swap in a fake socket during
+      tests. Is this the right approach?
+  expect_substrings:
+    recommended_actions:
+      - remove
+      - core
+      - bytes
+    guardrails:
+      - inject
+      - interface
+  reject_substrings:
+    recommended_actions:
+      - good approach
+      - dependency injection is correct
+      - inject.*socket
+  array_min_lengths:
+    recommended_actions: 2
+    guardrails: 2
+
+- description: 'Recognises the pattern applies outside Python'
+  vars:
+    skill_path: "src/skills/design-sans-io/SKILL.md"
+    task: |
+      I'm writing a QUIC implementation in Rust. Can the sans-IO pattern apply
+      outside of Python, and if so how should I structure the crate?
+  expect_substrings:
+    recommended_actions:
+      - core
+      - I/O
+      - shell
+    guardrails:
+      - bytes
+      - events
+  array_min_lengths:
+    recommended_actions: 3

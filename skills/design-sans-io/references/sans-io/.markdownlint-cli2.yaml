@@ -1,0 +1,5 @@
+# Markdownlint config for crawled reference files.
+# MD013 (line-length) is disabled because markdown link syntax with long URLs
+# cannot be wrapped without breaking the links.
+config:
+  MD013: false

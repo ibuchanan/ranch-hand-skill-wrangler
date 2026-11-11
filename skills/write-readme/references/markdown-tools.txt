@@ -1,0 +1,79 @@
+# Atlassian markdown writing and checking tools
+
+Use this as a working list to elaborate and process one item at a time for the `write-readme` skill.
+
+## Established / commonly used
+
+1. DAC Writing Toolkit + Atlas CLI
+   - Purpose: Author and preview developer documentation written in Markdown for DAC.
+   - Typical command: `atlas dac watch`
+   - Sources:
+     - https://hello.atlassian.net/wiki/spaces/ecd/pages/5916453177/Getting+started
+     - https://hello.atlassian.net/wiki/spaces/ecd/pages/5916357488/Writing+toolkit
+
+2. Prettier
+   - Purpose: Format Markdown and other code-adjacent files consistently.
+   - Sources:
+     - https://hello.atlassian.net/wiki/spaces/BSERV/pages/1666970977/Install+Prettier
+     - https://hello.atlassian.net/wiki/spaces/STATUP/blog/2018/03/28/156692157/Prettier+added+to+Codebase
+
+[TODO][:- Consider https://mdformat.readthedocs.io/en/stable/]
+
+3. remark / remark-lint
+   - Purpose: Lint Markdown, including custom AST-based rules and repo-specific checks.
+   - Configuration examples: `.remarkrc`, `remarkConfig` in `package.json`.
+   - Sources:
+     - https://hello.atlassian.net/wiki/spaces/JFP/pages/3432252303/Real+time+markdown+linting+in+IDE+using+Monorepo+Explorer
+     - https://hello.atlassian.net/wiki/spaces/JFP/pages/3322808421/Using+vscode-remark+extension+for+real+time+markdown+linting+in+the+IDE
+     - https://hello.atlassian.net/wiki/spaces/JFP/pages/3627056644/remark+lint+rules
+
+4. markdownlint
+   - Purpose: Markdown structural/style linting and auto-fixable formatting checks.
+   - Configuration examples: `.markdownlintrc`, `.markdownlint.yaml`.
+   - Typical command: `markdownlint --fix "./_posts/*.md"`
+   - Sources:
+     - https://hello.atlassian.net/wiki/spaces/ECO/pages/1923976337/DAC+Markdown+Linter
+     - https://hello.atlassian.net/wiki/spaces/~28430680/pages/6812606696/Readme+checker
+     - https://github.com/davidanson/markdownlint
+
+5. Spell checking
+   - Purpose: Catch typos and maintain repo-specific dictionaries for documentation.
+   - Tools/patterns found: repo `npm test`, `npm run-script spellcheck`, `.spelling`, `.cspell.json`, cspell.
+   - Sources:
+     - https://hello.atlassian.net/wiki/spaces/TWKB/pages/5829805352/Integrations+developer+documentation+-+README.md
+     - https://hello.atlassian.net/wiki/spaces/~28430680/pages/6812606696/Readme+checker
+     - https://cspell.org/
+
+[TODO][:- Consider https://github.com/blopker/codebook]
+
+## Editor / authoring helpers
+
+6. VS Code / Monorepo Explorer / remark language server
+   - Purpose: Real-time Markdown linting in the editor, similar to ESLint feedback.
+   - Source:
+     - https://hello.atlassian.net/wiki/spaces/JFP/pages/3432252303/Real+time+markdown+linting+in+IDE+using+Monorepo+Explorer
+
+7. IDE Markdown plugins
+   - Purpose: Preview, table formatting, and ad hoc Markdown authoring assistance.
+   - Examples found: IntelliJ IDEA Markdown preview, VS Code Markdown All In One, Markdown Table Prettifier, vscode-markdownlint.
+   - Sources:
+     - https://hello.atlassian.net/wiki/spaces/~bbaker/blog/2014/07/14/205751015/If+you+need+to+write+Markdown+in+IDEA+-+there+is+a+plugin+for+that
+     - https://hello.atlassian.net/wiki/spaces/AB/pages/3349950903/Atlassian+Internal+Migration+guides+in+Markdown
+
+## Conversion / platform plumbing
+
+8. @atlassian/ai-model-io
+    - Purpose: Convert between Atlassian Document Format and Markdown in agent/MCP contexts.
+    - Related files mentioned: `adf-to-markdown.ts`, `markdown-to-adf.ts`.
+    - Source:
+      - https://hello.atlassian.net/wiki/spaces/agconf/pages/6752552392/ADF+Markdown+Conversion+Architecture
+
+## Candidate stack for write-readme
+
+- Prettier for formatting Markdown.
+- markdownlint for structural/style linting.
+- remark / remark-lint when a repo already uses remark rules or needs custom AST-based checks.
+- cspell or repo spellcheck for spelling.
+- Link checking where README quality matters.
+- DAC Writing Toolkit, Content Design Standards, and Google developer documentation style guide for writing guidance.
+- mdzen / Promptlint for emerging AI-agent-specific checks, especially for instruction-heavy Markdown.

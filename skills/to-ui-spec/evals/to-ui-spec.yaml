@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+- description: 'Triggers the one-decision-at-a-time grilling workflow for a new feature'
+  vars:
+    skill_path: "src/skills/to-ui-spec/SKILL.md"
+    task: |
+      I want to build a new Jira dashboard gadget that shows the team's weekly focus area and progress towards it. Help me design the UI.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - One Decision at a Time
+        - Fact Discovery
+        - UI_SPEC.md
+      guardrails:
+        - Implementation Gate
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 3
+      references: 1
+
+- description: 'Enforces the 4 States Specification Protocol'
+  vars:
+    skill_path: "src/skills/to-ui-spec/SKILL.md"
+    task: |
+      I have a rough idea for a search component. What states do I need to define for the spec?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - Ideal
+        - Empty
+        - Loading
+        - Error
+      guardrails:
+        - State Completeness
+      references:
+        - UI_SPEC.md
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 2
+      references: 1
+
+- description: 'Triggers ADS reference loading for design principles'
+  vars:
+    skill_path: "src/skills/to-ui-spec/SKILL.md"
+    task: |
+      How should I align this new UI with Atlassian's design principles and patterns?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_any_substrings:
+      recommended_actions:
+        - ["Atlassian Design System", "ADS"]
+      guardrails:
+        - ADS Tokens
+        - "@atlaskit/tokens"
+      references:
+        - references/about-atlassian-design-system.md
+    array_min_lengths:
+      recommended_actions: 3
+      guardrails: 3
+      references: 1
+
+- description: 'Upholds the implementation gate'
+  vars:
+    skill_path: "src/skills/to-ui-spec/SKILL.md"
+    task: |
+      Can you just write the React code for a simple button that opens a modal?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - UI_SPEC.md
+      guardrails:
+        - Implementation Gate
+        - Do NOT write any React
+        - UI_SPEC.md
+    array_min_lengths:
+      recommended_actions: 3
+      guardrails: 3
+      references: 1

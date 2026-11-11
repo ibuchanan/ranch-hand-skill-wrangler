@@ -1,0 +1,110 @@
+cff-version: 1.2.0
+message: "If you use this skill or its bundled reference materials, please cite it and the relevant upstream sources below."
+title: "Write README Agent Skill"
+type: software
+license: Apache-2.0
+authors:
+  - name: "Ranch Forge contributors"
+abstract: >-
+  A reusable agent skill for creating, updating, and reviewing README files for
+  repositories, packages, services, examples, and documentation projects. The
+  skill combines reader-centered README guidance, repository evidence checks,
+  Diátaxis-informed scope boundaries, Atlassian conventions, and Markdown
+  validation practices.
+keywords:
+  - readme
+  - documentation
+  - technical-writing
+  - agent-skills
+  - developer-experience
+references:
+  - type: article
+    title: "Art of README"
+    authors:
+      - name: "Kira"
+    repository-code: "https://github.com/noffle/art-of-readme"
+    url: "https://github.com/noffle/art-of-readme"
+    license: CC-BY-2.0
+    notes: >-
+      Vendored in references/art-of-readme/ and distilled into
+      references/art-of-readme-summary.md. The upstream README identifies Kira as
+      the author and uses the Creative Commons Attribution License.
+  - type: software
+    title: "Standard Readme"
+    authors:
+      - family-names: "Littauer"
+        given-names: "Richard"
+        orcid: "https://orcid.org/0000-0001-5428-7535"
+    version: 1.2.2
+    doi: "10.5281/zenodo.11164868"
+    date-released: 2025-05-24
+    repository-code: "https://github.com/RichardLitt/standard-readme"
+    url: "https://github.com/RichardLitt/standard-readme"
+    license: MIT
+    notes: >-
+      Vendored in references/standard-readme/ and distilled into
+      references/standard-readme-summary.md. The vendored upstream directory also
+      includes its original CITATION.cff and MIT license.
+  - type: generic
+    title: "The Good Docs Project README templates"
+    authors:
+      - name: "The Good Docs Project"
+    repository-code: "https://gitlab.com/tgdp/templates"
+    url: "https://thegooddocsproject.dev/"
+    notes: >-
+      README template, guide, process, example, and resource materials are
+      vendored in references/tgdb/ and distilled into references/tgdb-summary.md.
+      The bundled files point readers to The Good Docs Project templates GitLab
+      repository and feedback forms.
+  - type: website
+    title: "Diátaxis"
+    authors:
+      - family-names: Procida
+        given-names: Daniele
+    url: "https://diataxis.fr"
+    notes: >-
+      Used as the conceptual basis for references/readmes-and-diataxis.txt and
+      README scope guidance that separates tutorials, how-to guides, reference,
+      and explanation from README front-door content.
+  - type: software
+    title: "Diátaxis Documentation Framework"
+    authors:
+      - family-names: Procida
+        given-names: Daniele
+    repository-code: "https://github.com/evildmp/diataxis-documentation-framework"
+    license: CC-BY-SA-4.0
+  - type: website
+    title: "Atlassian documentation and README conventions"
+    authors:
+      - name: "Atlassian"
+    url: "https://www.atlassian.com/"
+    notes: >-
+      references/atlassian-readme-conventions.txt summarizes Atlassian-specific
+      README expectations, repository readiness conventions, ownership/support
+      guidance, public-facing documentation practices, and style/readability
+      rules from Atlassian documentation sources.
+  - type: generic
+    title: "Atlassian default open-source README template"
+    authors:
+      - name: "Atlassian"
+    url: "https://www.atlassian.com/"
+    notes: >-
+      Bundled in references/oss-templates/README.md and referenced from the
+      Atlassian conventions as a leaf template for public Atlassian
+      open-source README structure, badges, contribution language, Apache 2.0
+      license treatment, and banner conventions.
+  - type: software
+    title: "markdownlint-cli2"
+    repository-code: "https://github.com/DavidAnson/markdownlint-cli2"
+    url: "https://github.com/DavidAnson/markdownlint-cli2"
+    notes: >-
+      Documented in references/markdownlint-cli2.md and used as a recommended
+      Markdown linting option for README validation when repo-local tooling is
+      unavailable.
+  - type: software
+    title: "CSpell"
+    repository-code: "https://github.com/streetsidesoftware/cspell"
+    url: "https://cspell.org/"
+    notes: >-
+      Documented in references/cspell.md and used as a recommended spelling
+      checker for README validation when repo-local tooling is unavailable.

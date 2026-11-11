@@ -1,0 +1,58 @@
+- description: 'design-api-first walks through a new REST API from scratch'
+  vars:
+    skill_path: "src/skills/design-api-first/SKILL.md"
+    task: |
+      I'm about to build a new REST API for an internal inventory service.
+      Nothing exists yet - no code, no spec. Walk me through how you'd
+      approach designing this API before I write any implementation, and
+      what I should do to keep frontend and backend teams unblocked in
+      parallel.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - OpenAPI
+        - mock
+        - lint
+      guardrails:
+        - contract-first
+        - source of truth
+      references:
+        - lifecycle-workflow
+        - standards-tooling
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 2
+      references: 2
+
+- description: 'design-api-first flags Atlassian governance and AI-agent design concerns'
+  vars:
+    skill_path: "src/skills/design-api-first/SKILL.md"
+    task: |
+      We're designing a public-facing API that third-party partners and AI
+      agents will both consume. What Atlassian-specific standards and
+      versioning practices should we follow so we don't break partners
+      later, and how should the API differ if AI agents are consuming it
+      autonomously?
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - versioning
+        - AES-141
+      guardrails:
+        - Backward Compatibility
+        - AES-141
+      references:
+        - atlassian-standards
+        - governance-evolution
+    array_min_lengths:
+      recommended_actions: 3
+      guardrails: 2
+      references: 2

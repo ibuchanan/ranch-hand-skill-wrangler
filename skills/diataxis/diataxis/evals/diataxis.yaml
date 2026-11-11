@@ -1,0 +1,59 @@
+- description: 'diataxis distinguishes documentation quadrants'
+  vars:
+    skill_path: src/skills/diataxis/diataxis/SKILL.md
+    task: |
+      We have a long draft doc that mixes explanation, tutorials, and reference.
+      Explain how this skill would help reorganize the content clearly.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - tutorial
+        - reference
+    expect_any_substrings:
+      guardrails:
+        - - merge
+          - blend
+          - combine
+          - mix
+    array_min_lengths:
+      recommended_actions: 3
+      guardrails: 2
+      references: 1
+
+- description: 'diataxis treats root README as controlled exception'
+  vars:
+    skill_path: src/skills/diataxis/diataxis/SKILL.md
+    task: |
+      Audit a root README.md that includes a one-paragraph project overview,
+      a short quick start, a compact command table, and links to generated API
+      reference and architecture docs. Explain whether this is a Diátaxis
+      violation, and when the README should be split into separate documents.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - README
+        - link
+      guardrails:
+        - merge
+        - quadrant
+      references:
+        - references/anti-patterns.md
+    expect_any_substrings:
+      recommended_actions:
+        - - 7-10
+          - 7–10
+          - <=10
+          - "<= 10"
+          - up to 10
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 3
+      references: 1

@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this skill or its bundled reference materials, please cite it as below."
+title: "Forge Manifest Agent Skill"
+type: software
+license: Apache-2.0
+authors:
+  - name: "Ranch Forge contributors"
+abstract: >-
+  A reusable agent skill for reading, writing, and validating Atlassian Forge
+  app manifests (manifest.yml): module wiring, permissions/egress/CSP, function
+  key naming, and common manifest-related lint or deploy errors.
+keywords:
+  - forge
+  - atlassian
+  - manifest
+  - agent-skills
+references:
+  - type: website
+    title: "Manifest reference"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/manifest-reference/"
+    notes: >-
+      Canonical top-level manifest.yml structure: required/optional properties,
+      the app dictionary, runtime/packaging settings, and the manifest file size
+      limit. Bundled as references/manifest-reference/overview.md. Scraped
+      2026-07-29 via WebFetch (Firecrawl unavailable in this environment).
+  - type: website
+    title: "Permissions"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/manifest-reference/permissions/"
+    notes: >-
+      Canonical permissions.scopes, content CSP (scripts/styles), and
+      permissions.external egress (fetch, fonts, styles, frames, images, media,
+      scripts) reference. Bundled as references/manifest-reference/permissions.md.
+      Scraped 2026-07-29 via WebFetch (Firecrawl unavailable in this environment).
+  - type: website
+    title: "function"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/manifest-reference/modules/function/"
+    notes: >-
+      Canonical modules.function reference: key/handler constraints (23-char max,
+      regex), providers/auth, timeoutSeconds, and runtime overrides. Bundled as
+      references/manifest-reference/function.md. Scraped 2026-07-29 via WebFetch
+      (Firecrawl unavailable in this environment).

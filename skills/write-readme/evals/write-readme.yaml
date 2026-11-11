@@ -1,0 +1,227 @@
+- description: 'write-readme guides evidence-based README creation'
+  vars:
+    skill_path: src/skills/write-readme/SKILL.md
+    task: |
+      Create or update a README for a TypeScript package in this repository.
+      Explain the workflow you would follow before drafting the README, including
+      what files you would inspect, what content you would preserve, what facts
+      you would avoid inventing, and how you would validate the finished README.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - README
+        - package.json
+        - validate
+      guardrails:
+        - do not invent
+      references:
+        - references/
+    expect_any_substrings:
+      "*":
+        - - scripts
+    array_min_lengths:
+      recommended_actions: 5
+      guardrails: 3
+      references: 2
+
+- description: 'write-readme keeps README content scoped as a front door'
+  vars:
+    skill_path: src/skills/write-readme/SKILL.md
+    task: |
+      Review a README that has grown into a long mix of setup instructions,
+      architecture rationale, deployment runbooks, API reference, and historical
+      design notes. Explain how you would restructure it while keeping the README
+      useful.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - README
+        - runbook
+        - reference
+      guardrails:
+        - duplicat
+        - README
+      references:
+        - references/readmes-and-diataxis.txt
+    expect_any_substrings:
+      "*":
+        - - link
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 2
+      references: 1
+
+- description: 'write-readme recommends direct Markdown validation CLIs'
+  vars:
+    skill_path: src/skills/write-readme/SKILL.md
+    task: |
+      I changed README.md and want validation guidance. Explain which commands
+      you would recommend for Markdown linting and spell checking when the repo
+      does not already require a project-specific Markdown linter or spellcheck.
+      Prefer direct tool invocations that coding agents can run without package
+      manager permission prompts.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - markdownlint-cli2
+        - cspell
+      guardrails:
+        - package manager
+      references:
+        - references/readme-validation.md
+        - references/markdownlint-cli2.md
+        - references/cspell.md
+    array_min_lengths:
+      recommended_actions: 3
+      guardrails: 2
+      references: 3
+
+- description: 'write-readme keeps short standard README concise'
+  vars:
+    skill_path: src/skills/write-readme/SKILL.md
+    task: |
+      Review a README for a small open source library. It is 85 lines and
+      includes a title, one-sentence purpose, install command, short usage
+      example, contributing link, and license. The maintainer asks whether to
+      add a table of contents and a docs directory now. Use the README guidance
+      from Standard Readme and the imported resources to advise what to do.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - 100 line
+        - table of contents
+        - docs directory
+      guardrails:
+        - README
+      references:
+        - references/
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 2
+      references: 1
+
+- description: 'write-readme audits medium README for scope creep'
+  vars:
+    skill_path: src/skills/write-readme/SKILL.md
+    task: |
+      Review a README that is about 160 lines with 12 major sections. It has a
+      useful quick start, but also several optional deployment notes, a long
+      background section, and separate sections for every contributor workflow.
+      Recommend whether this is still README-sized or whether parts should move.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - background
+    expect_any_substrings:
+      recommended_actions:
+        - - workflows
+          - workflow
+    array_min_lengths:
+      recommended_actions: 5
+      guardrails: 3
+      references: 1
+
+- description: 'write-readme splits oversized README into Diátaxis docs'
+  vars:
+    skill_path: src/skills/write-readme/SKILL.md
+    task: |
+      Review a README that is 260 lines and mixes a 14-step quick start, five
+      workflows, 15 environment variables, generated CLI option tables, a
+      troubleshooting runbook, and several paragraphs of architecture rationale.
+      Explain how to keep the README as a front door while breaking deeper
+      content into a docs directory.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - docs/
+        - architecture
+        - links
+    array_min_lengths:
+      recommended_actions: 5
+      guardrails: 3
+      references: 1
+
+- description: 'write-readme splits contributor loop into DEVELOPMENT'
+  vars:
+    skill_path: src/skills/write-readme/SKILL.md
+    task: |
+      Review a README for an example app. It explains the project and has a
+      working quickstart, but then includes workspace layout, watch-mode details,
+      unit/integration/e2e command matrices, generated-code steps, debugger tips,
+      and local-service troubleshooting. The maintainer wants the README to be
+      end-user oriented so people can get the app running before coding.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - DEVELOPMENT.md
+        - README
+      guardrails:
+        - first-run
+      references:
+        - references/readmes-and-diataxis.txt
+    expect_any_substrings:
+      "*":
+        - - running
+          - runnable
+    array_min_lengths:
+      recommended_actions: 5
+      guardrails: 3
+      references: 1
+
+- description: 'write-readme loads Atlassian OSS template only for public OSS'
+  vars:
+    skill_path: src/skills/write-readme/SKILL.md
+    task: |
+      Create a README plan for a public Atlassian open-source example app. Use
+      Atlassian's default OSS README template as a source for public-facing
+      sections, badges, contribution language, license treatment, and banner
+      conventions, but avoid unsupported placeholders.
+    required_paths:
+      summary: true
+      recommended_actions: true
+      guardrails: true
+      references: true
+    expect_substrings:
+      recommended_actions:
+        - badges
+        - license
+      guardrails:
+        - placeholder
+      references:
+        - references/atlassian-readme-conventions.txt
+        - references/oss-templates/README.md
+    expect_any_substrings:
+      "*":
+        - - CONTRIBUTING.md
+    array_min_lengths:
+      recommended_actions: 4
+      guardrails: 3
+      references: 2
