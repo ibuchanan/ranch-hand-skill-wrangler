@@ -17,24 +17,24 @@ Design and iterate on API specifications using a contract-first approach. Priori
 
 ## Workflow
 
-1.  **Gather Requirements (Outside-In)**.
-    - Identify consumers and their specific data/action needs.
-    - Define functional requirements before picking a technology (REST vs. GraphQL vs. AsyncAPI).
-2.  **Define the Contract**.
-    - **REST**: Default to **OpenAPI Specification (OAS) 3.1+**. Use YAML for better readability.
-    - **Event-Driven**: Use **AsyncAPI** for message-driven architectures.
-    - **GraphQL**: Use **SDL** for client-driven query flexibility.
-    - Define clear resource paths, HTTP methods, status codes, and request/response schemas.
-3.  **Mock & Simulate**.
-    - Generate a functional mock server (e.g., via `prism` or a Postman mock) immediately after the first draft.
-    - Provide the mock endpoint to frontend or consumer teams to allow parallel development.
-4.  **Feedback & Iteration**.
-    - Share the specification and mock with stakeholders (PMs, Developers, Architects).
-    - Collect feedback on naming, structure, and usability.
-    - Iterate on the specification _before_ writing any implementation code.
-5.  **Validate & Enforce**.
-    - Run API linting (e.g., `spectral`) to ensure compliance with organizational style guides.
-    - Check for breaking changes against previous versions using schema comparison tools.
+1. **Gather Requirements (Outside-In)**.
+   - Identify consumers and their specific data/action needs.
+   - Define functional requirements before picking a technology (REST vs. GraphQL vs. AsyncAPI).
+2. **Define the Contract**.
+   - **REST**: Default to **OpenAPI Specification (OAS) 3.1+**. Use YAML for better readability.
+   - **Event-Driven**: Use **AsyncAPI** for message-driven architectures.
+   - **GraphQL**: Use **SDL** for client-driven query flexibility.
+   - Define clear resource paths, HTTP methods, status codes, and request/response schemas.
+3. **Mock & Simulate**.
+   - Generate a functional mock server (e.g., via `prism` or a Postman mock) immediately after the first draft.
+   - Provide the mock endpoint to frontend or consumer teams to allow parallel development.
+4. **Feedback & Iteration**.
+   - Share the specification and mock with stakeholders (PMs, Developers, Architects).
+   - Collect feedback on naming, structure, and usability.
+   - Iterate on the specification _before_ writing any implementation code.
+5. **Validate & Enforce**.
+   - Run API linting (e.g., `spectral`) to ensure compliance with organizational style guides.
+   - Check for breaking changes against previous versions using schema comparison tools.
 
 ## Reference load triggers
 

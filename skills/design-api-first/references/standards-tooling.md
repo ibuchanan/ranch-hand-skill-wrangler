@@ -20,10 +20,10 @@ license: "Apache-2.0"
 
 ## Primary Specifications
 
--   **OpenAPI Specification (OAS)**: The de facto standard for RESTful APIs. Version 3.2.0 includes structured tags and better streaming support.
--   **AsyncAPI**: The standard for event-driven architectures (WebSockets, Kafka, MQTT).
--   **GraphQL SDL**: Schema Definition Language for client-driven data queries.
--   **TypeSpec**: A TypeScript-based DSL for authoring large-scale API specifications efficiently.
+- **OpenAPI Specification (OAS)**: The de facto standard for RESTful APIs. Version 3.2.0 includes structured tags and better streaming support.
+- **AsyncAPI**: The standard for event-driven architectures (WebSockets, Kafka, MQTT).
+- **GraphQL SDL**: Schema Definition Language for client-driven data queries.
+- **TypeSpec**: A TypeScript-based DSL for authoring large-scale API specifications efficiently.
 
 ## Tooling Ecosystem
 
@@ -36,6 +36,6 @@ license: "Apache-2.0"
 
 ## Automation Patterns
 
--   **Linting in CI**: Block PRs that violate organizational API design standards.
--   **Doc Sync**: Automatically deploy updated documentation sites whenever the specification changes in the main branch.
--   **SDK Release**: Trigger client library updates automatically upon new API version releases.
+- **Linting in CI**: Block PRs that violate organizational API design standards.
+- **Doc Sync**: Automatically deploy updated documentation sites whenever the specification changes in the main branch.
+- **SDK Release**: Trigger client library updates automatically upon new API version releases.

@@ -33,12 +33,12 @@ API First is a software development methodology where the design and development
 
 ## Business Benefits
 
--   **Reduced Time-to-Market**: Parallel development cycles compress timelines.
--   **Cost Efficiency**: Interface flaws are caught during design, where changes are cheaper.
--   **Ecosystem Growth**: Consistent, well-documented APIs empower third-party partners.
+- **Reduced Time-to-Market**: Parallel development cycles compress timelines.
+- **Cost Efficiency**: Interface flaws are caught during design, where changes are cheaper.
+- **Ecosystem Growth**: Consistent, well-documented APIs empower third-party partners.
 
 ## Technical Benefits
 
--   **Architectural Flexibility**: Decoupled interfaces allow backend evolution without breaking consumers.
--   **Consistency**: Shared schemas and naming conventions across the organization.
--   **Shift-Left Testing**: Contract validation happens before significant code is written.
+- **Architectural Flexibility**: Decoupled interfaces allow backend evolution without breaking consumers.
+- **Consistency**: Shared schemas and naming conventions across the organization.
+- **Shift-Left Testing**: Contract validation happens before significant code is written.
