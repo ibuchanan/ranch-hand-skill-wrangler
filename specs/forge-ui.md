@@ -92,6 +92,8 @@ validation evidence.
 
 Follow [Practice–Tool Interface](practice-tool-interface.md), specifying
 capability, target, criterion, evidence, failure path, and fix permission.
+See the [Tool microskills handoff](tool-microskills.md) for supporting workflow
+requirements.
 
 Use:
 

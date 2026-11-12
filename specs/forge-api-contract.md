@@ -109,7 +109,8 @@ established**, and declaring it would not itself constitute a cost analysis.
 
 ### Tool boundary
 
-Follow [Practice–Tool Interface](practice-tool-interface.md).
+Follow [Practice–Tool Interface](practice-tool-interface.md) and the supporting
+[Tool microskills handoff](tool-microskills.md).
 
 Request capabilities such as `reference-lookup`, `schema-validation`,
 `compatibility-check`, `static-analysis`, `test-execution`,

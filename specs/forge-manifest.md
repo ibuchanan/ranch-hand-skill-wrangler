@@ -108,6 +108,8 @@ to reference lookup, and unrelated runtime debugging elsewhere.
 
 Follow [Practice–Tool Interface](practice-tool-interface.md). Requests specify
 capability, target, criterion, evidence, failure path, and fix permission.
+The [Tool microskills handoff](tool-microskills.md) defines the supporting
+workflow requirements for Rig Master.
 
 - **`reference-lookup`:** resolve platform questions using authoritative sources.
   Explicitly signpost the Forge MCP Server as a documentation resource; delegate

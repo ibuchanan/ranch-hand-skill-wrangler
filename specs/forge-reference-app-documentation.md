@@ -47,8 +47,8 @@ Coordinate with:
 - **`write-readme`:** the project's front door and essential first-use path.
 - **Ticket 14's contributor-guide specialization:** development, checks,
   debugging, and maintenance.
-- **Tool microskills:** concrete reference retrieval, artifact inspection, and
-  documentation-quality checks.
+- **[Tool microskills](tool-microskills.md):** concrete reference retrieval,
+  artifact inspection, and documentation-quality checks.
 
 ### Expected documentation coverage
 

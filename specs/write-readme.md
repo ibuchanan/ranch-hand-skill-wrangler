@@ -99,6 +99,8 @@ For created or materially changed documentation, request:
 
 Each request specifies target, criterion, expected evidence, failure path, and
 fix permission, following [the practice–tool interface](practice-tool-interface.md).
+The [Tool microskills handoff](tool-microskills.md) defines the supporting
+workflow requirements.
 
 - Delegate provider selection and invocation to tool microskills with explicit
   capability claims.

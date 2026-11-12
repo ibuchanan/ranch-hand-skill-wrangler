@@ -1,6 +1,13 @@
 {
   "version": "0.2",
   "language": "en",
-  "words": ["diataxis", "Ousterhout", "secretspec", "webtriggers"],
+  "words": [
+    "diataxis",
+    "microskill",
+    "microskills",
+    "Ousterhout",
+    "secretspec",
+    "webtriggers"
+  ],
   "ignorePaths": ["node_modules/**", "vendor/**"]
 }

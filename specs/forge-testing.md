@@ -96,7 +96,8 @@ Discover existing context before asking for missing information.
 - A review identifying meaningful gaps and prioritized improvements.
 - Execution evidence with scope and limitations.
 
-For tool-backed checks, follow the [Practice–Tool Interface](practice-tool-interface.md):
+For tool-backed checks, follow the [Practice–Tool Interface](practice-tool-interface.md)
+and the supporting [Tool microskills handoff](tool-microskills.md):
 
 - Request `test-execution` for a bounded test selection, with the behavior and
   success criterion identified.

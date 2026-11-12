@@ -120,8 +120,12 @@ authoring source-dependent instructions.
   and [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript).
   Apply it only when adopted by the target repository.
 - Consult relevant official tool documentation for directive behavior when needed.
+  The [Tool microskills handoff](tool-microskills.md) covers bounded reference
+  lookup and selected-content checks without transferring commenting judgment.
 - Remove the unsupported Forge bundler example during later skill revision; Forge
   research is not a prerequisite.
 
 Reference acquisition, citation maintenance, skill revision, and evaluation
-implementation remain separate handoffs.
+implementation remain separate handoffs. See the
+[research gaps](comment-code-research-gaps.md) for outstanding verification,
+completed citation corrections, and completion criteria.

@@ -207,6 +207,12 @@ When satisfying a practice-skill request:
    possible. Never invent a command or substitute a materially different check
    without disclosure.
 
+## Supporting workflow handoff
+
+[Tool microskills](tool-microskills.md) consolidates the workflow requirements
+extracted from current practice specs for Rig Master. It maps needs to this
+vocabulary without requiring one skill per capability or changing this contract.
+
 ## Naming and discovery
 
 Use the capability terms above in practice-skill instructions and tool-skill

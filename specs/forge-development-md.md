@@ -129,7 +129,8 @@ belongs in the handoff, not necessarily throughout the document.
 ### Tool-backed checks
 
 Use the shared practice–tool vocabulary rather than requiring particular
-executables or providers.
+executables or providers. See the [Tool microskills handoff](tool-microskills.md)
+for supporting workflow requirements.
 
 Relevant capabilities include:
 
