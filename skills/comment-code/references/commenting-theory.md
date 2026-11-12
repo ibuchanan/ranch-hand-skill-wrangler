@@ -1,89 +1,93 @@
 ---
 title: "Theory of Code Commenting"
-source: "Multiple (Clean Code, Philosophy of Software Design, Code Complete)"
+source: "Martin and Ousterhout discussion; Clean Code; A Philosophy of Software Design; Code Complete"
 type: reference
 tags:
   - documentation
   - software-engineering
   - theory
 created: 2026-07-25T12:38:00.000Z
-updated: 2026-07-25T12:38:00.000Z
+updated: 2026-11-12T00:00:00.000Z
 ---
 
 # Theory of Code Commenting
 
-When it comes to commenting code, software engineering isn't entirely uniform in its approach, but a clear consensus has emerged over the last few decades.
+Experienced engineers disagree about how much to comment. This reference
+records the two main positions, what they agree on, and the practical
+guidance this skill takes from them. It is guidance, not a set of absolute
+rules.
 
-The debate historically pitted the **"Clean Code" minimalist perspective** against the **"Deep Documentation" systems approach**, but today’s industry standards merge the best of both.
+## 1. Two positions
 
----
+Both positions below come from a published discussion between the authors
+(September 2024 to February 2025):
+<https://github.com/johnousterhout/aposd-vs-clean-code>.
 
-## 1. Leading Thought-Leaders
+### Robert C. Martin (_Clean Code_)
 
-### **Robert C. Martin ("Uncle Bob")**
+- _Clean Code_ (p. 54, as quoted in the discussion): "Comments are always
+  failures. We must have them because we cannot always figure out how to
+  express ourselves without them, but their use is not a cause for
+  celebration."
+- In the discussion, Martin says comments are "a necessary evil -- or, if you
+  prefer, _an unfortunate necessity_", and that every comment reflects a
+  failure of the language or of our use of it to express intent.
+- Practical reading: first try names and structure. Comment what remains.
 
-- **Core Philosophy:** _“Comments are a necessary evil.”_
-- Author of _Clean Code_, Martin argues that every comment represents a failure to express intention directly in the code itself. If you need a comment to explain what code does, the code should usually be refactored or renamed instead.
+### John Ousterhout (_A Philosophy of Software Design_)
 
-### **John Ousterhout**
+- In the discussion, Ousterhout says "there is a lot of important
+  information that simply cannot be expressed in code" and that comments
+  fill that gap.
+- He argues that abstraction depends on interface comments: a method should
+  be usable without reading its code.
+- Practical reading: interface contracts and design rationale need comments.
 
-- **Core Philosophy:** _“Comments capture what code cannot.”_
-- A Stanford CS professor and author of _A Philosophy of Software Design_, Ousterhout pushes back against extreme "self-documenting code" idealism. He views comments as fundamental to abstraction, arguing that code cannot express higher-level design rationale, edge-case rationale, or interface contracts without comments.
+### Steve McConnell (_Code Complete_)
 
-### **Steve McConnell**
+The Code Complete chapter on self-documenting code (Ch. 32 in the 2nd
+edition) covers when and how to comment. No primary text was available when
+this reference was revised, so no quotation is given. The commonly cited
+advice is to comment intent rather than mechanics; treat that as unverified
+until checked against the book.
 
-- **Core Philosophy:** _“Documentation should exist at different levels of abstraction.”_
-- In _Code Complete_, McConnell laid the foundation for systematic commenting, emphasizing that comments should describe the _intent_ of code sections rather than repeating the mechanics.
+## 2. Where the authors agree and differ
 
----
+| Topic                      | Position                                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------------------------- |
+| Public API comments        | Both support them. Martin sees little need for them on team-internal interfaces; Ousterhout does. |
+| Implementation comments    | Both: needed only when the code is non-obvious.                                                   |
+| Long names versus comments | They disagree. Ousterhout prefers shorter names plus comments.                                    |
+| Trusting comments          | They disagree. Ousterhout generally trusts them; Martin verifies against the code.                |
 
-## 2. Universal Principles
+Do not describe these as a universal consensus.
 
-Despite differing views on _how much_ to comment, nearly all top engineers agree on five core rules:
+## 3. Practical guidance
 
-### Rule 1: Explain "Why," Not "What"
+These points follow from the positions above and are judgment calls, not
+quoted rules. Repository conventions take precedence.
 
-The single most universal rule in software engineering is that code explains **what** is happening, while comments explain **why** it was written that way.
+- **Explain why, not what.** Comment intent, constraints, and non-obvious
+  decisions. Do not restate the code.
 
-```python
-# BAD: Explains the 'what' (redundant)
-# Increment counter by 1
-counter += 1
+  ```python
+  # Weak: restates the code
+  # Increment counter by 1
+  counter += 1
 
-# GOOD: Explains the 'why' (contextual)
-# Offset by 1 to adjust for 1-based indexing required by the legacy reporting API
-counter += 1
-```
+  # Better: records a constraint the code cannot show
+  # The legacy reporting API is 1-based, so offset the index.
+  counter += 1
+  ```
 
-### Rule 2: Don't Comment Bad Code—Fix It
-
-If logic is obscure, long, or convoluted, writing a block of explanatory text above it is an anti-pattern.
-
-- **Anti-Pattern:** Writing a 5-line comment explaining a horrific `if/else` block.
-- **Best Practice:** Refactor the logic into small, clearly named functions or variables.
-
-### Rule 3: Comments Must Capture Invariants & Edge-Case Decisions
-
-When code must handle non-obvious constraints, third-party library quirks, or legal/business edge cases, comments are mandatory.
-
-- _Example:_ Explaining why an asynchronous sleep call is necessary to avoid rate-limiting on an un-documented vendor API.
-
-### Rule 4: Eliminate "Noise" and Dead Code
-
-- **Never leave commented-out code:** Modern teams rely on version control (Git) to track historical code. Dead code comments clutter files and create visual noise.
-- **Avoid non-informative comments:** Comments that mirror function signatures or variable names add maintenance cost with zero value.
-
-### Rule 5: Treat Comments as Code (Prevent Drift)
-
-Outdated comments are actively dangerous because they lie about how the system works. If code is modified during a PR or refactor, updating or removing associated comments is considered an essential part of the change.
-
----
-
-## Summary Matrix
-
-| Comment Category                   | Approach   | Action                                                                       |
-| ---------------------------------- | ---------- | ---------------------------------------------------------------------------- |
-| **API / Public Interfaces**        | Mandatory  | Document parameters, return values, errors, and guarantees.                  |
-| **Business Logic Rationale**       | High Value | Document _why_ a business rule exists or why a non-intuitive path was taken. |
-| **Implementation Mechanics**       | Avoid      | Refactor code to be self-explanatory with proper variable naming.            |
-| **Old Code / Historical Snippets** | Delete     | Rely on Git history instead.                                                 |
+- **Prefer clearer code where it is cheap and in scope.** A comment is not a
+  substitute for a simple rename. Do not refactor beyond what was asked
+  solely to avoid a comment.
+- **Comment non-obvious constraints.** Examples: vendor quirks, rate limits,
+  legal or business rules, and invariants.
+- **Document contracts in proportion to risk.** Cover parameters, return
+  values, errors, and guarantees for public or widely used interfaces when
+  they add information. Skip them when the name and types already say it.
+- **Remove commented-out code** when the task authorizes it. Version
+  control keeps the history.
+- **Keep comments current.** When changing code, check the adjacent comments.

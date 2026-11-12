@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/atlassian-internal/mesa"
 url: "https://github.com/atlassian-internal/mesa"
 abstract: >-
-  A reusable agent skill for adding clear, intentional, and high-signal comments to code,
-  incorporating Atlassian internal standards and universal engineering principles.
+  A reusable agent skill for writing and improving high-signal code comments
+  that explain intent, constraints, and interface contracts.
 keywords:
   - agent-skills
   - documentation
@@ -22,20 +22,46 @@ references:
     title: "Airbnb JavaScript Style Guide"
     url: "https://github.com/airbnb/javascript"
   - type: website
+    title: "JSDoc"
+    url: "https://jsdoc.app/"
+  - type: website
     title: "TSDoc Specification"
     url: "https://tsdoc.org/"
-  - type: software
+  - type: book
     title: "A Philosophy of Software Design"
     authors:
       - family-names: "Ousterhout"
         given-names: "John"
-  - type: software
+  - type: book
     title: "Clean Code: A Handbook of Agile Software Craftsmanship"
     authors:
       - family-names: "Martin"
         given-names: "Robert C."
-  - type: software
+  - type: book
     title: "Code Complete"
     authors:
       - family-names: "McConnell"
         given-names: "Steve"
+  - type: website
+    title: "Google TypeScript Style Guide"
+    url: "https://google.github.io/styleguide/tsguide.html"
+  - type: generic
+    title: "A Philosophy of Software Design vs Clean Code"
+    authors:
+      - family-names: "Ousterhout"
+        given-names: "John"
+      - family-names: "Martin"
+        given-names: "Robert C."
+    url: "https://github.com/johnousterhout/aposd-vs-clean-code"
+  - type: website
+    title: "Announcing TypeScript 3.9"
+    url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html"
+  - type: website
+    title: "MDN JavaScript code style guide"
+    url: "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/JavaScript"
+  - type: website
+    title: "TypeScript Coding guidelines"
+    url: "https://github.com/microsoft/TypeScript/wiki/Coding-guidelines"
+  - type: website
+    title: "typescript-eslint ban-ts-comment"
+    url: "https://typescript-eslint.io/rules/ban-ts-comment"
