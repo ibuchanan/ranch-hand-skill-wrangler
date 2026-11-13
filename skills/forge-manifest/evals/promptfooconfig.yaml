@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+description: "Forge Manifest: paired offline outputs, not agent execution"
+prompts:
+  - id: file://prompts/baseline.json
+    label: baseline
+  - id: file://prompts/with-skill.json
+    label: with-skill
+providers:
+  - id: anthropic:messages:claude-sonnet-4-6
+    config:
+      temperature: 0
+      max_tokens: 8192
+defaultTest:
+  vars:
+    skill: file://../SKILL.md
+    permissions_reference: file://../references/manifest-reference/permissions.md
+    function_reference: file://../references/manifest-reference/function.md
+    activation_reference: file://../references/manifest-activation.md
+  assert:
+    - type: is-json
+    - type: javascript
+      value: file://lib/assertions.ts:reportShape
+    - type: javascript
+      value: file://lib/assertions.ts:preservedFiles
+tests: file://tests/forge-manifest.yaml

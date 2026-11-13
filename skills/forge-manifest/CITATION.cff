@@ -34,14 +34,31 @@ references:
       Canonical permissions.scopes, content CSP (scripts/styles), and
       permissions.external egress (fetch, fonts, styles, frames, images, media,
       scripts) reference. Bundled as references/manifest-reference/permissions.md.
-      Scraped 2026-07-29 via WebFetch (Firecrawl unavailable in this environment).
+      Captured 2026-07-29; access mappings rechecked 2026-11-13 against the
+      official page updated 2026-09-16. Other catalogue details were not refreshed.
   - type: website
     title: "function"
     authors:
       - name: "Atlassian"
     url: "https://developer.atlassian.com/platform/forge/manifest-reference/modules/function/"
     notes: >-
-      Canonical modules.function reference: key/handler constraints (23-char max,
-      regex), providers/auth, timeoutSeconds, and runtime overrides. Bundled as
-      references/manifest-reference/function.md. Scraped 2026-07-29 via WebFetch
-      (Firecrawl unavailable in this environment).
+      Focused summary of function key, handler, and export relationships,
+      retrieved 2026-11-13 from the official page updated 2026-09-11.
+      Records a source inconsistency in the handler regex rather than asserting
+      that regex as valid. Bundled as references/manifest-reference/function.md.
+  - type: website
+    title: "App versions"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/versions/"
+    notes: >-
+      Retrieved 2026-11-13; source updated 2026-10-06. Major/minor version and
+      installation follow-up, summarized in references/manifest-activation.md.
+  - type: website
+    title: "Tunneling"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/tunneling/"
+    notes: >-
+      Retrieved 2026-11-13; source updated 2026-10-15. Manifest deployment and
+      tunnel follow-up, summarized in references/manifest-activation.md.

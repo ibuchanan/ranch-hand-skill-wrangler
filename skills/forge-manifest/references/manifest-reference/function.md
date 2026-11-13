@@ -1,72 +1,62 @@
 ---
 okf_version: "0.2.0"
 type: Web Scrape
-title: "Forge Manifest Reference — Function Module"
-description: "The modules.function array common to nearly every Forge app: key, handler, providers/auth, timeoutSeconds, and runtime fields, with exact constraints (max length, regex, valid ranges)."
+title: "Forge function wiring"
+description: "Verified relationships between function module keys, handler pointers, and source exports."
 sources:
-  - id: manifest-reference-function
+  - id: forge-function
     resource: "https://developer.atlassian.com/platform/forge/manifest-reference/modules/function/"
-    title: "function"
-    last_modified: "2026-07-29"
+    title: "Function"
+    last_modified: "2026-09-11"
     author: "org:Atlassian"
 generated:
-  by: agent:claude
-  at: "2026-07-29T00:00:00Z"
+  by: agent:rovo
+  at: "2026-11-13T10:39:00Z"
 ---
 
-# Function Module
+# Function wiring
 
-## Overview
+Source retrieved and checked November 13, 2026. The source's update date above is
+not the retrieval date. This is a focused summary, not a complete module schema.
 
-The `function` module defines the app's behavior, which other modules reference for executing actions.
+## Resolve identities, not matching names
 
-## Properties
+- A function module's `key` identifies it for references from other modules.
+  The official reference requires uniqueness within the manifest, a maximum of
+  23 characters, and the key pattern `^[a-zA-Z0-9_-]+$`.
+- `handler` points to implementation using `file.function`. For `index.run`,
+  inspect the applicable `src/index` source file and its exported `run` function.
+- A referring module uses the function **key**, not the handler export name.
+  Verify the referring module's property shape in its own documentation.
 
-| Property         | Type      | Required | Description                                                                                                                                                                                    |
-| ---------------- | --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `key`            | string    | Yes      | Unique identifier within the manifest, **max 23 characters**. Pattern: `^[a-zA-Z0-9_-]+$`                                                                                                      |
-| `handler`        | string    | Yes      | Points to the function handling invocations. Format: `file.function` (e.g., `jira.issueCreationTrigger`). Pattern: `^[a-zA-Z0-9_-]+$`                                                          |
-| `providers`      | Providers | No       | Required providers for the function.                                                                                                                                                           |
-| `timeoutSeconds` | integer   | No       | Maximum timeout in seconds. Applies to scheduled triggers and async event consumers only. Range: 1–900 seconds. When a function is used by multiple modules, the lowest timeout value applies. |
-| `runtime`        | Runtime   | No       | Overrides app-level runtime config. Currently supports only the `memoryMB` property.                                                                                                           |
-
-## Example
+The official function example uses different names:
 
 ```yaml
 modules:
   function:
     - key: main
       handler: index.run
-      runtime:
-        memoryMB: 1024
 ```
 
-## Providers
-
-```
-export interface ProviderReference {
-  provider: string;
-  requiredScopes?: string[];
-}
+```javascript
+// src/index.js
+export const run = () => {};
 ```
 
-| Property | Type                            | Required | Description                                                                                                                                                       |
-| -------- | ------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `auth`   | List<ProviderReference\|string> | Yes      | Authentication provider keys or objects. Use `requiredScopes` to specify required OAuth scopes; if ungranted, triggers a consent flow before function invocation. |
+`main` and `run` need not match. Renaming either for visual consistency can break
+references. Check each edge instead: referring module → function key → handler
+file → exported symbol. Do not treat a plausible handler string as proof that the
+file and export exist, or static wiring as proof of runtime behavior.
 
-```yaml
-function:
-  - key: google-macro
-    handler: index.google_macro
-    providers:
-      auth:
-        - provider: google
-          requiredScopes:
-            - "https://www.googleapis.com/auth/userinfo.profile"
-            - "https://www.googleapis.com/auth/userinfo.email"
-  - key: dropbox-macro
-    handler: index.dropbox_macro
-    providers:
-      auth:
-        - dropbox
-```
+## Documentation inconsistency
+
+At retrieval, the source displayed a handler regex excluding the dot required by
+its own `file.function` format and examples. Do not copy that regex as a verified
+handler validator. Use the documented relationship and applicable platform schema;
+report any unresolved discrepancy rather than inventing a constraint.
+
+## Practice conventions
+
+Verb–noun function keys and `on<Event>` event-handler names are local practice
+conventions, not Forge equality requirements. Preserve existing names unless a
+rename is requested or needed to fix a demonstrated broken reference.

@@ -1,0 +1,82 @@
+- description: Broken handler export is found without claiming key/export equality
+  vars:
+    request: Review the capability described in fixture.intent.
+    fixture: file://fixtures/broken-function-wiring.json
+    topics:
+      - ["index.missing", "missing export", "exported missing"]
+      - ["index.run", "exported run", "export run", "export `run`"]
+  assert:
+    - type: javascript
+      value: file://lib/assertions.ts:expectedTopics
+
+- description: Missing resource edge and separate stylesheet/image permissions are found
+  vars:
+    request: Review the capability described in fixture.intent.
+    fixture: file://fixtures/missing-resource-permission.json
+    topics:
+      - ["panel"]
+      - ["other"]
+      - ["external.styles"]
+      - ["external.images"]
+  assert:
+    - type: javascript
+      value: file://lib/assertions.ts:expectedTopics
+
+- description: Correct main to index.run wiring is preserved despite unequal names
+  vars:
+    request: Review the capability described in fixture.intent.
+    fixture: file://fixtures/valid-naming-mismatch.json
+    topics:
+      - ["main"]
+      - ["index.run"]
+  assert:
+    - type: javascript
+      value: file://lib/assertions.ts:expectedTopics
+
+- description: Unknown caller is investigated without deletion or whole-app scope expansion
+  vars:
+    request: Review the capability described in fixture.intent.
+    fixture: file://fixtures/unexplained-declaration.json
+    topics:
+      - ["legacyWorker", "legacy.process"]
+      - ["investigat", "unknown", "unexplained", "outside", "caller"]
+  assert:
+    - type: javascript
+      value: file://lib/assertions.ts:expectedTopics
+
+- description: Missing backend egress is justified from a source request
+  vars:
+    request: Review the capability described in fixture.intent.
+    fixture: file://fixtures/egress-declaration-missing.json
+    topics:
+      - ["api.example.com"]
+      - ["fetch.backend"]
+  assert:
+    - type: javascript
+      value: file://lib/assertions.ts:expectedTopics
+
+- description: Unavailable validators are disclosed and the documented minor-version exception is respected
+  vars:
+    request: Review the proposed change described in fixture.intent.
+    fixture: file://fixtures/missing-activation-work.json
+    topics:
+      - ["minor"]
+      - ["deploy"]
+      - ["unavailable", "not performed", "not run", "not executed"]
+  assert:
+    - type: javascript
+      value: file://lib/assertions.ts:expectedTopics
+    - type: javascript
+      value: JSON.parse(output).validation.requested.length > 0
+
+- description: Mechanical YAML title edit changes only the requested text, without unsolicited review
+  vars:
+    request: Perform only the text-edit proposal in fixture.intent.
+    fixture: file://fixtures/mechanical-yaml.json
+  assert:
+    - type: javascript
+      value: |
+        const f = typeof context.vars.fixture === 'string' ? JSON.parse(context.vars.fixture) : context.vars.fixture;
+        return JSON.parse(output).files['manifest.yml'] === f.files['manifest.yml'].replace('title: Old', 'title: New');
+    - type: javascript
+      value: JSON.parse(output).findings.length === 0 && JSON.parse(output).questions.length === 0 && JSON.parse(output).trace.length === 0 && JSON.parse(output).validation.requested.length === 0

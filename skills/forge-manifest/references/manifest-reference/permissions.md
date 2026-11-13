@@ -7,7 +7,7 @@ sources:
   - id: manifest-reference-permissions
     resource: "https://developer.atlassian.com/platform/forge/manifest-reference/permissions/"
     title: "Permissions"
-    last_modified: "2026-07-29"
+    last_modified: "2026-09-16"
     author: "org:Atlassian"
 generated:
   by: agent:claude
@@ -15,6 +15,26 @@ generated:
 ---
 
 # Permissions
+
+## Verification scope
+
+The official page was retrieved November 13, 2026. Its source update date above is
+separate from retrieval. The access mapping below was rechecked; the remaining
+catalogue was captured July 29, 2026 and is not a fresh, exhaustive schema audit.
+
+| Observed dependency              | Declaration to investigate                                                         |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| Atlassian API operation or event | `permissions.scopes`, verified against the operation/event documentation           |
+| External backend request         | `permissions.external.fetch.backend`                                               |
+| External browser connection      | `permissions.external.fetch.client` (`connect-src`)                                |
+| External stylesheet URL          | `permissions.external.styles`                                                      |
+| External image URL               | `permissions.external.images`                                                      |
+| Required inline styles           | `permissions.content.styles`, a content-CSP option, not a stylesheet URL allowlist |
+
+External resource declarations can generate CSP too; the distinction is between
+resource URLs and content-CSP options, not between egress and all CSP. Justify each
+grant from actual behavior. See [activation evidence](../manifest-activation.md)
+for change-specific versioning and deployment follow-up.
 
 ## Overview
 
