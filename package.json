@@ -23,7 +23,7 @@
     "skill:link-toolkit": "link-toolkit-skills",
     "release": "bash scripts/release.sh",
     "release:check": "bun run test && bun run typecheck",
-    "skill:list": "bun run src/scripts/list-skills.ts",
+    "skill:list": "find-skills",
     "skill:new": "init-skill",
     "test": "bun test --pass-with-no-tests",
     "test:coverage": "bun test --coverage --pass-with-no-tests",
