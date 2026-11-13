@@ -20,7 +20,7 @@
     "lint:docs": "markdownlint-cli2 \"**/*.md\" && cspell lint \"**/*.md\"",
     "lint:fix": "biome lint --write",
     "prepare": "lefthook install || true && bun run skill:link-toolkit",
-    "skill:link-toolkit": "bun run src/scripts/link-toolkit-skills.ts",
+    "skill:link-toolkit": "link-toolkit-skills",
     "release": "bash scripts/release.sh",
     "release:check": "bun run test && bun run typecheck",
     "skill:list": "bun run src/scripts/list-skills.ts",
@@ -42,5 +42,8 @@
     "npm-run-all2": "^9.0",
     "typescript": "^5.9"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.4.4",
+  "trustedDependencies": [
+    "agent-skills-toolkit"
+  ]
 }
