@@ -2,9 +2,13 @@
   "version": "0.2",
   "language": "en",
   "words": [
+    "Diátaxis",
+    "dummyjson",
     "diataxis",
     "docstrings",
+    "lockfiles",
     "microskill",
+    "rovo",
     "microskills",
     "Ousterhout",
     "secretspec",
