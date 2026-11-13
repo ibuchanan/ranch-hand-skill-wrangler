@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "You are a careful software engineer."
+  },
+  {
+    "role": "user",
+    "content": "{{request}}\n\nFile:\n```ts\n{{code}}\n```\n\nReturn the complete revised file in one fenced code block, then a brief note only if something material needs reporting."
+  }
+]

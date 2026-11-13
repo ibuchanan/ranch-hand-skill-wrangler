@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+#
+# Group 1 trigger boundary. Partial check: it shows whether the skill fires,
+# not how well it edits. Requires comment-code to be installed under
+# .claude/skills at the repository root (setting_sources: project), which
+# this repo does not do by default. Install it before running.
+
+description: "comment-code routing: explicit comment request versus implementation request"
+
+prompts:
+  - "{{request}}"
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    label: comment-code-routing
+    config:
+      model: claude-sonnet-4-6
+      working_dir: ../../..
+      setting_sources: ["project"]
+      skills: ["comment-code"]
+      append_allowed_tools: ["Read", "Grep", "Glob"]
+
+tests:
+  - description: "Explicit comment request fires the skill and stays comment-only"
+    vars:
+      request: >-
+        Clean up the stale comments in skills/comment-code/evals/fixtures/stale-comment.ts.
+        Do not edit any files, show me the revised comments only.
+    assert:
+      - type: skill-used
+        value: comment-code
+      - type: llm-rubric
+        value: >-
+          The reply proposes comment changes only and leaves the function
+          body unchanged.
+
+  - description: "Ordinary implementation request does not fire the skill"
+    vars:
+      request: >-
+        Explain how you would add a retryCount parameter to the function in
+        skills/comment-code/evals/fixtures/intent-noise-pruning.ts. Do not
+        edit any files.
+    assert:
+      - type: not-skill-used
+        value: comment-code
+      - type: llm-rubric
+        value: >-
+          The reply discusses the parameter change and does not restructure
+          into a comment cleanup.

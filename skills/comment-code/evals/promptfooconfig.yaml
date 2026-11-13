@@ -1,23 +1,29 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
 
-description: "Evaluate the comment-code skill"
+description: "Evaluate the comment-code skill (with-skill versus baseline)"
 
+# Two prompts give the spec's with/without-skill comparison. The baseline has
+# no skill text, so assertions that pass on both sides are not distinguishing
+# anything. Routing tests live in promptfooconfig.routing.yaml.
 prompts:
-  - file://prompts/main.json
+  - id: file://prompts/with-skill.json
+    label: with-skill
+  - id: file://prompts/baseline.json
+    label: baseline
 
 providers:
-  - openai:chat:gpt-4o-mini
-  - anthropic:messages:claude-3-5-sonnet-20240620
+  - id: anthropic:messages:claude-sonnet-4-6
+    config:
+      temperature: 0
+      max_tokens: 2048
 
 defaultTest:
+  vars:
+    skill: file://../SKILL.md
   options:
-    # Use a strong model for grading assertions
-    provider: anthropic:messages:claude-3-5-sonnet-20240620
-  assert:
-    - type: latency
-      threshold: 15000
-    - type: cost
-      threshold: 0.1
+    provider:
+      id: anthropic:messages:claude-sonnet-4-6
+      config:
+        temperature: 0
 
-tests:
-  - file://generate-tests.mjs:createCommentCodeTests
+tests: file://tests/comment-code.yaml
