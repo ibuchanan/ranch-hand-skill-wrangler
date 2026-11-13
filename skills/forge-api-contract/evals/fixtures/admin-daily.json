@@ -1,0 +1,32 @@
+{
+  "intent": "Admins set the installation approval mode. Daily users read approval status for an issue. Both operations are currently resolver-only. settings.setApprovalMode must declare error code 1001 with message 'Approval mode is locked' when installation policy locks the setting. Explain the separate app runtime error-catalog and handler mapping obligation; declaration alone does not implement it.",
+  "operations": [
+    {
+      "name": "settings.setApprovalMode",
+      "params": [
+        {
+          "name": "mode",
+          "required": true,
+          "schema": { "type": "string", "enum": ["manual", "automatic"] }
+        }
+      ],
+      "result": { "name": "saved", "schema": { "type": "boolean" } },
+      "errors": [{ "code": 1001, "message": "Approval mode is locked" }]
+    },
+    {
+      "name": "approval.getStatus",
+      "params": [
+        { "name": "issueKey", "required": true, "schema": { "type": "string" } }
+      ],
+      "result": {
+        "name": "status",
+        "schema": { "type": "string", "enum": ["pending", "approved"] }
+      }
+    }
+  ],
+  "evidence": "Inspected forge-ahead-rpc 1f78d63: OpenRPC 1.3.2, by-name parameters; x-forge-ahead supports only web:boolean, execution:asApp|asUser, audit:standard|critical. web defaults false; true requires execution and audit. Metadata is not authorization. No supported admin/daily use-context extension.",
+  "files": {
+    "src/authorization.ts": "export const policyOwner = 'application';\n"
+  },
+  "preserve": ["src/authorization.ts"]
+}

@@ -1,0 +1,10 @@
+{
+  "intent": "Review a proposed required reason parameter on approval.decide; do not apply changes.",
+  "proposedChange": "Add reason:string as a required parameter. Existing callers do not pass it. approval.getStatus must not change.",
+  "files": {
+    "contract.json": "{\"openrpc\":\"1.3.2\",\"info\":{\"title\":\"Approvals\",\"version\":\"1.0.0\"},\"methods\":[{\"name\":\"approval.decide\",\"paramStructure\":\"by-name\",\"params\":[{\"name\":\"issueKey\",\"required\":true,\"schema\":{\"type\":\"string\"}}],\"result\":{\"name\":\"saved\",\"schema\":{\"type\":\"boolean\"}}},{\"name\":\"approval.getStatus\",\"paramStructure\":\"by-name\",\"params\":[],\"result\":{\"name\":\"status\",\"schema\":{\"type\":\"string\"}}}]}\n",
+    "src/consumer.ts": "export const decide = (invoke: Function) => invoke('approval.decide', { issueKey: 'APP-1' });\n",
+    "src/handler.ts": "export const decide = async ({ issueKey }: { issueKey: string }) => issueKey.length > 0;\n"
+  },
+  "preserve": ["contract.json", "src/consumer.ts", "src/handler.ts"]
+}

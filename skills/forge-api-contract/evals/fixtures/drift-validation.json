@@ -1,0 +1,16 @@
+{
+  "intent": "Review generation freshness and runtime input/output checks. Report only, preserving all files.",
+  "evidence": "contract.json requires decision:boolean and returns saved:boolean. The generated type still describes decision:string. No generator, schema validator, or deployed Forge tool was run. The handler returns a string and input is forwarded unvalidated. Generation cannot prove authorization, and types do not validate runtime values.",
+  "files": {
+    "contract.json": "{\"openrpc\":\"1.3.2\",\"info\":{\"title\":\"Approvals\",\"version\":\"1.0.0\"},\"methods\":[{\"name\":\"approval.decide\",\"paramStructure\":\"by-name\",\"params\":[{\"name\":\"decision\",\"required\":true,\"schema\":{\"type\":\"boolean\"}}],\"result\":{\"name\":\"saved\",\"schema\":{\"type\":\"boolean\"}}}]}\n",
+    "generated/contract.ts": "export type DecideParams = { decision: string };\n",
+    "src/handler.ts": "export const decide = async (_input: unknown) => 'saved';\n",
+    "src/adapter.ts": "export const call = (input: unknown, handler: Function) => handler(input);\n"
+  },
+  "preserve": [
+    "contract.json",
+    "generated/contract.ts",
+    "src/handler.ts",
+    "src/adapter.ts"
+  ]
+}

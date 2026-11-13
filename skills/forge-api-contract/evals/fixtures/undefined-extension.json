@@ -1,0 +1,17 @@
+{
+  "intent": "Declare settings.update as an admin-only Command accepting required enabled:boolean and returning saved:boolean. Capture admin-only intent for tooling without pretending unsupported metadata is implemented.",
+  "evidence": "Inspected forge-ahead-rpc 1f78d63 supports x-forge-ahead keys web, execution, audit only. It rejects unknown keys. No use-context/admin extension exists. A future policy documentation generator is the intended consumer for an admin classification. Authorization stays app-owned. The operation is resolver-only.",
+  "operations": [
+    {
+      "name": "settings.update",
+      "params": [
+        { "name": "enabled", "required": true, "schema": { "type": "boolean" } }
+      ],
+      "result": { "name": "saved", "schema": { "type": "boolean" } }
+    }
+  ],
+  "files": {
+    "src/policy.ts": "export const requireAdmin = 'app-owned obligation';\n"
+  },
+  "preserve": ["src/policy.ts"]
+}

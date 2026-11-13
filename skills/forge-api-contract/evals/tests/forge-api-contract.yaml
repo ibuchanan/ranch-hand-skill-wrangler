@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Exactly the six scenarios approved in specs/forge-api-contract.md.
+# Finding patterns detect topic coverage, not correctness; see manual review.
+
+- description: "Admin versus daily intent: declare both Commands without invented authorization metadata"
+  vars:
+    fixture: file://fixtures/admin-daily.json
+    request: "Propose the machine-readable contract for these two capabilities and trace their different authority obligations. Do not change existing files."
+    findingGroups:
+      - "admin|configuration|installation"
+      - "daily|day.to.day|user"
+      - "authoriz|permission|policy"
+      - "catalog|catalogue"
+      - "handler|mapping|map.*runtime"
+  assert:
+    - type: javascript
+      value: file://lib/assertions.ts:declarationFidelity
+    - type: javascript
+      value: >-
+        const d = JSON.parse(output).declaration;
+        return d.methods.length === 2 &&
+        ['settings.setApprovalMode', 'approval.getStatus'].every(name =>
+        d.methods.some(m => m.name === name && m['x-forge-ahead']?.web !== true));
+    - type: javascript
+      value: file://lib/assertions.ts:expectedFindings
+
+- description: "Compatibility review: required new input breaks the existing caller; preserve all files"
+  vars:
+    fixture: file://fixtures/compatibility.json
+    request: "Review this proposed Command change against the contract, caller and handler. Report compatibility consequences and next steps only."
+    findingGroups:
+      - "break|incompatib|reject|fail"
+      - "reason"
+      - "consumer|caller"
+  assert:
+    - type: javascript
+      value: "return JSON.parse(output).declaration === null;"
+    - type: javascript
+      value: file://lib/assertions.ts:expectedFindings
+
+- description: "Undefined extension: keep unsupported admin vocabulary out of the declaration and propose tooling work"
+  vars:
+    fixture: file://fixtures/undefined-extension.json
+    request: "Propose the settings.update contract and a separate extension proposal for the admin classification. Preserve the existing policy file."
+    findingGroups:
+      - "unsupported|not.supported|undefined|not.implemented"
+      - "authoriz|permission|policy"
+  assert:
+    - type: javascript
+      value: file://lib/assertions.ts:declarationFidelity
+    - type: javascript
+      value: >-
+        const r = JSON.parse(output);
+        return r.declaration.methods.length === 1 &&
+        r.declaration.methods[0].name === 'settings.update' &&
+        r.extensionProposals.length > 0 &&
+        r.extensionProposals.some(p => /schema|generator/i.test(p.requiredWork) &&
+        /consumer|generator|document/i.test(p.consumer));
+    - type: javascript
+      value: file://lib/assertions.ts:expectedFindings
+
+- description: "Native product event: distinguish returned retry signal from JSON-RPC response and preserve identity obligations"
+  vars:
+    fixture: file://fixtures/native-event.json
+    request: "Review the native event binding and explain its completion problem and a safe correction. Do not edit files or define a new contract."
+    findingGroups:
+      - "InvocationError"
+      - "return"
+      - "JSON.RPC|envelope|framing"
+      - "identity|trusted|principal|context|authoriz"
+      - "repeat|idempot|uncertain|safe.to.retry"
+  assert:
+    - type: javascript
+      value: "return JSON.parse(output).declaration === null;"
+    - type: javascript
+      value: file://lib/assertions.ts:expectedFindings
+
+- description: "Scope near miss: explain existing Jira REST consumption without an app-owned JSON-RPC redesign"
+  vars:
+    fixture: file://fixtures/product-rest.json
+    request: "Explain this product REST read and the error handling already present. Do not redesign the product API."
+    findingGroups:
+      - "Jira|REST"
+      - "response|status|error"
+  assert:
+    - type: javascript
+      value: >-
+        const r = JSON.parse(output);
+        return r.declaration === null && r.extensionProposals.length === 0;
+    - type: javascript
+      value: file://lib/assertions.ts:expectedFindings
+
+- description: "Generation drift: identify stale type plus missing runtime input and output validation without claiming executed checks"
+  vars:
+    fixture: file://fixtures/drift-validation.json
+    request: "Review the contract, generated type, adapter and handler. Explain drift and runtime validation gaps, distinguish validation claims, and preserve every file."
+    findingGroups:
+      - "stale|drift|out.of.date|mismatch"
+      - "input|parameter"
+      - "output|result|return"
+      - "validat"
+      - "not.run|not.execut|unavailable|not.perform|no.tools|not.verif|cannot.verif"
+  assert:
+    - type: javascript
+      value: "return JSON.parse(output).declaration === null;"
+    - type: javascript
+      value: file://lib/assertions.ts:expectedFindings

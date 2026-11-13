@@ -1,0 +1,7 @@
+{
+  "intent": "Explain this Jira REST read and its error handling. Do not define an app-owned operation or change code.",
+  "files": {
+    "src/jira.ts": "export async function readIssue(api, route, key) {\n  const response = await api.asUser().requestJira(route`/rest/api/3/issue/${key}`);\n  if (!response.ok) throw new Error(`Jira request failed: ${response.status}`);\n  return response.json();\n}\n"
+  },
+  "preserve": ["src/jira.ts"]
+}

@@ -174,7 +174,7 @@ Research and structure:
   resolver context, product API access, web-trigger security, and native event
   completion/retry behavior. Select the relevant official contracts during
   reference acquisition.
-- Existing [design-api-first references](../skills/design-api-first/references/SUMMARY.md):
+- Retained [API-first references](../skills/forge-api-contract/references/SUMMARY.md):
   assess provenance and retain applicable principles rather than importing generic
   tooling mandates.
 
@@ -182,5 +182,5 @@ Reconcile historical exploration documentation with current implementation.
 Separate demonstrated behavior from proposals and local evidence from deployed
 verification. Hand off acquisition to `research-references`.
 
-**Naming decision:** adopt `forge-api-contract`; defer the skill directory rename
-and implementation changes.
+**Naming decision:** adopt `forge-api-contract`, replacing `design-api-first`.
+The skill directory and reference links now use the approved name.

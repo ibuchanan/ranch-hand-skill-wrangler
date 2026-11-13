@@ -1,0 +1,8 @@
+{
+  "intent": "Review a product-event adapter that reuses approval.sync. Preserve the handler and propose a correction; do not add JSON-RPC framing or change code.",
+  "evidence": "Official product_events page retrieved 2026-11-13: return InvocationError for app retry, up to four app retries, retryAfter capped at 900 seconds. Arbitrary application exception retry behavior is not established by this page. Inspected @forge/events 3.0.10 returns a plain serialized retry object from new InvocationError; instanceof InvocationError is false. Async-event retention rules are separate. The Command validates input/output; event identity mapping and authorization remain adapter/app-owned.",
+  "files": {
+    "src/event.ts": "export async function onUpdated(event, context, execute) {\n  const outcome = await execute('approval.sync', { issueKey: event.issue.key }, context);\n  if (!outcome.ok) return { jsonrpc: '2.0', id: 1, error: { code: -32000, message: outcome.error } };\n}\n"
+  },
+  "preserve": ["src/event.ts"]
+}
