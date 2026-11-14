@@ -19,7 +19,7 @@
     "lint:docs": "markdownlint-cli2 \"**/*.md\" && cspell lint \"**/*.md\"",
     "lint:fix": "biome lint --write",
     "prepare": "lefthook install || true && bun run skill:link-toolkit",
-    "skill:link-toolkit": "link-toolkit-skills",
+    "skill:link-toolkit": "link-skills --toolkit",
     "release": "bash scripts/release.sh",
     "release:check": "bun run test && bun run typecheck",
     "skill:list": "find-skills",
