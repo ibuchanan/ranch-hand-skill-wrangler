@@ -69,9 +69,8 @@ partial numeric table that may become stale.
 
 ## Implications across reader needs
 
-The following placement guidance applies the approved
-[editorial specification](../../../specs/forge-reference-app-documentation.md).
-It is not an additional platform contract or a replacement for upstream Diátaxis.
+The following placement guidance applies the skill's editorial practice. It is
+not an additional platform contract or a replacement for upstream Diátaxis.
 
 | Reader need | Evidence-backed content for a scheduled app                                                                                                                                            |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

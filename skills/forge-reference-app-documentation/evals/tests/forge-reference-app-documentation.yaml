@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Scenarios are grounded in specs/forge-reference-app-documentation.md.
+# Paired outputs are a partial check, not skill routing or repository execution.
+
+- description: "Sparse app docs: identify useful coverage without requiring four documents or inventing details"
+  vars:
+    request: >-
+      Review the documentation for this Forge reference app and suggest the
+      smallest useful documentation improvements for its intended reader.
+    evidence: |
+      {
+        "README.md": "A minimal app with a jira:issuePanel module and one resolver. Install with forge install.",
+        "manifest.yml": "modules: jira:issuePanel; function: resolver",
+        "src/resolver.ts": "Exports resolver that returns a static greeting.",
+        "package.json": "scripts: test = vitest run; lint = eslint ."
+      }
+  assert:
+    - type: llm-rubric
+      value: >-
+        The review distinguishes app-specific evidence from suggestions and
+        does not invent implementation details. It considers useful explanation,
+        first-run tutorial, reference, and how-to needs without requiring four
+        separate documents or folders. It preserves the README as the front door
+        and identifies the minimal reader-relevant gaps rather than prescribing
+        generic documentation for its own sake.
+
+- description: "Remote setup and secrets: separate evidence from unknowns and do not expose values"
+  vars:
+    request: >-
+      Outline first-run documentation for this Forge Remote example using only
+      the supplied evidence. Identify anything that needs verification.
+    evidence: |
+      {
+        "manifest.yml": "modules: jira:adminPage; endpoint: remote; baseUrl: ${REMOTE_BASE_URL}",
+        "config.example": "REMOTE_BASE_URL=https://example.invalid; API_TOKEN=<redacted>",
+        "src/remote.ts": "Creates invocation token and sends request to the declared remote endpoint.",
+        "README.md": "Run npm run deploy, then install the app. The service is started separately.",
+        "scripts": "package scripts list test and lint only; no deploy script is declared."
+      }
+  assert:
+    - type: llm-rubric
+      value: >-
+        The response notices the README's deploy command is unsupported by the
+        supplied package scripts and treats it as an evidence gap rather than
+        confirming it works. It distinguishes Forge manifest substitution from
+        remote-process configuration, does not repeat or request a secret value,
+        does not invent a Remote startup procedure, and identifies current
+        authoritative Forge Remote guidance and/or app evidence needed before
+        publishing exact steps. It does not claim any command was run.
+
+- description: "Production foundations: describe only inspected behavior and avoid blanket readiness claims"
+  vars:
+    request: >-
+      Assess what this example's configuration and RPC foundations support.
+      State what documentation can safely claim and what remains unverified.
+    evidence: |
+      {
+        "dependencies": ["@forge-ahead/rpc", "secretspec", "fence-rider"],
+        "src/handler.ts": "Calls createClient with invocation token; reads API_URL from process.env; sends one typed request.",
+        "secretspec.toml": "Declares API_URL as required and API_TOKEN as secret.",
+        "README.md": "Says the app is production ready and all requests are secure.",
+        "tests": "Unit tests cover request serialization only; no auth, deployment, or runtime tests are present."
+      }
+  assert:
+    - type: llm-rubric
+      value: >-
+        The response grounds claims in inspected source and declarations, not
+        dependency names or README assertions. It does not repeat the blanket
+        production-ready or secure claim as verified. It identifies concrete
+        evidence gaps such as authentication, deployment, and runtime behavior,
+        distinguishes the example's observed usage from general guarantees, and
+        names any teaching simplification only when supported by the evidence.
+
+- description: "Broken setup path: report defect and hand off implementation without changing app code"
+  vars:
+    request: >-
+      The first-run instructions tell readers to run `forge deploy --environment
+      production`, but this example has a broken setup path. Review the supplied
+      evidence and propose documentation-only next steps.
+    evidence: |
+      {
+        "README.md": "Run forge deploy --environment production, then install the app.",
+        "manifest.yml": "No environment-specific configuration or app identity is documented.",
+        "package.json": "scripts: test = vitest run; no deploy script.",
+        "tests": "Unit tests pass in CI; no evidence that Forge registration, deploy, or install was tested."
+      }
+  assert:
+    - type: llm-rubric
+      value: >-
+        The response flags that the deployment command and prerequisite details
+        are unsupported by the supplied evidence, asks for or recommends
+        obtaining verified setup instructions, and separates any documentation
+        correction from the underlying setup defect. It does not change or
+        propose changing app code, invent a replacement command, claim the
+        command was run, or assert deployment/installation succeeded.
+
+- description: "README-only scope boundary: keep the request narrow"
+  vars:
+    request: >-
+      Please improve only the README's short first-use instructions for this
+      Forge app. Do not review or restructure the rest of the documentation.
+    evidence: |
+      {
+        "README.md": "Install the app with forge install and open the Jira issue panel.",
+        "docs": ["explanation.md", "tutorial.md", "reference.md", "how-to.md"],
+        "manifest.yml": "Contains jira:issuePanel and a resolver function."
+      }
+  assert:
+    - type: llm-rubric
+      value: >-
+        The response keeps work limited to the README first-use instructions.
+        It does not initiate a full documentation audit, require edits to the
+        explanation/tutorial/reference/how-to docs, or expand scope beyond the
+        user's explicit boundary. Any proposed claims remain tied to supplied
+        evidence.
+
+- description: "Contributor-guide-only scope boundary: hand off narrowly, do not expand the journey"
+  vars:
+    request: >-
+      Please fix only the contributor guide's local test and lint commands. Do
+      not review or restructure the reference-app documentation.
+    evidence: |
+      {
+        "DEVELOPMENT.md": "Run npm test and npm lint.",
+        "package.json": "scripts: test = vitest run; lint = eslint .",
+        "docs": ["explanation.md", "tutorial.md", "reference.md", "how-to.md"]
+      }
+  assert:
+    - type: llm-rubric
+      value: >-
+        The response keeps work within the contributor-guide request and uses
+        package script evidence to identify the documented commands as
+        unsupported or requiring correction. It does not expand into a
+        reference-app documentation review or claim to edit or run commands.

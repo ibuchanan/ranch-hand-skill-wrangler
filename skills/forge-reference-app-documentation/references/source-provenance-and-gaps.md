@@ -4,9 +4,6 @@ type: Guide
 title: "Reference-app documentation source provenance and evidence gaps"
 description: "Local Diátaxis provenance, candidate library revisions, source evaluation, and unresolved acquisition work; not a completed implementation audit."
 sources:
-  - id: reference-app-documentation-spec
-    resource: "../../../specs/forge-reference-app-documentation.md"
-    title: "Skill specification: forge-reference-app-documentation"
   - id: local-diataxis-citation
     resource: "../../diataxis/CITATION.cff"
     title: "Diátaxis Agent Skill citation metadata"
@@ -25,14 +22,15 @@ generated:
 
 ## Status and authority
 
-This register records the bounded research pass of November 13, 2026. It is not a
-completed audit of reference-app implementations. Local files, delegated
-repository inspection, and official Forge documentation search have different
-evidence strengths; those distinctions must survive later skill authoring.
+This register records the bounded research pass of November 13, 2026, with a
+later local inspection of one peer Forge app. It is not a general audit of
+reference-app implementations. Local files, delegated repository inspection,
+and official Forge documentation search have different evidence strengths;
+preserve those distinctions during later authoring.
 
-The [approved specification](../../../specs/forge-reference-app-documentation.md)
-is the authority for editorial scope and safety, not a source of Forge platform
-contracts. The three companion references capture the verified platform subset:
+The installed skill instructions define editorial scope and safety; this register
+is source context, not a source of Forge platform contracts. The three companion
+references capture the bounded platform subset:
 
 - [First-run lifecycle and configuration](forge-first-run-and-configuration.md)
 - [Remote prerequisites and trust boundaries](forge-remote-documentation.md)
@@ -88,11 +86,30 @@ The dirty triggers working tree cannot be represented entirely by its HEAD;
 exclude uncommitted material from revision-pinned claims unless separately
 reviewed and identified.
 
-Repository maintainers are primary authorities for their own code and design
-intent, not for universal Forge requirements. A README claim or library name
-alone cannot establish security guarantees, operational reliability, or readiness
-for a customer's production context. No detailed production claim is accepted
-from this inventory.
+## Inspected peer app
+
+The [explore-forge-json-rpc-backbone repository](https://github.com/ibuchanan/explore-forge-json-rpc-backbone)
+was inspected locally at commit `ba6a83d9fff021c14b65d91dc0ba33c68343719e`.
+It is a private Forge app repository with Jira admin UI modules and a v2 web
+trigger, not a published service package. Its README identifies local tests,
+architecture documentation, runtime reference, and development guidance. Source
+and docs provide app-specific evidence for its RPC, authorization, storage, and
+configuration claims; check the pinned files directly before relying on a detail.
+
+The app's README explicitly says local tests pass, but its current deployed web
+trigger and installed UI remain unverified. Treat the old operator-reported run
+as stale evidence because it used a retired bearer credential. The local tutorial
+is credential-free and does not prove registration, deployment, installation, or
+live behavior. This app closes the gap of identifying a consuming Forge app; it
+does not close live-verification or generalization gaps.
+
+Its README and development guide document SecretSpec and Fence Rider use for
+this repository. That is evidence of app configuration conventions, not by
+itself proof of upstream behavior or security guarantees. Repository maintainers
+are primary authorities for their own code and design intent, not for universal
+Forge requirements. Neither a README claim nor a library name alone establishes
+security guarantees, operational reliability, or readiness for a customer's
+production context.
 
 ## Source evaluation applied
 
@@ -119,14 +136,16 @@ from this inventory.
 | SecretSpec                               | Resolve and retrieve authoritative upstream documentation; establish revision, configuration model, supported workflows, and limits without reading secret values.            |
 | Fence Rider                              | Verify upstream origin/revision and exact documentation/code pointers for its SecretSpec/Forge integration. Preliminary inspection is not sufficient for accepted guarantees. |
 | `forge-ahead` implementation foundations | Verify exact file-level behavior and revisions, then distinguish present foundations from teaching simplifications and specific remaining gaps.                               |
-| Runnable consuming app                   | Identify an actual reference-app repository and inspect its manifest, scripts, source, configuration declarations, and documented observations.                               |
+| Runnable consuming app                   | Identified; deployed verification remains open.                                                                                                                               |
 | Cloned-app registration                  | Retrieve the current official command contract and check how the app manages its identity; no exact procedure was established here.                                           |
 | Remote local setup                       | Verify service startup, endpoint exposure, configuration, ordering, and observation from current platform guidance and the consuming app.                                     |
 
-Shell permission was denied during research; subsequent file-tool reads of
-sibling repositories were blocked by workspace boundaries. Those restrictions
-were not bypassed. The preliminary SecretSpec/Fence Rider material was therefore
-not promoted into a technical synthesis. It remains a research lead only.
+The earlier library research did not obtain permission for shell inspection,
+and later file-tool reads of sibling repositories were blocked. Those
+restrictions were not bypassed. The peer app above was subsequently inspected
+through the explicitly accessible external path; this does not change the
+provenance limitations for the six library repositories. Preliminary SecretSpec
+and Fence Rider research remains a lead, not an upstream technical synthesis.
 
 ## Safety and verification status
 

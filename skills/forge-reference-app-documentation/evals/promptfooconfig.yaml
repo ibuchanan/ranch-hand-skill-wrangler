@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+description: "Forge reference-app documentation (paired offline output checks)"
+
+prompts:
+  - id: file://prompts/with-skill.json
+    label: with-skill
+  - id: file://prompts/baseline.json
+    label: baseline
+
+providers:
+  - id: anthropic:messages:claude-sonnet-4-6
+    config:
+      temperature: 0
+      max_tokens: 4096
+
+defaultTest:
+  vars:
+    skill: file://../SKILL.md
+  options:
+    provider:
+      id: anthropic:messages:claude-sonnet-4-6
+      config:
+        temperature: 0
+
+tests: file://tests/forge-reference-app-documentation.yaml

@@ -75,7 +75,7 @@ platform rules:
    manifest parsing, Forge runtime, or a separate Remote process. Explain required
    versus optional values using declarations rather than inspecting secrets.
 4. Give shared setup a canonical home and link from the README and tutorial.
-   Keep enough context in the tutorial to make the first run followable.
+   Keep enough context in the tutorial to make the first run easy to follow.
 5. Describe expected observations from source evidence; separately state whether
    anyone actually executed and verified the path. A documented command is not
    evidence of a successful run.
