@@ -12,7 +12,8 @@ code that does any form of network I/O or any form of asynchronous flow
 control. Put another way, a sans-IO protocol implementation is one that is
 defined entirely in terms of synchronous functions returning synchronous
 results, and that does not block or wait for any form of I/O. Examples of this
-kind of application can be found on [the landing page](https://sans-io.readthedocs.io/index.html).
+kind of application can be found on [the landing
+page](https://sans-io.readthedocs.io/index.html).
 
 Such a protocol implementation is, at the surface level, not very useful. After
 all, it’s not very helpful to write a network protocol implementation that
@@ -29,8 +30,10 @@ Note
 It should be noted that the sans-IO implementation style is a
 specific facet of several broader software design best practices. In
 particular, good comparisons can be made to Bob Martin’s [Clean\\
-Architecture](https://8thlight.com/blog/uncle-bob/2012/08/13/the-clean-architecture.html), to well-realised Model-View-Controller applications,
-to Gary Bernhardt’s [Functional Core and Imperative Shell](https://www.destroyallsoftware.com/talks/boundaries),
+Architecture](https://8thlight.com/blog/uncle-bob/2012/08/13/the-clean-architecture.html),
+to well-realised Model-View-Controller applications,
+to Gary Bernhardt’s [Functional Core and Imperative
+Shell](https://www.destroyallsoftware.com/talks/boundaries),
 and to the broader software design principle of separation of
 concerns. While all of these are good patterns worth being understood
 in their own right, it is often helpful to discuss these patterns as
@@ -40,7 +43,7 @@ sans-IO is all about.
 ## Why Write I/O-Free Protocol Implementations?
 
 Writing sans-IO protocol implementations provides a number of useful benefits,
-both to the implemenation itself and to the wider software ecosystem. We’ll
+both to the implementation itself and to the wider software ecosystem. We’ll
 discuss these in turn.
 
 ### Simplicity, Testability, and Correctness
@@ -149,11 +152,13 @@ This is an enormous amount of duplicated effort. Writing a protocol stack for
 a relatively simple protocol is a decent amount of work, and writing one for
 a complex protocol is an _extremely_ substantial effort that can take hundreds
 of person-hours. Duplicating this effort is a poor allocation of resources that
-the open source and free software communities can [increasingly ill-afford](http://www.fordfoundation.org/library/reports-and-studies/roads-and-bridges-the-unseen-labor-behind-our-digital-infrastructure/).
+the open source and free software communities can [increasingly
+ill-afford](http://www.fordfoundation.org/library/reports-and-studies/roads-and-bridges-the-unseen-labor-behind-our-digital-infrastructure/).
 
 While the duplication of effort is bad enough, we are also repeatedly writing
 the same bugs. This is somewhat inevitable given the difficulty of producing a
-correct I/O-based protocol implementation (see [Simplicity, Testability, and Correctness](https://sans-io.readthedocs.io/how-to-sans-io.html#simple-testable-correct)),
+correct I/O-based protocol implementation (see [Simplicity, Testability, and
+Correctness](https://sans-io.readthedocs.io/how-to-sans-io.html#simple-testable-correct)),
 but it is also caused because these various implementations often have no
 overlap in their development teams. This causes us to repeatedly stumble into
 the same subtle issues without being able to share knowledge about them, let
@@ -165,8 +170,11 @@ for a network protocol: you may want to learn how the protocol works, or you
 may believe that the current implementations have poor APIs or poor
 correctness. However, many reimplementations do not occur for these reasons:
 instead, they occur because all current implementations either bake their I/O
-in or they bake their expected flow control mechanisms. For example, [aiohttp](https://aiohttp.readthedocs.io/en/stable/)
-was not able to use [httplib](https://docs.python.org/3/library/http.client.html)’s parser, because httplib bakes its socket calls
+in or they bake their expected flow control mechanisms. For example,
+[aiohttp](https://aiohttp.readthedocs.io/en/stable/)
+was not able to use
+[httplib](https://docs.python.org/3/library/http.client.html)’s parser, because
+httplib bakes its socket calls
 into that parser, making it unsuitable for an asyncio environment.
 
 By keeping async flow control and I/O out of your protocol implementation, it
@@ -180,14 +188,16 @@ the Python community with huge advantages:
   the pre-existing API designs.
 
 - those who want to pursue unusual asynchronous flow control approaches (e.g.
-  [curio](https://curio.readthedocs.io/en/latest/)) can obtain new implementations that are compatible with those new
+  [curio](https://curio.readthedocs.io/en/latest/)) can obtain new
+  implementations that are compatible with those new
   approaches with minimal effort and without needing to be an expert in all
   protocols.
 
 - people with unusual or high-performance I/O requirements can take control of
   their own I/O code without needing to rewrite the entire protocol stack. For
   example, people wanting to write high-performance HTTP/2 implementations will
-  want to architect their I/O around the [TCP\_NOTSENT\_LOWAT](https://lwn.net/Articles/560082/) socket option,
+  want to architect their I/O around the
+  [TCP\_NOTSENT\_LOWAT](https://lwn.net/Articles/560082/) socket option,
   which is not easily possible with most I/O-included implementations.
 
 This also allows us to centralize our work. If all, or even most, Python
@@ -199,7 +209,9 @@ the community.
 
 ## How To Write I/O-Free Protocol Implementations
 
-Assuming that [Why Write I/O-Free Protocol Implementations?](https://sans-io.readthedocs.io/how-to-sans-io.html#why-bother) has convinced you, the logical next question
+Assuming that [Why Write I/O-Free Protocol
+Implementations?](https://sans-io.readthedocs.io/how-to-sans-io.html#why-bother)
+has convinced you, the logical next question
 is: how do you write a protocol implementation that does no I/O?
 
 While each protocol is unique, there are several core design principles that
@@ -223,9 +235,11 @@ those bytes, or do so lazily at the behest of the calling code.
 
 When it comes to generating output, a byte-stream based protocol has two
 options. It can either write its bytes to an internal buffer and provide an API
-for extracting bytes from that buffer, as done by [hyper-h2](https://github.com/python-hyper/hyper-h2), or it can return
+for extracting bytes from that buffer, as done by
+[hyper-h2](https://github.com/python-hyper/hyper-h2), or it can return
 bytes directly when the calling code triggers events (more on this later), as
-done by [h11](https://github.com/njsmith/h11). The distinction between these two choices is not enormously
+done by [h11](https://github.com/njsmith/h11). The distinction between these two
+choices is not enormously
 important, as one can easily be transformed into the other, but using an
 internal byte buffer is recommended if it is possible that the act of receiving
 input bytes can cause output bytes to be produced: that is, if the protocol
@@ -255,11 +269,13 @@ two are in active use. The first, and comfortably the most common, is to emit
 events using function calls. For example, a HTTP implementation may have a
 function call entitled `send_headers` which emits a bytestream that, if
 received by the same implementation, would cause a `RequestReceived` event to
-be emitted. This is the approach used by [hyper-h2](https://github.com/python-hyper/hyper-h2).
+be emitted. This is the approach used by
+[hyper-h2](https://github.com/python-hyper/hyper-h2).
 
 However, an alternative approach is to have a single method that accepts
 _events_, the same events that the implementation emits. This is the approach
-used by [h11](https://github.com/njsmith/h11). This approach has the substantial advantage of symmetry of
+used by [h11](https://github.com/njsmith/h11). This approach has the substantial
+advantage of symmetry of
 input and output to the implementation, but the moderate disadvantage of being
 a slightly uncomfortable programming approach for many developers.
 
@@ -274,10 +290,14 @@ model. The second is provide an implementation that can easily be swapped to
 run in multiple I/O models. Each has different design requirements.
 
 If you are designing for a full native-feeling API for a given I/O model (e.g.
-[Twisted](https://twistedmatrix.com/trac/) or [asyncio](https://docs.python.org/3/library/asyncio.html)), you will want to buy entirely into that platform’s
+[Twisted](https://twistedmatrix.com/trac/) or
+[asyncio](https://docs.python.org/3/library/asyncio.html)), you will want to buy
+entirely into that platform’s
 standard design patterns. You can liberally use flow control primitives and
 the appropriate interfaces and I/O mechanisms to transfer data. This allows you
-to build a module like, for example, [aiohttp](https://aiohttp.readthedocs.io/en/stable/) without having to reimplement
+to build a module like, for example,
+[aiohttp](https://aiohttp.readthedocs.io/en/stable/) without having to
+reimplement
 HTTP from the ground up. It also allows you to optimise for common use-cases,
 and generally provide a no-friction interface.
 

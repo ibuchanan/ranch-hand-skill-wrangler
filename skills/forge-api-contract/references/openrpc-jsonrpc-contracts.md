@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Research Synthesis
 title: "OpenRPC and JSON-RPC contract boundaries"
-description: "Normative contract vocabulary, separated from the narrower Forge library profile."
+description: >-
+  Normative contract vocabulary, separated from the narrower Forge library profile.
 sources:
   - id: openrpc-1-3-2
     resource: "https://github.com/open-rpc/spec/blob/1.3.2/spec.md"
@@ -38,14 +39,16 @@ method; method names must be unique within the API. A missing result restricts
 the method to notification use. Content descriptors carry schemas; requiredness
 must be stated deliberately rather than inferred from a TypeScript signature.
 
-OpenRPC 1.3.2 uses JSON Schema draft-07. Its `paramStructure` supports `by-name`,
+OpenRPC 1.3.2 uses JSON Schema draft-07. Its `paramStructure` supports
+`by-name`,
 `by-position`, and `either`. Specification extensions use the `x-` prefix at
 extension points. That prefix permits additional vocabulary; it does not make
 an extension meaningful to generators or grant authority to execute anything.
 
 ## JSON-RPC obligations
 
-- Requests identify JSON-RPC version `2.0`, a method, optional structured params,
+- Requests identify JSON-RPC version `2.0`, a method, optional structured
+  params,
   and an ID when a response is expected.
 - Parameters may be named objects or positional arrays, according to the API's
   contract. Named parameter keys must match the expected names and case.
@@ -66,7 +69,8 @@ an extension meaningful to generators or grant authority to execute anything.
 The standard permits capabilities outside the inspected library profile, such
 as positional parameters, notification-only method declarations, empty method
 lists, and richer schemas. Check
-[the supported profile](forge-ahead-rpc-profile.md) before choosing declarations.
+[the supported profile](forge-ahead-rpc-profile.md) before choosing
+declarations.
 Do not simplify genuine business requirements solely to fit that profile.
 
 Likewise, a successful generation run is not a full OpenRPC validity check.
@@ -75,7 +79,8 @@ Request schema validation separately when claiming standards conformance.
 ## Expected failures
 
 OpenRPC method `errors` can describe expected application failures using unique
-error codes. JSON-RPC specifies their wire representation, not the implementation
+error codes. JSON-RPC specifies their wire representation, not the
+implementation
 of business error classification. The inspected library does not generate its
 runtime error catalog from method `errors`; keep that implementation obligation
 explicit. Never claim a declared error is handled merely because it appears in

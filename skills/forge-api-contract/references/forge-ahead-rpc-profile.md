@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Implementation Evidence
 title: "Verified forge-ahead-rpc contract profile"
-description: "Pinned generator, schema, extension, and executor behavior for contract authoring."
+description: >-
+  Pinned generator, schema, extension, and executor behavior for contract authoring.
 sources:
   - id: rpc-profile
     resource: "https://github.com/ibuchanan/forge-ahead-rpc/blob/1f78d637571429203d9a4b2b6318b77d5329c824/docs/reference/openrpc-profile.md"
@@ -35,7 +36,8 @@ Load when mapping intent to the preferred library or assessing unsupported
 requirements. Retrieved on 2026-11-13 at commit
 `1f78d637571429203d9a4b2b6318b77d5329c824`, which matched HEAD during research.
 These findings come from documentation and source inspection, not fresh test
-execution or deployed verification. Recheck them when the consumer version changes.
+execution or deployed verification. Recheck them when the consumer version
+changes.
 
 ## Supported declaration shape
 
@@ -85,7 +87,8 @@ A method may declare:
 ```
 
 The supported keys are `web` (boolean), `execution` (`asApp` or `asUser`), and
-`audit` (`standard` or `critical`). Unknown keys and invalid values fail metadata
+`audit` (`standard` or `critical`). Unknown keys and invalid values fail
+metadata
 validation. `web: true` requires both execution and audit fields. Omitted web
 eligibility defaults to false.
 
@@ -97,8 +100,10 @@ do not insert it as if already implemented.
 
 ## Generated artifacts and runtime obligations
 
-Generation produces contract types, standalone input/output validators, validator
-declarations, and reviewed web-policy metadata. It does not regenerate handwritten
+Generation produces contract types, standalone input/output validators,
+validator
+declarations, and reviewed web-policy metadata. It does not regenerate
+handwritten
 handlers. Ajv compilation disables coercion, defaults, and removal of additional
 properties; validation does not normalize input.
 

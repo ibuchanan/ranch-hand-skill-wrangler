@@ -2,7 +2,9 @@
 
 > This skill treats documentation as a governed system: Diátaxis provides the taxonomy, this skill enforces intent, and AI operates only within explicit bounds.
 
-An agent skill that enables AI agents to classify, validate, generate, and audit documentation using the [Diátaxis framework](https://diataxis.fr). Enforces quadrant purity across tutorials, how-to guides, reference, and explanation.
+An agent skill that enables AI agents to classify, validate, generate, and audit
+documentation using the [Diátaxis framework](https://diataxis.fr). Enforces
+quadrant purity across tutorials, how-to guides, reference, and explanation.
 
 ## What This Skill Does
 
@@ -11,9 +13,15 @@ An agent skill that enables AI agents to classify, validate, generate, and audit
 - **Generate** new documentation with strict quadrant adherence
 - **Restructure** mixed-mode documents into pure quadrant documents
 
-The skill enforces single-quadrant purity: one document serves one purpose. When quadrant purity cannot be maintained, refusal with explanation is a valid outcome.
+The skill enforces single-quadrant purity: one document serves one purpose. When
+quadrant purity cannot be maintained, refusal with explanation is a valid
+outcome.
 
-Root `README.md` files are treated as a controlled exception. A README is usually the front door to a project: it may include brief orientation, quick-start, reference, and context fragments, but it should route readers to separate tutorials, how-to guides, reference docs, and explanation docs when those fragments become substantial.
+Root `README.md` files are treated as a controlled exception. A README is
+usually the front door to a project: it may include brief orientation,
+quick-start, reference, and context fragments, but it should route readers to
+separate tutorials, how-to guides, reference docs, and explanation docs when
+those fragments become substantial.
 
 ## The Four Quadrants
 
@@ -28,9 +36,10 @@ Root `README.md` files are treated as a controlled exception. A README is usuall
 
 ### Option 1: Copy to Your Skills Directory
 
-Clone this repository and copy the `diataxis/` folder to your agent's skills directory:
+Clone this repository and copy the `diataxis/` folder to your agent's skills
+directory:
 
-**Cursor**
+### Cursor
 
 ```bash
 # Project-level
@@ -40,7 +49,7 @@ cp -r diataxis/ .cursor/skills/diataxis/
 cp -r diataxis/ ~/.cursor/skills/diataxis/
 ```
 
-**Claude Code**
+### Claude Code
 
 ```bash
 # Project-level
@@ -50,7 +59,7 @@ cp -r diataxis/ .claude/skills/diataxis/
 cp -r diataxis/ ~/.claude/skills/diataxis/
 ```
 
-**Codex**
+### Codex
 
 ```bash
 # Project-level
@@ -94,7 +103,7 @@ Once installed, the skill activates when you:
 
 ## Skill Structure
 
-```
+```text
 diataxis/
 ├── SKILL.md                    # Main skill file (the "constitution")
 └── references/
@@ -117,23 +126,33 @@ All classifications include confidence and evidence:
 For generation, one of the following must be true:
 
 - You explicitly state the target quadrant ("write a How-to for X"), OR
-- The agent classifies the request, presents reasoning, and receives your confirmation
+- The agent classifies the request, presents reasoning, and receives your
+  confirmation
 
 ### Refusal as Success
 
-When quadrant purity cannot be maintained, refusal with explanation is a valid and successful outcome. The skill will recommend splitting content rather than blending quadrants.
+When quadrant purity cannot be maintained, refusal with explanation is a valid
+and successful outcome. The skill will recommend splitting content rather than
+blending quadrants.
 
 ## Attribution
 
 **Diátaxis is the work of Daniele Procida.**
 
-This skill encodes the Diátaxis framework for use by AI agents. For the authoritative source and complete documentation, see [diataxis.fr](https://diataxis.fr).
+This skill encodes the Diátaxis framework for use by AI agents. For the
+authoritative source and complete documentation, see
+[diataxis.fr](https://diataxis.fr).
 
-The Diátaxis framework is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Citation metadata is available at the [Diátaxis GitHub repository](https://github.com/evildmp/diataxis-documentation-framework).
+The Diátaxis framework is licensed under [CC-BY-SA
+4.0](https://creativecommons.org/licenses/by-sa/4.0/). Citation metadata is
+available at the [Diátaxis GitHub
+repository](https://github.com/evildmp/diataxis-documentation-framework).
 
 ## License
 
-This skill is licensed under [CC-BY-SA 4.0](LICENSE) (Creative Commons Attribution-ShareAlike 4.0 International), in compliance with the Diátaxis framework's ShareAlike requirement.
+This skill is licensed under [CC-BY-SA 4.0](LICENSE) (Creative Commons
+Attribution-ShareAlike 4.0 International), in compliance with the Diátaxis
+framework's ShareAlike requirement.
 
 You are free to:
 
@@ -142,12 +161,15 @@ You are free to:
 
 Under the following terms:
 
-- **Attribution** — You must give appropriate credit to both this skill and the original Diátaxis framework
-- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license
+- **Attribution** — You must give appropriate credit to both this skill and
+  the original Diátaxis framework
+- **ShareAlike** — If you remix, transform, or build upon the material, you
+  must distribute your contributions under the same license
 
 ## Contributing
 
-Contributions are welcome. Please ensure any changes maintain alignment with the [Diátaxis framework](https://diataxis.fr) as documented by Daniele Procida.
+Contributions are welcome. Please ensure any changes maintain alignment with the
+[Diátaxis framework](https://diataxis.fr) as documented by Daniele Procida.
 
 ## See Also
 

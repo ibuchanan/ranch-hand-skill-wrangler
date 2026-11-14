@@ -21,7 +21,8 @@ This is directly analogous to the sans-IO pattern: the protocol state machine
 is the functional core; the I/O wrapper is the imperative shell.
 
 The "Functional Core, Imperative Shell" screencast is available as part of
-[Destroy All Software season 4](https://www.destroyallsoftware.com/screencasts/catalog#season4).
+[Destroy All Software season
+4](https://www.destroyallsoftware.com/screencasts/catalog#season4).
 
 ## Relationship to sans-IO
 
@@ -31,4 +32,5 @@ describe the same fundamental insight applied to different domains:
 
 - **Functional Core / Imperative Shell** — general OO/FP design
 - **Sans-IO** — specific application to network protocol implementations
-- **Presentation Domain Separation** (Fowler) — specific application to UI layers
+- **Presentation Domain Separation** (Fowler) — specific application to UI
+  layers

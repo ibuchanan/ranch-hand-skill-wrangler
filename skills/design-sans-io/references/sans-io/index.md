@@ -23,7 +23,8 @@ Working towards this unbinding of network protocols from I/O is very
 important as the Python community migrates from synchronous I/O code
 to using `async`/`await` for asynchronous I/O.
 
-[Cory Benfield’s PyCon US 2016 talk](https://www.youtube.com/watch?v=7cC3_jGwl_U)
+[Cory Benfield’s PyCon US 2016
+talk](https://www.youtube.com/watch?v=7cC3_jGwl_U)
 provides a nice overview as to why designing protocol implementations
 this way is important and the best way to do so going forward for the
 Python community.
@@ -32,11 +33,16 @@ Python community.
 
 For more detail, see the following documents:
 
-- [Writing I/O-Free (Sans-I/O) Protocol Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html)
-  - [What Is An I/O-Free Protocol Implementation?](https://sans-io.readthedocs.io/how-to-sans-io.html#what-is-an-i-o-free-protocol-implementation)
-  - [Why Write I/O-Free Protocol Implementations?](https://sans-io.readthedocs.io/how-to-sans-io.html#why-write-i-o-free-protocol-implementations)
-  - [How To Write I/O-Free Protocol Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html#how-to-write-i-o-free-protocol-implementations)
-  - [Integrating With I/O](https://sans-io.readthedocs.io/how-to-sans-io.html#integrating-with-i-o)
+- [Writing I/O-Free (Sans-I/O) Protocol
+  Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html)
+  - [What Is An I/O-Free Protocol
+Implementation?](https://sans-io.readthedocs.io/how-to-sans-io.html#what-is-an-i-o-free-protocol-implementation)
+  - [Why Write I/O-Free Protocol
+Implementations?](https://sans-io.readthedocs.io/how-to-sans-io.html#why-write-i-o-free-protocol-implementations)
+  - [How To Write I/O-Free Protocol
+Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html#how-to-write-i-o-free-protocol-implementations)
+  - [Integrating With
+I/O](https://sans-io.readthedocs.io/how-to-sans-io.html#integrating-with-i-o)
   - [Acknowledgements](https://sans-io.readthedocs.io/how-to-sans-io.html#acknowledgements)
 
 ## Implementations
@@ -69,6 +75,8 @@ For more detail, see the following documents:
 There are also some libraries that help to implement network protocols without
 performing any I/O:
 
-> - [ohneio](https://github.com/acatton/ohneio) (network protocol parsing; [Getting started](https://ohneio.readthedocs.io/en/latest/getting_started.html#getting-started))
+> - [ohneio](https://github.com/acatton/ohneio) (network protocol parsing;
+  [Getting
+started](https://ohneio.readthedocs.io/en/latest/getting_started.html#getting-started))
 >
 > - [gidgethub](https://gidgethub.readthedocs.io/) (GitHub API)

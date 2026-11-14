@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Research Synthesis
 title: "Command bindings, authority, and native completion"
-description: "Architecture vocabulary and verified Forge boundaries without conflating shared operations and permission."
+description: >-
+  Architecture vocabulary and verified Forge boundaries without conflating shared operations and permission.
 sources:
   - id: backbone-glossary
     resource: "https://github.com/ibuchanan/explore-forge-json-rpc-backbone/blob/ba6a83d9fff021c14b65d91dc0ba33c68343719e/GLOSSARY.md"
@@ -56,7 +57,8 @@ living contracts and should be rechecked for the relevant entry point.
   a class hierarchy or CQRS architecture.
 - **Outcome:** application success or failure, distinct from the caller's
   acknowledgement or response rules.
-- **Adapter:** translates an invocation and its completion rules to Command input
+- **Adapter:** translates an invocation and its completion rules to Command
+  input
   and outcome.
 - **Binding:** deliberately selects a Command for a kind of invocation.
 - **Addressability:** being able to name an operation, not permission to
@@ -74,10 +76,12 @@ rerun those tests.
 
 For each binding, identify:
 
-1. Which operation and inputs are selected, and which fields are caller supplied.
+1. Which operation and inputs are selected, and which fields are caller
+   supplied.
 2. Which installation, tenant, and principal values come from trusted sources.
 3. Which app-owned authorization and business rules permit execution.
-4. How the application outcome becomes the caller's response or native completion.
+4. How the application outcome becomes the caller's response or native
+   completion.
 5. Whether repetition is safe and who decides retry policy.
 
 Forge's app-context security documentation distinguishes secure resolver context
@@ -103,16 +107,20 @@ into the contract for that entry point rather than returning application failure
 objects and assuming Forge interprets them as retry requests.
 
 The official Async events API documents retry requests using `InvocationError`
-and limits them by the event retention window. This is evidence for async events,
+and limits them by the event retention window. This is evidence for async
+events,
 not a universal rule for product, lifecycle, or scheduled events. Keep retry
 permission, repeat safety, and write uncertainty separate.
 
 ## Verified product-event retry contract
 
-The official [Atlassian app events reference](https://developer.atlassian.com/platform/forge/events-reference/product_events/)
-was fetched directly with HTTP 200 on 2026-11-13. It displays a last-updated date
+The official [Atlassian app events
+reference](https://developer.atlassian.com/platform/forge/events-reference/product_events/)
+was fetched directly with HTTP 200 on 2026-11-13. It displays a last-updated
+date
 of 2026-08-06. Its URL uses an underscore; the hyphenated URLs returned by MCP
-discovery were broken. This resolves the source-access gap, not deployed behavior.
+discovery were broken. This resolves the source-access gap, not deployed
+behavior.
 
 ### App-requested and platform retries are different
 
@@ -154,7 +162,8 @@ version or a reason to upgrade an app automatically.
   `retryData` is optional. Omitting the entire options object defaults to one
   second and `FUNCTION_RETRY_REQUEST`.
 - The constructor returns a plain serialized object with `_retry: true` and
-  `retryOptions`; it is not an instance of `InvocationError`. Test returned shape,
+  `retryOptions`; it is not an instance of `InvocationError`. Test returned
+  shape,
   not `instanceof`, for this revision. Prefer the public constructor rather than
   handcrafting a private wire object.
 - The constructor normalizes delays of zero or less to one second. It does not
@@ -168,7 +177,8 @@ version or a reason to upgrade an app automatically.
 A fresh, isolated Node check loaded the published constructor and its direct
 modules without installing packages. Default, zero-delay, and 901-second inputs
 returned delays of 1, 1, and 901 respectively; all returned objects failed the
-`instanceof InvocationError` check. No event was delivered and no retry occurred.
+`instanceof InvocationError` check. No event was delivered and no retry
+occurred.
 
 Before authoring consumer fixtures, compare the app's actual locked SDK version.
 Keep authorization, repeat safety, idempotency, and uncertain writes explicit;

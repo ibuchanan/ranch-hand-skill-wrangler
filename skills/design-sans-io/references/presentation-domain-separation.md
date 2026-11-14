@@ -40,4 +40,5 @@ even though they are used by computer users rather than human users.
 So don't intermix domain code with the code required to support a web
 service, or indeed any other external API.
 
-(I also wrote about this in an [IEEE Software column](https://martinfowler.com/ieeeSoftware/separation.pdf).)
+(I also wrote about this in an [IEEE Software
+column](https://martinfowler.com/ieeeSoftware/separation.pdf).)

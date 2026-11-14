@@ -1,6 +1,8 @@
 # The Diátaxis Compass
 
-The Diátaxis compass is a decision tool for classifying documentation. While the Diátaxis map shows the four quadrants and their relationships, the compass tells you how to navigate to the correct one.
+The Diátaxis compass is a decision tool for classifying documentation. While the
+Diátaxis map shows the four quadrants and their relationships, the compass tells
+you how to navigate to the correct one.
 
 ## The Two Axes
 
@@ -18,7 +20,7 @@ Diátaxis is built on two fundamental dimensions of craft:
 
 These two axes create four quadrants:
 
-```
+```text
                     ACQUISITION                     APPLICATION
                     (study)                         (work)
                          │                               │
@@ -29,7 +31,7 @@ ACTION   │           TUTORIAL            │           HOW-TO              │
          │               │               │               │               │
          ├───────────────┼───────────────┼───────────────┼───────────────┤
          │               │               │               │               │
-COGNTIC  │         EXPLANATION           │          REFERENCE            │
+COGNITIVE│         EXPLANATION           │          REFERENCE            │
 (knowing)│   understanding-oriented      │     information-oriented      │
          │               │               │               │               │
          └───────────────┴───────────────┴───────────────┴───────────────┘
@@ -44,7 +46,8 @@ Use these two questions to classify any content:
 > Does this content inform what the reader **does** or what the reader **knows**?
 
 - If it guides **action** (steps, procedures, activities) → Tutorial or How-to
-- If it informs **cognition** (facts, concepts, understanding) → Reference or Explanation
+- If it informs **cognition** (facts, concepts, understanding) → Reference or
+  Explanation
 
 ### Question 2: Acquisition or Application?
 
@@ -91,7 +94,8 @@ The following signals indicate orientation:
 
 ### Cross-Reference
 
-The compass table maps the intersection of these axes to the quadrant. Conflicting signals indicate mixed-mode content that may require restructuring.
+The compass table maps the intersection of these axes to the quadrant.
+Conflicting signals indicate mixed-mode content that may require restructuring.
 
 ## Alternative Question Framings
 
@@ -123,7 +127,8 @@ The compass questions can be asked in different ways:
 - Acquisition or Application? → **Application** (used while building)
 
 **Classification**: **Reference** (high confidence)
-**Evidence**: Factual descriptions, no procedures, structured for lookup during work.
+**Evidence**: Factual descriptions, no procedures, structured for lookup during
+work.
 
 ### Example 2: Getting Started Guide
 
@@ -135,7 +140,8 @@ The compass questions can be asked in different ways:
 - Acquisition or Application? → **Acquisition** (learning the system)
 
 **Classification**: **Tutorial** (high confidence)
-**Evidence**: Sequential steps, first-person plural ("we'll"), learning framing, instructor-guided.
+**Evidence**: Sequential steps, first-person plural ("we'll"), learning framing,
+instructor-guided.
 
 ### Example 3: Configuring SSL Certificates
 
@@ -147,7 +153,8 @@ The compass questions can be asked in different ways:
 - Acquisition or Application? → **Application** (doing a work task)
 
 **Classification**: **How-to** (high confidence)
-**Evidence**: Goal-oriented heading, numbered steps, assumes competence, addresses real task.
+**Evidence**: Goal-oriented heading, numbered steps, assumes competence,
+addresses real task.
 
 ### Example 4: Why We Use Microservices
 
@@ -159,7 +166,8 @@ The compass questions can be asked in different ways:
 - Acquisition or Application? → **Acquisition** (understanding, not working)
 
 **Classification**: **Explanation** (high confidence)
-**Evidence**: Discursive prose, historical context, reasoning ("why"), no procedures.
+**Evidence**: Discursive prose, historical context, reasoning ("why"), no
+procedures.
 
 ## Handling Ambiguity
 
@@ -197,25 +205,30 @@ Mixed content is flagged rather than forced into a single classification.
 
 Often mixed: tutorial-style introduction with reference elements.
 
-**Resolution**: Split into a true tutorial (learning journey) and reference (quick facts).
+**Resolution**: Split into a true tutorial (learning journey) and reference
+(quick facts).
 
 ### Troubleshooting Guides
 
 Usually how-to guides addressing problems.
 
-**Test**: If it's "How to fix X" → How-to. If it's "Understanding why X happens" → Explanation.
+**Test**: If it's "How to fix X" → How-to. If it's "Understanding why X happens"
+→ Explanation.
 
 ### FAQ Documents
 
 Often mixed: some answers are reference, some are explanation, some are how-to.
 
-**Resolution**: Consider splitting by type, or accept as an index that links to proper quadrant docs.
+**Resolution**: Consider splitting by type, or accept as an index that links to
+proper quadrant docs.
 
 ### README Files
 
-Typically mixed: introduction (explanation), quick start (tutorial), installation (how-to), API (reference).
+Typically mixed: introduction (explanation), quick start (tutorial),
+installation (how-to), API (reference).
 
-**Resolution**: Keep brief overview in README; link to proper quadrant documents for details.
+**Resolution**: Keep brief overview in README; link to proper quadrant documents
+for details.
 
 ## Compass Classification Process
 

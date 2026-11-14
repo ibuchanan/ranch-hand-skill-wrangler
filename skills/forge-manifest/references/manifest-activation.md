@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Web Scrape
 title: "Forge manifest activation and evidence"
-description: "Change-specific deployment, installation-version, and tunnel follow-up without execution recipes."
+description: >-
+  Change-specific deployment, installation-version, and tunnel follow-up without execution recipes.
 sources:
   - id: forge-versions
     resource: "https://developer.atlassian.com/platform/forge/versions/"
@@ -33,7 +34,8 @@ this summary is not an exhaustive major-version classification table.
   requiring consent, such as scope modifications and specified content-CSP
   modifications, can require a major-version upgrade. Inspect the current rules
   instead of classifying every permission or egress change identically.
-- A documented exception: adding a URL to client fetch permissions when it already
+- A documented exception: adding a URL to client fetch permissions when it
+  already
   exists in `fetch.backend` produces a **minor** version change.
 - Minor versions automatically apply to installations on the same major version
   without admin consent. Major versions require installation upgrade follow-up;
@@ -44,7 +46,8 @@ this summary is not an exhaustive major-version classification table.
   hot reload and Custom UI resource builds from manifest deployment.
 
 Describe only the relevant outstanding build, deployment, installation, or
-session work. Do not prescribe an unconditional deploy–reinstall–restart sequence.
+session work. Do not prescribe an unconditional deploy–reinstall–restart
+sequence.
 Explaining follow-up does not authorize executing it: obtain authorization for
 remote changes separately from local-edit permission.
 
@@ -59,5 +62,6 @@ remote changes separately from local-edit permission.
 | Deployment/version and installation records | Activation at the named environment/version/site | Untested behavior                               |
 
 Report performed checks separately from requested checks and limitations. If a
-provider is unavailable, offer manual or official-source fallback where suitable;
+provider is unavailable, offer manual or official-source fallback where
+suitable;
 keep unresolved mappings provisional. Never fabricate successful activation.

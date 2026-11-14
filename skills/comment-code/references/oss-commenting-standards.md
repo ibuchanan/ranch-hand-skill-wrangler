@@ -46,7 +46,8 @@ enforces these documentation rules.
 
 ## 2. Airbnb JavaScript Style Guide
 
-Source: [airbnb/javascript, Comments](https://github.com/airbnb/javascript#comments).
+Source: [airbnb/javascript,
+Comments](https://github.com/airbnb/javascript#comments).
 
 - Use `/** ... */` for multiline comments.
 - Use `//` for single-line comments, on a new line above the subject.
@@ -57,7 +58,8 @@ Source: [airbnb/javascript, Comments](https://github.com/airbnb/javascript#comme
 
 ## 3. MDN code examples
 
-Source: [MDN JavaScript code style guide](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/JavaScript).
+Source: [MDN JavaScript code style
+guide](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/JavaScript).
 This governs code examples in MDN documentation, not application code.
 
 - Use `//` on every line of a multi-line comment, so `/* */` can comment out
@@ -92,7 +94,8 @@ any tag mandatory.
 - The TypeScript project's own contributor guidelines say "Use JSDoc style
   comments for functions, interfaces, enums, and classes", and state that
   they are for contributors to that codebase, not a community standard.
-  ([Coding guidelines](https://github.com/microsoft/TypeScript/wiki/Coding-guidelines))
+  ([Coding
+guidelines](https://github.com/microsoft/TypeScript/wiki/Coding-guidelines))
 
 ```typescript
 /**
@@ -122,7 +125,8 @@ export async function processPayment(
   errors on the next line and reports "Unused '@ts-expect-error' directive."
   if there is none. `// @ts-ignore` does nothing if the next line has no
   error. Neither requires an explanation.
-  ([release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html))
+  ([release
+notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html))
 - **Choice is a team decision.** The 3.9 notes say it is "entirely up to you
   and your team", and list cases for each. They do not recommend replacing
   existing `@ts-ignore` comments automatically.

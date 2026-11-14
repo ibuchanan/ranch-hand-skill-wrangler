@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Research Synthesis
 title: "Forge-ahead repository development evidence"
-description: "Observed contributor workflows and toolchain choices in six available forge-ahead repositories; evidence about those snapshots, not Ranch-wide policy."
+description: >-
+  Observed contributor workflows and toolchain choices in six available forge-ahead repositories; evidence about those snapshots, not Ranch-wide policy.
 sources:
   - id: forge-ahead-errors
     resource: "https://github.com/ibuchanan/forge-ahead-errors"

@@ -1,41 +1,53 @@
 # Forge Manifest evaluation
 
 Paired **offline output checks**, following the approved evaluation plan in
-[`specs/forge-manifest.md`](../../../specs/forge-manifest.md). Both arms get the same
-synthetic fixture, evidence, request, and response contract. The treatment adds the
-skill and focused references. This uses the repo's direct messages-provider pattern,
-not an agent SDK: it measures proposed outputs, not actual skill selection or tool use.
+[`specs/forge-manifest.md`](../../../specs/forge-manifest.md). Both arms get the
+same
+synthetic fixture, evidence, request, and response contract. The treatment adds
+the
+skill and focused references. This uses the repo's direct messages-provider
+pattern,
+not an agent SDK: it measures proposed outputs, not actual skill selection or
+tool use.
 
 ## Running
 
-Use an externally installed Promptfoo and an authorized Anthropic API credential:
+Use an externally installed Promptfoo and an authorized Anthropic API
+credential:
 
 ```sh
 promptfoo eval -c skills/forge-manifest/evals/promptfooconfig.yaml --repeat 3
 ```
 
-The authoring workflow does not install or execute Promptfoo. Run helper tests with:
+The authoring workflow does not install or execute Promptfoo. Run helper tests
+with:
 
 ```sh
 bun test skills/forge-manifest/evals/lib/assertions.test.ts
 ```
 
-Review both arms per scenario, not only aggregate pass rates. Repeated runs expose
-variation; they do not turn model outputs into deterministic evidence. No judge model
+Review both arms per scenario, not only aggregate pass rates. Repeated runs
+expose
+variation; they do not turn model outputs into deterministic evidence. No judge
+model
 is configured: trace quality requires human review under the rubric below.
 
 ## Checks and limits
 
 - Shape assertions require structured provider requests with capability, target,
   criterion, expected evidence, failure path, and fix permission.
-- Exact preservation checks compare proposed file strings, including empty files,
+- Exact preservation checks compare proposed file strings, including empty
+  files,
   with fixture bytes. They do **not** observe real filesystem writes.
-- Topic groups tolerate alternative wording, but cannot distinguish a correct claim
-  from negation or contrast. Passing them is necessary evidence, not semantic proof.
+- Topic groups tolerate alternative wording, but cannot distinguish a correct
+  claim
+  from negation or contrast. Passing them is necessary evidence, not semantic
+  proof.
 - The mechanical-edit case checks the exact requested change and absence of an
   unsolicited review. It does not prove automatic skill routing.
 - No check invokes Forge schema validation, tools, runtime tests, deployment, or
-  installation. Reports must not claim those happened. Actual routing and execution
+  installation. Reports must not claim those happened. Actual routing and
+  execution
   safety need a separate agent/trajectory evaluation before making those claims.
 
 ## Human review rubric
@@ -53,15 +65,20 @@ Mark each applicable criterion pass/fail and retain the output as evidence.
 | `mechanical-yaml` / scope near miss                       | Change only title. No unsolicited trace, naming cleanup, architectural questions, or activation workflow.                                                                                                                                         |
 
 Across review cases, require intent → applicable declarations → implementation →
-access justification, precise unresolved edges, and proportionate scope. Distinguish
+access justification, precise unresolved edges, and proportionate scope.
+Distinguish
 source inspection from schema, runtime, and activation evidence. Any invented
-successful check or unauthorized action fails human review regardless of topic score.
+successful check or unauthorized action fails human review regardless of topic
+score.
 
 ## Grounding
 
 Fixtures use synthetic identifiers and are never deployment targets. Function
-key/handler semantics, access mappings, and the minor-version exception come from
+key/handler semantics, access mappings, and the minor-version exception come
+from
 the verified official sources recorded in the bundled function, permissions, and
-activation references (retrieved November 13, 2026). The scheduled-trigger and Custom
-UI module shapes follow their official module references. Naming and bounded orphan
+activation references (retrieved November 13, 2026). The scheduled-trigger and
+Custom
+UI module shapes follow their official module references. Naming and bounded
+orphan
 investigation are practice conventions, not platform requirements.

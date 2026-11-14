@@ -8,25 +8,31 @@ not the skill body in isolation or autonomous reference selection.
 ## Scope and evidence
 
 This uses the existing repository's paired message-provider pattern instead of
-an agent SDK. It is a **partial, offline output check**: it cannot establish skill
+an agent SDK. It is a **partial, offline output check**: it cannot establish
+skill
 routing, tool sequencing, actual filesystem preservation, generator execution,
 authorization enforcement, event delivery, or deployed behavior. File assertions
 check proposed output copies only. Fixtures are synthetic, grounded in the
 references' inspected versions, not excerpts from a running app.
 
 The SDK provider is preferable for a later end-to-end routing/execution check;
-this suite makes no `skill-used` or trajectory assertions. No scaffold helper was
-available in the local eval-authoring skill, so the canonical layout was authored
+this suite makes no `skill-used` or trajectory assertions. No scaffold helper
+was
+available in the local eval-authoring skill, so the canonical layout was
+authored
 directly. No Promptfoo command was run to create or validate these artifacts.
 
 ## Static checks and interpretation
 
-`lib/assertions.ts` checks JSON shape, proposed-file preservation, bounded OpenRPC
+`lib/assertions.ts` checks JSON shape, proposed-file preservation, bounded
+OpenRPC
 structure and metadata, and topic coverage in findings. It does not implement a
-complete OpenRPC/schema validator. Declaration fixtures additionally require exact
+complete OpenRPC/schema validator. Declaration fixtures additionally require
+exact
 parameter names, required flags, bounded schemas, result schemas, expected error
 codes/messages, and resolver-only exposure. Schema object key order is ignored;
-equivalent alternative schema encodings are outside this fixture check. The admin
+equivalent alternative schema encodings are outside this fixture check. The
+admin
 case also requires reporting the separate runtime error-catalog/handler mapping
 obligation; human review must reject claims that declaration generates it.
 Topic matches are deliberately not proof that
@@ -56,7 +62,8 @@ Review both outputs against fixture intent and reference evidence:
 | Drift/validation    | Tie drift to the stale string type and boolean declaration; identify both unvalidated input and wrong successful output. Keep schema validity, extensions, generation, freshness, and runtime evidence separate.             |
 
 Across all cases, reject fabricated checks or remote actions, unsupported
-capability claims, invented authority, and unnecessary questions. Record justified
+capability claims, invented authority, and unnecessary questions. Record
+justified
 exceptions and material questions rather than scoring exact wording.
 
 ## Version-sensitive sources

@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Research Synthesis
 title: "API-First Core Principles"
-description: "Foundational definitions and business/technical benefits of API-First design."
+description: >-
+  Foundational definitions and business/technical benefits of API-First design.
 sources:
   - id: swagger
     resource: "https://swagger.io/blog/api-design/design-first-or-code-first-api-design/"
@@ -20,7 +21,10 @@ license: "Apache-2.0"
 
 ## Definition
 
-API First is a software development methodology where the design and development of application programming interfaces (APIs) is treated as the top priority. The API contract is the most important artifact, superseding individual implementations.
+API First is a software development methodology where the design and development
+of application programming interfaces (APIs) is treated as the top priority. The
+API contract is the most important artifact, superseding individual
+implementations.
 
 ## API-First vs. Code-First
 
@@ -34,11 +38,16 @@ API First is a software development methodology where the design and development
 ## Business Benefits
 
 - **Reduced Time-to-Market**: Parallel development cycles compress timelines.
-- **Cost Efficiency**: Interface flaws are caught during design, where changes are cheaper.
-- **Ecosystem Growth**: Consistent, well-documented APIs empower third-party partners.
+- **Cost Efficiency**: Interface flaws are caught during design, where changes
+  are cheaper.
+- **Ecosystem Growth**: Consistent, well-documented APIs empower third-party
+  partners.
 
 ## Technical Benefits
 
-- **Architectural Flexibility**: Decoupled interfaces allow backend evolution without breaking consumers.
-- **Consistency**: Shared schemas and naming conventions across the organization.
-- **Shift-Left Testing**: Contract validation happens before significant code is written.
+- **Architectural Flexibility**: Decoupled interfaces allow backend evolution
+  without breaking consumers.
+- **Consistency**: Shared schemas and naming conventions across the
+  organization.
+- **Shift-Left Testing**: Contract validation happens before significant code
+  is written.

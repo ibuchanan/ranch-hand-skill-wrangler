@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Web Scrape
 title: "Forge function wiring"
-description: "Verified relationships between function module keys, handler pointers, and source exports."
+description: >-
+  Verified relationships between function module keys, handler pointers, and source exports.
 sources:
   - id: forge-function
     resource: "https://developer.atlassian.com/platform/forge/manifest-reference/modules/function/"
@@ -16,7 +17,8 @@ generated:
 
 # Function wiring
 
-Source retrieved and checked November 13, 2026. The source's update date above is
+Source retrieved and checked November 13, 2026. The source's update date above
+is
 not the retrieval date. This is a focused summary, not a complete module schema.
 
 ## Resolve identities, not matching names
@@ -25,7 +27,8 @@ not the retrieval date. This is a focused summary, not a complete module schema.
   The official reference requires uniqueness within the manifest, a maximum of
   23 characters, and the key pattern `^[a-zA-Z0-9_-]+$`.
 - `handler` points to implementation using `file.function`. For `index.run`,
-  inspect the applicable `src/index` source file and its exported `run` function.
+  inspect the applicable `src/index` source file and its exported `run`
+  function.
 - A referring module uses the function **key**, not the handler export name.
   Verify the referring module's property shape in its own documentation.
 
@@ -43,16 +46,20 @@ modules:
 export const run = () => {};
 ```
 
-`main` and `run` need not match. Renaming either for visual consistency can break
+`main` and `run` need not match. Renaming either for visual consistency can
+break
 references. Check each edge instead: referring module → function key → handler
-file → exported symbol. Do not treat a plausible handler string as proof that the
+file → exported symbol. Do not treat a plausible handler string as proof that
+the
 file and export exist, or static wiring as proof of runtime behavior.
 
 ## Documentation inconsistency
 
 At retrieval, the source displayed a handler regex excluding the dot required by
-its own `file.function` format and examples. Do not copy that regex as a verified
-handler validator. Use the documented relationship and applicable platform schema;
+its own `file.function` format and examples. Do not copy that regex as a
+verified
+handler validator. Use the documented relationship and applicable platform
+schema;
 report any unresolved discrepancy rather than inventing a constraint.
 
 ## Practice conventions

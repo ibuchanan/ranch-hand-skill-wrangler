@@ -1,16 +1,23 @@
 ---
 name: diataxis
-description: Classify, validate, generate, and audit documentation using the Diátaxis framework. Enforces quadrant purity across tutorials, how-to guides, reference, and explanation. Use when creating documentation, reviewing docs, auditing doc sets, restructuring existing content, or when the user mentions Diátaxis, documentation structure, or doc quality.
-license: CC-BY-SA-4.0
+description: Classify, validate, generate, and audit documentation using the Diátaxis framework. Enforces quadrant purity across tutorials, how-to guides, reference, and explanation. Use when creating documentation, reviewing docs, auditing doc sets,.
 ---
 
 # Diátaxis Documentation Governance
 
 > Paths like `references/...`, `scripts/...`, and `assets/...` in this file are relative to this `SKILL.md`'s directory.
 
-This skill enforces the Diátaxis framework for documentation. Diátaxis identifies four distinct documentation types based on user needs: **tutorials**, **how-to guides**, **reference**, and **explanation**. Each serves a different purpose and must be written differently.
+This skill enforces the Diátaxis framework for documentation. Diátaxis
+identifies four distinct documentation types based on user needs: **tutorials**,
+**how-to guides**, **reference**, and **explanation**. Each serves a different
+purpose and must be written differently.
 
-A root `README.md` is a controlled exception: it is usually an entry point and routing layer, not a pure quadrant document. A good README may contain brief fragments of orientation, quick start, reference, and context, but it should link to pure Diátaxis documents when any fragment grows beyond README budgets: more than 7-10 quick-start steps, more than 3 workflows, more than 8-10 reference entries, or more than 2-3 explanatory paragraphs.
+A root `README.md` is a controlled exception: it is usually an entry point and
+routing layer, not a pure quadrant document. A good README may contain brief
+fragments of orientation, quick start, reference, and context, but it should
+link to pure Diátaxis documents when any fragment grows beyond README budgets:
+more than 7-10 quick-start steps, more than 3 workflows, more than 8-10
+reference entries, or more than 2-3 explanatory paragraphs.
 
 ## Operating Modes
 
@@ -21,16 +28,20 @@ This skill operates in one of the following modes:
 - **generate**: Create new documentation in a specified quadrant
 - **restructure**: Split or reorganize existing mixed-mode content
 
-The mode must be inferred from the user request or explicitly stated. If the operating mode cannot be confidently inferred, ask for clarification before proceeding.
+The mode must be inferred from the user request or explicitly stated. If the
+operating mode cannot be confidently inferred, ask for clarification before
+proceeding.
 
-Refusal with explanation is a valid and successful outcome when quadrant purity cannot be maintained.
+Refusal with explanation is a valid and successful outcome when quadrant purity
+cannot be maintained.
 
 ### Generate Mode Policy
 
 For generate mode, one of the following must be true before producing content:
 
 - The user explicitly states the target quadrant ("write a How-to for X"), OR
-- The agent classifies the request, presents reasoning with confidence+evidence, and receives user confirmation
+- The agent classifies the request, presents reasoning with
+  confidence+evidence, and receives user confirmation
 
 ## The Diátaxis Compass
 
@@ -46,13 +57,17 @@ Use this decision tree to classify content into exactly ONE quadrant:
 **Two questions to ask:**
 
 1. Does this inform **action** (doing) or **cognition** (knowing)?
-2. Does this serve **acquisition** (learning/study) or **application** (working)?
+2. Does this serve **acquisition** (learning/study) or **application**
+   (working)?
 
 ## Quadrant Summary
 
 ### Tutorial (learning-oriented)
 
-A lesson that takes the learner through a practical experience. The instructor is responsible for the learner's success. Focus on doing, not explaining. Deliver results early and often. Minimize explanation. No choices or alternatives.
+A lesson that takes the learner through a practical experience. The instructor
+is responsible for the learner's success. Focus on doing, not explaining.
+Deliver results early and often. Minimize explanation. No choices or
+alternatives.
 
 - **Form**: Sequential lesson with concrete steps
 - **Language**: "We will...", "First, do X", "You'll notice that..."
@@ -60,7 +75,8 @@ A lesson that takes the learner through a practical experience. The instructor i
 
 ### How-to Guide (goal-oriented)
 
-Directions that guide an already-competent user through a real-world problem. Assumes the reader knows what they want to achieve. Focused on work, not study.
+Directions that guide an already-competent user through a real-world problem.
+Assumes the reader knows what they want to achieve. Focused on work, not study.
 
 - **Form**: Series of steps addressing a specific goal
 - **Language**: "To achieve X, do Y", "If you want...", conditional imperatives
@@ -68,7 +84,8 @@ Directions that guide an already-competent user through a real-world problem. As
 
 ### Reference (information-oriented)
 
-Technical description of the machinery. Austere, neutral, accurate. Structure mirrors the thing being described. The user consults it, not reads it.
+Technical description of the machinery. Austere, neutral, accurate. Structure
+mirrors the thing being described. The user consults it, not reads it.
 
 - **Form**: Structured descriptions, tables, specifications
 - **Language**: "X is...", "The options are...", factual statements
@@ -76,7 +93,9 @@ Technical description of the machinery. Austere, neutral, accurate. Structure mi
 
 ### Explanation (understanding-oriented)
 
-Discursive treatment that provides context, background, and answers "why". Makes connections, admits opinion, and examines the subject from multiple perspectives.
+Discursive treatment that provides context, background, and answers "why". Makes
+connections, admits opinion, and examines the subject from multiple
+perspectives.
 
 - **Form**: Prose discussion of a topic
 - **Language**: "The reason for X is...", "This is because...", "Consider..."
@@ -136,7 +155,8 @@ Flag these anti-patterns:
 - **Explanation with procedures**: Numbered steps, imperative commands
 - **Mixed-mode documents**: Multiple quadrant signals in single document
 
-For detailed detection patterns and remediation, see [references/anti-patterns.md](references/anti-patterns.md).
+For detailed detection patterns and remediation, see
+[references/anti-patterns.md](references/anti-patterns.md).
 
 ## Non-Goals
 
@@ -150,12 +170,18 @@ This skill does not:
 
 ## Additional Resources
 
-- **Detailed quadrant characteristics**: [references/quadrants.md](references/quadrants.md)
-- **Classification decision tree**: [references/compass.md](references/compass.md)
-- **Anti-patterns and fixes**: [references/anti-patterns.md](references/anti-patterns.md)
+- **Detailed quadrant characteristics**:
+  [references/quadrants.md](references/quadrants.md)
+- **Classification decision tree**:
+  [references/compass.md](references/compass.md)
+- **Anti-patterns and fixes**:
+  [references/anti-patterns.md](references/anti-patterns.md)
 
 ## Attribution
 
-Diátaxis is the work of Daniele Procida. This skill encodes the Diátaxis framework for use by AI agents. For the authoritative source and complete documentation, see [diataxis.fr](https://diataxis.fr).
+Diátaxis is the work of Daniele Procida. This skill encodes the Diátaxis
+framework for use by AI agents. For the authoritative source and complete
+documentation, see [diataxis.fr](https://diataxis.fr).
 
-Licensed under CC-BY-SA 4.0. Citation metadata available at the [Diátaxis GitHub repository](https://github.com/evildmp/diataxis-documentation-framework).
+Licensed under CC-BY-SA 4.0. Citation metadata available at the [Diátaxis GitHub
+repository](https://github.com/evildmp/diataxis-documentation-framework).

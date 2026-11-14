@@ -13,9 +13,11 @@
   // MD025 (single-title) must not count the `title:` frontmatter field as an
   // H1: reference files carry OKF frontmatter and also open with a `#` heading.
   "config": {
+    "MD024": { "siblings_only": true },
     "MD025": { "front_matter_title": "" },
     "MD032": false,
     "MD013": {
+      "line_length": 220,
       "tables": false,
       "code_blocks": false
     }

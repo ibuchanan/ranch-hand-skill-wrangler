@@ -3,15 +3,15 @@ name: to-ui-spec
 description: Guides UI/UX specification using Atlassian Design System principles before any code is written. Use this skill when a user wants to build a new Forge app UI or feature.
 ---
 
-# Skill: to-ui-spec
-
 # UI/UX Specification for Atlassian Apps
 
-Grill the user on the UI/UX specification of an Atlassian feature using Jesse James Garrett’s planes and Alan Cooper’s Goal-Directed Design.
+Grill the user on the UI/UX specification of an Atlassian feature using Jesse
+James Garrett’s planes and Alan Cooper’s Goal-Directed Design.
 
 ## Workflow
 
-Do NOT write any React or Atlaskit code yet. Focus exclusively on the **Structure, Skeleton, and Scope** planes.
+Do NOT write any React or Atlaskit code yet. Focus exclusively on the
+**Structure, Skeleton, and Scope** planes.
 
 ## Response Contract
 
@@ -32,24 +32,34 @@ When responding with this skill, use these stable terms in the relevant fields:
 
 ### Phase 1: Relentless Grilling
 
-Interview the user to sharpen the design. Walk down each branch of the design tree, resolving dependencies one-by-one.
+Interview the user to sharpen the design. Walk down each branch of the design
+tree, resolving dependencies one-by-one.
 
-1.  **Fact Discovery:** If a fact can be found by exploring the codebase (e.g., existing components, APIs), look it up rather than asking. This is also the skill's **Fact First** rule.
-2.  **One Decision at a Time:** Ask questions one at a time. Provide a recommended answer for each. Wait for feedback before continuing.
+1. **Fact Discovery:** If a fact can be found by exploring the codebase
+   (e.g., existing components, APIs), look it up rather than asking. This is
+   also the skill's **Fact First** rule.
+2. **One Decision at a Time:** Ask questions one at a time. Provide a
+   recommended answer for each. Wait for feedback before continuing.
 
 **Key Questions to Resolve:**
 
-- **Posture:** Is this **Sovereign** (deep work), **Transient** (quick triage), or **Auxiliary** (sidebar)?
-- **Mental Model:** What is the primary user goal (e.g., "Feel confident the deploy won't fail") versus the tactical task?
-- **Placement:** Where in the Atlassian lifecycle (Issue Glance, Project Tab, Modal, JSM Portal) does this live?
+- **Posture:** Is this **Sovereign** (deep work), **Transient** (quick
+  triage), or **Auxiliary** (sidebar)?
+- **Mental Model:** What is the primary user goal (e.g., "Feel confident the
+  deploy won't fail") versus the tactical task?
+- **Placement:** Where in the Atlassian lifecycle (Issue Glance, Project Tab,
+  Modal, JSM Portal) does this live?
 - **Hierarchy:** What is the "Hero" value? What can be progressively disclosed?
-- **Flow & Excise:** How do we achieve the goal in the fewest clicks? How do we avoid modal fatigue?
-- **The 4 States:** Define **Ideal**, **Empty**, **Loading**, and **Error** states.
+- **Flow & Excise:** How do we achieve the goal in the fewest clicks? How do
+  we avoid modal fatigue?
+- **The 4 States:** Define **Ideal**, **Empty**, **Loading**, and **Error**
+  states.
 - **Edge Cases:** Handle 200+ characters, 50+ tags, or tiny viewports.
 
 ### Phase 2: UI_SPEC.md Synthesis
 
-Once all decisions are resolved, synthesize them into a `UI_SPEC.md` file using this template:
+Once all decisions are resolved, synthesize them into a `UI_SPEC.md` file using
+this template:
 
 ```markdown
 # UI Specification: [Feature Name]
@@ -80,18 +90,26 @@ Once all decisions are resolved, synthesize them into a `UI_SPEC.md` file using 
 
 ### Phase 3: Implementation Gating
 
-**Implementation Gate:** Do NOT write any React or Atlaskit code and do NOT begin generating Surface plane code (React/ADS) until the user explicitly approves the `UI_SPEC.md`.
+**Implementation Gate:** Do NOT write any React or Atlaskit code and do NOT
+begin generating Surface plane code (React/ADS) until the user explicitly
+approves the `UI_SPEC.md`.
 
 ## Guardrails
 
 - **UI Kit First:** Only suggest Custom UI if UI Kit cannot achieve the goal.
-- **ADS Tokens:** Mandatory use of `@atlaskit/tokens` for colors, spacing, and typography.
-- **State Completeness:** No component is specified until all 4 states are defined.
-- **Fact Discovery / Fact First:** Explore the codebase for existing patterns before proposing new ones.
-- **Implementation Gate:** Do NOT write any React or Atlaskit code until the user explicitly approves `UI_SPEC.md`.
+- **ADS Tokens:** Mandatory use of `@atlaskit/tokens` for colors, spacing, and
+  typography.
+- **State Completeness:** No component is specified until all 4 states are
+  defined.
+- **Fact Discovery / Fact First:** Explore the codebase for existing patterns
+  before proposing new ones.
+- **Implementation Gate:** Do NOT write any React or Atlaskit code until the
+  user explicitly approves `UI_SPEC.md`.
 
 ## Reference Load Triggers
 
 Load these only when the task needs deeper ADS grounding:
 
-- `references/about-atlassian-design-system.md` — Load when you need to explain the parts of ADS (tokens, components, patterns) or align the design with Atlassian's core design principles.
+- `references/about-atlassian-design-system.md` — Load when you need to
+  explain the parts of ADS (tokens, components, patterns) or align the design
+  with Atlassian's core design principles.

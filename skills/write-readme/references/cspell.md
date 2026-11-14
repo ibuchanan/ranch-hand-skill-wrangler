@@ -1,3 +1,20 @@
+---
+okf_version: "0.2.0"
+type: Tool Reference
+title: "CSpell command-line reference"
+description: >-
+  Command and option summary for the CSpell CLI, used to guide README spelling checks.
+sources:
+  - id: cspell-cli
+    resource: "https://github.com/streetsidesoftware/cspell"
+    title: "CSpell CLI help output"
+generated:
+  by: agent:rovo
+  at: "2026-11-14"
+---
+
+# CSpell command-line reference
+
 Usage: cspell [options] [command]
 
 Spelling Checker for Code

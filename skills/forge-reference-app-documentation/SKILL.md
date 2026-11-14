@@ -39,7 +39,8 @@ implementation details, or verification results.
    library is itself a deployable app.
 3. **Map reader needs.** Consider all four Diátaxis quadrants, without requiring
    four documents or folders:
-   - **Explanation:** the demonstrated concept, architecture, and why this choice
+   - **Explanation:** the demonstrated concept, architecture, and why this
+     choice
      fits, contrasted with plausible alternatives.
    - **Tutorial:** an evidence-backed first run, typically register → configure
      → deploy → install → observe. Include only applicable module, Remote,
@@ -75,9 +76,11 @@ implementation details, or verification results.
    into application implementation.
 7. **Validate proportionately.** Check changed claims against source/manifest
    and authoritative docs, and verify links and commands against repository
-   evidence. For changed documentation, request `content-lint` against applicable
+   evidence. For changed documentation, request `content-lint` against
+   applicable
    repository conventions and `spelling-check` with project vocabulary where
-   supported. Report findings with locations; do not apply fixes unless requested.
+   supported. Report findings with locations; do not apply fixes unless
+   requested.
    If either capability is unavailable, say it was not tool-checked and review
    manually. Report what was checked, what was not verified, and evidence gaps.
    Never turn a suggested command or static inspection into a successful-run
@@ -88,17 +91,20 @@ implementation details, or verification results.
 Load only the bundled reference needed for the decision, then return to the app
 evidence:
 
-- [First-run lifecycle and configuration](references/forge-first-run-and-configuration.md)
+- [First-run lifecycle and
+  configuration](references/forge-first-run-and-configuration.md)
   when documenting deploy/install order, environments, manifest variables,
   runtime variables, or secret handling.
-- [Remote prerequisites and trust boundaries](references/forge-remote-documentation.md)
+- [Remote prerequisites and trust
+  boundaries](references/forge-remote-documentation.md)
   when the app uses Forge Remote, invocation tokens, or outbound Atlassian API
   tokens. Its local startup journey is unresolved; do not guess.
 - [Module-dependent journeys](references/forge-module-dependent-journeys.md)
   when documenting scheduled triggers or deciding how module semantics affect
   setup, observation, and adaptations. Retrieve the current contract for other
   module types.
-- [Source provenance and evidence gaps](references/source-provenance-and-gaps.md)
+- [Source provenance and evidence
+  gaps](references/source-provenance-and-gaps.md)
   when assessing reference provenance, the local Diátaxis import, candidate
   libraries, or unresolved source acquisition. Its inventory is not an
   implementation audit.

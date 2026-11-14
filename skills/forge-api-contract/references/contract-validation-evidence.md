@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Research Synthesis
 title: "Contract compatibility and validation evidence"
-description: "Separate declaration validity, supported generation, artifact freshness, and runtime claims."
+description: >-
+  Separate declaration validity, supported generation, artifact freshness, and runtime claims.
 sources:
   - id: approved-practice
     resource: "../../../specs/forge-api-contract.md"
@@ -28,7 +29,8 @@ generated:
 
 <!-- cspell:words rovo requiredness -->
 
-Load when changing an existing contract, reviewing generation drift, or reporting
+Load when changing an existing contract, reviewing generation drift, or
+reporting
 validation. Sources were inspected on 2026-11-13; no upstream tests or deployed
 checks were executed during this research.
 
@@ -76,21 +78,25 @@ Each request names capability, target, success criterion, expected evidence,
 failure path, and fix permission. For example:
 
 - **Capability:** `compatibility-check`.
-- **Target:** changed operations, baseline declaration, and identified consumers.
-- **Criterion:** existing supported calls and outcome handling remain compatible,
+- **Target:** changed operations, baseline declaration, and identified
+  consumers.
+- **Criterion:** existing supported calls and outcome handling remain
+  compatible,
   or breaking changes are explicitly identified.
 - **Evidence:** findings tied to declarations, consumers, and relevant tests.
 - **Failure path:** report partial or unavailable checks and perform a bounded
   manual comparison; do not claim a pass.
 - **Fix permission:** report only unless the user authorized changes.
 
-Use `schema-validation`, `static-analysis`, `test-execution`, `build-validation`,
+Use `schema-validation`, `static-analysis`, `test-execution`,
+`build-validation`,
 and `change-review` only for claims they can support. Exact provider commands
 belong in tool guidance, not mandatory practice instructions.
 
 The spec's supporting `tool-microskills.md` link was absent from this checkout
 during research. The existing interface supplies the request contract; do not
-invent provider availability or let that missing handoff imply successful checks.
+invent provider availability or let that missing handoff imply successful
+checks.
 
 ## Report limitations honestly
 

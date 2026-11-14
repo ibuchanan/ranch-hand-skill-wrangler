@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Web Scrape
 title: "Forge Manifest Reference — Permissions"
-description: "The permissions.* section common to every Forge app: OAuth scopes, content/script CSP sources, and external egress (fetch, fonts, styles, frames, images, media, scripts)."
+description: >-
+  The permissions.* section common to every Forge app: OAuth scopes, content/script CSP sources, and external egress (fetch, fonts, styles, frames, images, media, scripts).
 sources:
   - id: manifest-reference-permissions
     resource: "https://developer.atlassian.com/platform/forge/manifest-reference/permissions/"
@@ -18,9 +19,11 @@ generated:
 
 ## Verification scope
 
-The official page was retrieved November 13, 2026. Its source update date above is
+The official page was retrieved November 13, 2026. Its source update date above
+is
 separate from retrieval. The access mapping below was rechecked; the remaining
-catalogue was captured July 29, 2026 and is not a fresh, exhaustive schema audit.
+catalogue was captured July 29, 2026 and is not a fresh, exhaustive schema
+audit.
 
 | Observed dependency              | Declaration to investigate                                                         |
 | -------------------------------- | ---------------------------------------------------------------------------------- |
@@ -32,19 +35,23 @@ catalogue was captured July 29, 2026 and is not a fresh, exhaustive schema audit
 | Required inline styles           | `permissions.content.styles`, a content-CSP option, not a stylesheet URL allowlist |
 
 External resource declarations can generate CSP too; the distinction is between
-resource URLs and content-CSP options, not between egress and all CSP. Justify each
+resource URLs and content-CSP options, not between egress and all CSP. Justify
+each
 grant from actual behavior. See [activation evidence](../manifest-activation.md)
 for change-specific versioning and deployment follow-up.
 
 ## Overview
 
-The `permissions` section in `manifest.yml` controls app access to remote resources through OAuth 2.0 scopes and Content Security Policy (CSP) configurations.
+The `permissions` section in `manifest.yml` controls app access to remote
+resources through OAuth 2.0 scopes and Content Security Policy (CSP)
+configurations.
 
 ## Scopes
 
 ### Declaration
 
-The `scopes` list declares required OAuth 2.0 scopes for authenticated Atlassian Fetch APIs and events. Apps should request only the minimum necessary scopes.
+The `scopes` list declares required OAuth 2.0 scopes for authenticated Atlassian
+Fetch APIs and events. Apps should request only the minimum necessary scopes.
 
 ```yaml
 permissions:
@@ -62,7 +69,8 @@ permissions:
 
 ### Offline user impersonation
 
-For scheduled triggers requiring offline user impersonation, declare scopes as a map with `allowImpersonation: true`:
+For scheduled triggers requiring offline user impersonation, declare scopes as a
+map with `allowImpersonation: true`:
 
 ```yaml
 permissions:
@@ -76,13 +84,17 @@ permissions:
 
 ### Scope resources
 
-Platform features like the App Storage API use OAuth 2.0 authentication. Atlassian app scopes enable requested access levels — consult REST API documentation for operation-specific requirements and events documentation for event-specific scopes.
+Platform features like the App Storage API use OAuth 2.0 authentication.
+Atlassian app scopes enable requested access levels — consult REST API
+documentation for operation-specific requirements and events documentation for
+event-specific scopes.
 
 ## Content Permissions
 
 ### Scripts
 
-The `content.scripts` list defines allowed sources for the `script-src` CSP policy:
+The `content.scripts` list defines allowed sources for the `script-src` CSP
+policy:
 
 ```yaml
 permissions:
@@ -101,7 +113,8 @@ permissions:
 
 ### Styles
 
-The `content.styles` list defines allowed sources for the `style-src` CSP policy:
+The `content.styles` list defines allowed sources for the `style-src` CSP
+policy:
 
 ```yaml
 permissions:
@@ -116,7 +129,8 @@ permissions:
 
 ## External Permissions
 
-Declares external resources accessible to Forge UI apps and external domains Forge functions communicate with.
+Declares external resources accessible to Forge UI apps and external domains
+Forge functions communicate with.
 
 > Using external permissions may make apps ineligible for "Runs on Atlassian." Use the `eligibility` CLI tool to verify status.
 
@@ -157,7 +171,8 @@ Regex validation pattern: `^(\*\.)?[.a-zA-Z0-9_\-\/:~#%]+$`
 
 ### Fetch: backend and client
 
-`fetch.backend` declares external domains accessible to Forge functions and Custom UI resolvers:
+`fetch.backend` declares external domains accessible to Forge functions and
+Custom UI resolvers:
 
 ```yaml
 permissions:
@@ -167,7 +182,8 @@ permissions:
         - "*.example-dev.com"
 ```
 
-`fetch.client` declares allowed sources for the `connect-src` CSP policy and prevents external link warnings on router navigation:
+`fetch.client` declares allowed sources for the `connect-src` CSP policy and
+prevents external link warnings on router navigation:
 
 ```yaml
 permissions:
@@ -177,7 +193,8 @@ permissions:
         - "*.example-dev.com"
 ```
 
-Backend entries can also use the object form (with `category`/`inScopeEUD`) or reference a `remotes` entry by key:
+Backend entries can also use the object form (with `category`/`inScopeEUD`) or
+reference a `remotes` entry by key:
 
 ```yaml
 permissions:
@@ -192,7 +209,8 @@ remotes:
       - fetch
 ```
 
-> **Data residency note:** for `PINNED` status eligibility, fetch addresses must exactly match remote `baseUrl` declarations or have `inScopeEUD: false`.
+> **Data residency note:** for `PINNED` status eligibility, fetch addresses must exactly match remote `baseUrl` declarations or have `inScopeEUD:
+  false`.
 
 ### Other external resources
 
@@ -213,7 +231,8 @@ permissions:
       - "https://www.example-dev.com/script.js"
 ```
 
-`scripts` entries also accept the object form with `category`/`inScopeEUD` metadata, same as `fetch.backend`.
+`scripts` entries also accept the object form with `category`/`inScopeEUD`
+metadata, same as `fetch.backend`.
 
 To enable popups from embedded iframes, allow a client fetch address of `*`:
 
@@ -225,4 +244,5 @@ permissions:
         - address: "*"
 ```
 
-This adds `allow-popups` and `allow-popups-to-escape-sandbox` directives to iframe sandbox attributes.
+This adds `allow-popups` and `allow-popups-to-escape-sandbox` directives to
+iframe sandbox attributes.

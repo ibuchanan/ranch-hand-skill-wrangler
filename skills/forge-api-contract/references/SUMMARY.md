@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Summary
 title: "API contract reference map"
-description: "Verified Forge contract guidance and explicitly scoped legacy API-first background."
+description: >-
+  Verified Forge contract guidance and explicitly scoped legacy API-first background.
 sources:
   - id: approved-contract-practice
     resource: "../../../specs/forge-api-contract.md"
@@ -16,7 +17,8 @@ generated:
 
 <!-- cspell:words rovo openrpc -->
 
-These references support `forge-api-contract`, which replaces `design-api-first`.
+These references support `forge-api-contract`, which replaces
+`design-api-first`.
 Use the four Forge references for operational guidance. Legacy material below is
 retained for scoped background, not as additional requirements.
 
@@ -41,14 +43,16 @@ establishes practice defaults. None supplies fresh deployed verification.
   checks. This does not establish live delivery behavior or retry guarantees for
   other event families.
 - Recheck implementation claims when the consumer's library revision changes.
-- Inspect consumer-specific contracts and tests before authoring concrete examples
+- Inspect consumer-specific contracts and tests before authoring concrete
+  examples
   or asserting compatibility. This pass inspected source; it did not execute
   upstream tests or validate a deployed app.
 
 ## Legacy API-first references
 
 Retained without rewriting or re-verifying their external sources in this pass.
-These are background material, not additional mandates for the replacement skill.
+These are background material, not additional mandates for the replacement
+skill.
 Retain consumer-focused design, contract clarity, and compatibility reasoning
 where useful. Do not import generic mocking ceremonies, REST-first defaults,
 or organization-wide compliance claims without relevant authority and scope.

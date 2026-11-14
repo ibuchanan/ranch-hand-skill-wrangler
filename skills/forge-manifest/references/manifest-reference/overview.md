@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Web Scrape
 title: "Forge Manifest Reference — Overview"
-description: "Top-level manifest.yml structure common to every Forge app: required/optional properties, the app dictionary, runtime and packaging settings, and the manifest file size limit."
+description: >-
+  Top-level manifest.yml structure common to every Forge app: required/optional properties, the app dictionary, runtime and packaging settings, and the manifest file size limit.
 sources:
   - id: manifest-reference-overview
     resource: "https://developer.atlassian.com/platform/forge/manifest-reference/"
@@ -16,7 +17,8 @@ generated:
 
 # Manifest Overview
 
-The manifest file contains three required top-level properties: `app`, `modules`, and `permissions`, along with optional properties.
+The manifest file contains three required top-level properties: `app`,
+`modules`, and `permissions`, along with optional properties.
 
 ## Top-Level Properties
 
@@ -36,7 +38,8 @@ The manifest file contains three required top-level properties: `app`, `modules`
 
 ## File Size Limit
 
-The Forge platform enforces a maximum file size limit of **200 KB** for the `manifest.yml` file.
+The Forge platform enforces a maximum file size limit of **200 KB** for the
+`manifest.yml` file.
 
 ## App Dictionary
 
@@ -69,7 +72,9 @@ The `app` section contains app-specific properties:
 
 #### Reading and Executing Packaged Files
 
-Files are readable via the Node.js `fs` module. Binaries are executable via the `child_process` module. However, you must not persist customer data to disk or allow long-running child processes to retain it.
+Files are readable via the Node.js `fs` module. Binaries are executable via the
+`child_process` module. However, you must not persist customer data to disk or
+allow long-running child processes to retain it.
 
 ## Connect Configuration
 

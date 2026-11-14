@@ -1,6 +1,6 @@
 ---
 name: forge-development-md
-description: "Create, update, or review Forge app DEVELOPMENT.md contributor guides. Use for explicit guide requests or major development-loop/runtime changes that leave the guide stale; focus on evidenced setup, workflow, checks, and troubleshooting."
+description: Create, update, or review Forge app DEVELOPMENT.md contributor guides. Use for explicit guide requests or major development-loop/runtime changes that leave the guide stale; focus on evidenced setup, workflow, checks, and troubleshooting.
 ---
 
 # Forge Development Guide
@@ -48,12 +48,14 @@ conventions, and optional recommendations.
    package metadata and scripts; lockfiles and runtime declarations; Forge
    manifest and configuration examples; relevant source, tests, and change set;
    then consult authoritative Forge guidance for platform claims. Read
-   `references/repository-evidence.md` for observed examples, not as policy. Read
+   `references/repository-evidence.md` for observed examples, not as policy.
+   Read
    `references/forge-platform-development.md` for Forge-specific development
    notes and freshness limits.
 3. **Resolve applicability.** Determine which development practices apply to
    this app: prerequisites and local configuration; safe secret handling;
-   edit–run–check loop; tunneling or remote services; tests and other validation;
+   edit–run–check loop; tunneling or remote services; tests and other
+   validation;
    debugging; development-environment deployment needed by the loop; and
    architecture that changes how contributors make or verify changes. Omit
    irrelevant topics. Ask about consequential evidence gaps or conflicts rather
@@ -110,16 +112,19 @@ If asked to update `DEVELOPMENT.md` after a Forge Remote service is introduced,
 inspect the changed manifest, service configuration, scripts, and tests; look up
 current Forge Remote guidance; document only the evidenced local service and
 tunnel steps; identify unresolved setup assumptions; and request relevant
-documentation checks. Do not start the service, alter secrets, deploy, or install
+documentation checks. Do not start the service, alter secrets, deploy, or
+install
 the app unless separately authorized. In review-only mode, report the same drift
 and proposed wording without editing.
 
 ## References
 
-- [Forge platform development workflows](references/forge-platform-development.md)
+- [Forge platform development
+  workflows](references/forge-platform-development.md)
   — load for platform behavior, version-sensitive guidance, and known research
   gaps.
-- [Forge-ahead repository development evidence](references/repository-evidence.md)
+- [Forge-ahead repository development
+  evidence](references/repository-evidence.md)
   — load when comparing observed contributor-guide patterns; not a source of
   universal defaults.
 - [Diátaxis skill](../diataxis/diataxis/SKILL.md) — use for documentation-type

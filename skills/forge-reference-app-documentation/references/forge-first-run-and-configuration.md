@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Web Scrape
 title: "Forge first-run lifecycle and configuration"
-description: "Primary Forge guidance for deployment, installation, manifest substitution, runtime variables, and evidence-backed first-run documentation."
+description: >-
+  Primary Forge guidance for deployment, installation, manifest substitution, runtime variables, and evidence-backed first-run documentation.
 sources:
   - id: forge-deploy
     resource: "https://developer.atlassian.com/platform/forge/cli-reference/deploy/"
@@ -30,8 +31,10 @@ generated:
 ## Provenance and source quality
 
 Official Forge documentation content was retrieved through Forge documentation
-search on November 13, 2026. These are primary sources maintained by the platform
-provider to document supported behavior. They directly address the specification's
+search on November 13, 2026. These are primary sources maintained by the
+platform
+provider to document supported behavior. They directly address the
+specification's
 first-run and configuration requirements. Publication dates and exact page
 revisions were not exposed; this is a dated synthesis, not a version-pinned
 platform contract. Recheck linked sources for version-sensitive details.
@@ -47,7 +50,8 @@ platform contract. Recheck linked sources for version-sensitive details.
   from the CLI process environment, declared in `environment.variables`, and
   substituted into `manifest.yml`. Those declarations do not automatically make
   the values available to running app code.
-- **Runtime configuration is scoped.** The [variables command][runtime-variables]
+- **Runtime configuration is scoped.** The [variables
+  command][runtime-variables]
   sets values for an app/environment context. Deployment to another environment
   does not copy those values. Specify the intended environment rather than
   assuming every reader has the same CLI default.
@@ -55,7 +59,8 @@ platform contract. Recheck linked sources for version-sensitive details.
   does not update the running deployment until the app is redeployed to the
   corresponding environment.
 - **Encryption does not make runtime values safe to disclose.** Encrypted values
-  are hidden from variable-list output but are supplied to the app as clear text.
+  are hidden from variable-list output but are supplied to the app as clear
+  text.
   Returning a value to the frontend exposes it to the user in network traffic.
   Never include actual secret values in documentation, logs, or sample output.
 
@@ -66,13 +71,15 @@ platform rules:
 
 1. Inspect the app's manifest, package scripts, configuration declarations, and
    existing guidance before describing its setup. Identify the chosen runtime,
-   required accounts/site access, external services, and configuration consumers.
+   required accounts/site access, external services, and configuration
+   consumers.
 2. Build a reader journey around registration or identity setup, configuration,
    deployment, installation, and observation only where repository evidence
    supports each step. The exact cloned-app registration procedure was not
    verified in this research pass; do not invent it.
 3. For every configuration key, distinguish its consumer: local tooling,
-   manifest parsing, Forge runtime, or a separate Remote process. Explain required
+   manifest parsing, Forge runtime, or a separate Remote process. Explain
+   required
    versus optional values using declarations rather than inspecting secrets.
 4. Give shared setup a canonical home and link from the README and tutorial.
    Keep enough context in the tutorial to make the first run easy to follow.
@@ -86,10 +93,12 @@ and hand off implementation defects instead of repairing application code.
 
 ## Evidence limits and related references
 
-No app was registered, configured, deployed, installed, or run for this research.
+No app was registered, configured, deployed, installed, or run for this
+research.
 The sources establish platform behavior, not repository-specific scripts or
 successful outcomes. SecretSpec/Fence Rider integration remains unverified; see
-[source provenance and gaps](source-provenance-and-gaps.md). Remote prerequisites
+[source provenance and gaps](source-provenance-and-gaps.md). Remote
+prerequisites
 need the additional context in
 [Forge Remote documentation](forge-remote-documentation.md).
 

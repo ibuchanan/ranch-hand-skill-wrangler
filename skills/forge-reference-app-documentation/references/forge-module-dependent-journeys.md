@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Web Scrape
 title: "Module-dependent Forge documentation journeys"
-description: "Scheduled-trigger contracts illustrate how setup, observation, explanation, and adaptations must follow the actual Forge modules."
+description: >-
+  Scheduled-trigger contracts illustrate how setup, observation, explanation, and adaptations must follow the actual Forge modules.
 sources:
   - id: forge-scheduled-trigger
     resource: "https://developer.atlassian.com/platform/forge/manifest-reference/modules/scheduled-trigger/"
@@ -52,8 +53,10 @@ The [scheduled-trigger reference][module] establishes that:
   occurring simultaneously everywhere.
 
 The [tutorial][tutorial] illustrates using a web trigger during development to
-invoke a function without waiting for its schedule. This is an example technique,
-not evidence that every scheduled app implements a web trigger or should add one.
+invoke a function without waiting for its schedule. This is an example
+technique,
+not evidence that every scheduled app implements a web trigger or should add
+one.
 
 ## Source disagreement and selection
 
@@ -87,7 +90,8 @@ specialization rather than being expanded here.
 ## Limits of generalisation
 
 This example does not establish web-trigger authentication, product-event retry
-semantics, or UI module behavior. Inspect each app's actual manifest and handlers
+semantics, or UI module behavior. Inspect each app's actual manifest and
+handlers
 and retrieve the corresponding module contracts. Do not generalise scheduled
 trigger behavior to other trigger types.
 

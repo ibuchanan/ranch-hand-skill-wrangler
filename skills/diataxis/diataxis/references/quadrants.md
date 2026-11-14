@@ -1,6 +1,8 @@
 # Diátaxis Quadrant Reference
 
-This reference provides detailed characteristics for each of the four Diátaxis documentation types. Use this when you need precise guidance on what belongs in each quadrant.
+This reference provides detailed characteristics for each of the four Diátaxis
+documentation types. Use this when you need precise guidance on what belongs in
+each quadrant.
 
 ## Overview Table
 
@@ -20,7 +22,9 @@ This reference provides detailed characteristics for each of the four Diátaxis 
 
 ### Core Definition
 
-A tutorial is a **lesson** that takes the learner through a practical experience under the guidance of an instructor. The learner acquires skills and knowledge by doing, not by being told.
+A tutorial is a **lesson** that takes the learner through a practical experience
+under the guidance of an instructor. The learner acquires skills and knowledge
+by doing, not by being told.
 
 ### Characteristics
 
@@ -52,8 +56,10 @@ Effective tutorials typically exhibit these patterns:
 
 - **Goal visibility**: The learner knows from the start what they will achieve
 - **Frequent results**: Each step produces a visible, meaningful outcome
-- **Narrative of expected**: Phrases like "You'll see..." and "The output will show..."
-- **Minimal explanation**: Context limited to one sentence; deeper explanation linked elsewhere
+- **Narrative of expected**: Phrases like "You'll see..." and "The output will
+  show..."
+- **Minimal explanation**: Context limited to one sentence; deeper explanation
+  linked elsewhere
 - **Concrete focus**: Specific actions on specific things, not abstract concepts
 - **No branching**: A single path with no alternatives offered
 - **High reliability**: The tutorial works consistently for every user
@@ -70,7 +76,10 @@ Effective tutorials typically exhibit these patterns:
 
 ### Food Analogy
 
-A tutorial is like **teaching a child to cook**. The goal is not to produce a perfect dish—it's to give the child confidence and skills. The child learns by doing alongside you. You don't explain the Maillard reaction; you say "see how it's turning brown? That means it's ready."
+A tutorial is like **teaching a child to cook**. The goal is not to produce a
+perfect dish—it's to give the child confidence and skills. The child learns by
+doing alongside you. You don't explain the Maillard reaction; you say "see how
+it's turning brown? That means it's ready."
 
 ---
 
@@ -78,7 +87,9 @@ A tutorial is like **teaching a child to cook**. The goal is not to produce a pe
 
 ### Core Definition
 
-A how-to guide provides **directions** to guide an already-competent user through a real-world problem or toward a specific goal. It's focused on work, not learning.
+A how-to guide provides **directions** to guide an already-competent user
+through a real-world problem or toward a specific goal. It's focused on work,
+not learning.
 
 ### Characteristics
 
@@ -108,7 +119,8 @@ A how-to guide provides **directions** to guide an already-competent user throug
 
 Effective how-to guides typically exhibit these patterns:
 
-- **User-perspective framing**: Problems stated from the user's viewpoint, not the tool's
+- **User-perspective framing**: Problems stated from the user's viewpoint, not
+  the tool's
 - **Assumed competence**: No explanation of basics; reader knows the domain
 - **Goal focus**: All content serves achieving the stated outcome
 - **Logical sequence**: Steps ordered by dependency or workflow
@@ -127,7 +139,10 @@ Effective how-to guides typically exhibit these patterns:
 
 ### Food Analogy
 
-A how-to guide is like **a recipe in a cookbook**. The reader already knows how to cook—they're not learning to cook from this recipe. They want to make a specific dish. The recipe tells them what to do, not why they're doing it or what a sauté pan is.
+A how-to guide is like **a recipe in a cookbook**. The reader already knows how
+to cook—they're not learning to cook from this recipe. They want to make a
+specific dish. The recipe tells them what to do, not why they're doing it or
+what a sauté pan is.
 
 ---
 
@@ -135,7 +150,9 @@ A how-to guide is like **a recipe in a cookbook**. The reader already knows how 
 
 ### Core Definition
 
-Reference documentation provides **technical description** of the machinery. It is accurate, complete, and austere. Users consult it; they don't read it cover to cover.
+Reference documentation provides **technical description** of the machinery. It
+is accurate, complete, and austere. Users consult it; they don't read it cover
+to cover.
 
 ### Characteristics
 
@@ -165,9 +182,11 @@ Reference documentation provides **technical description** of the machinery. It 
 
 Effective reference documentation typically exhibits these patterns:
 
-- **Description over instruction**: States what something is, not what to do with it
+- **Description over instruction**: States what something is, not what to do
+  with it
 - **Neutral tone**: No opinions, recommendations, or preferences expressed
-- **Structural mirroring**: Organization reflects the structure of the thing described
+- **Structural mirroring**: Organization reflects the structure of the thing
+  described
 - **Completeness within scope**: Everything in scope is documented
 - **Accuracy as priority**: Serves as the source of truth for facts
 - **Illustrative examples**: Examples demonstrate usage without instructing
@@ -184,7 +203,10 @@ Effective reference documentation typically exhibits these patterns:
 
 ### Food Analogy
 
-Reference is like **the information on the back of a food package**: nutritional facts, ingredients, storage instructions, allergen warnings. It's factual, structured, and complete. You don't read it for enjoyment—you consult it when you need specific information.
+Reference is like **the information on the back of a food package**: nutritional
+facts, ingredients, storage instructions, allergen warnings. It's factual,
+structured, and complete. You don't read it for enjoyment—you consult it when
+you need specific information.
 
 ---
 
@@ -192,7 +214,8 @@ Reference is like **the information on the back of a food package**: nutritional
 
 ### Core Definition
 
-Explanation provides **discursive discussion** that helps the reader understand. It offers context, background, reasoning, and connections. It answers "why?"
+Explanation provides **discursive discussion** that helps the reader understand.
+It offers context, background, reasoning, and connections. It answers "why?"
 
 ### Characteristics
 
@@ -242,7 +265,10 @@ Effective explanation documentation typically exhibits these patterns:
 
 ### Food Analogy
 
-Explanation is like **an article on culinary social history**: why we eat what we eat, how cuisines developed, the reasons behind food customs. You'd read it away from the kitchen, perhaps with a cup of tea. It deepens your understanding of food without telling you how to cook anything.
+Explanation is like **an article on culinary social history**: why we eat what
+we eat, how cuisines developed, the reasons behind food customs. You'd read it
+away from the kitchen, perhaps with a cup of tea. It deepens your understanding
+of food without telling you how to cook anything.
 
 ---
 

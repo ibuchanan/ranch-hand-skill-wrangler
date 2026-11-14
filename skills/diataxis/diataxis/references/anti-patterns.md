@@ -1,6 +1,8 @@
 # Diátaxis Anti-Patterns
 
-This reference documents common documentation violations, how to detect them, and how to fix them. Each anti-pattern includes a positive counterexample showing what compliant content looks like.
+This reference documents common documentation violations, how to detect them,
+and how to fix them. Each anti-pattern includes a positive counterexample
+showing what compliant content looks like.
 
 ## Detection Confidence Calibration
 
@@ -18,7 +20,8 @@ When flagging violations, calibrate confidence as follows:
 
 ### Problem
 
-A tutorial that stops to explain concepts, theory, or "why" instead of maintaining focus on the learner's practical experience.
+A tutorial that stops to explain concepts, theory, or "why" instead of
+maintaining focus on the learner's practical experience.
 
 ### Detection Signals
 
@@ -30,7 +33,9 @@ A tutorial that stops to explain concepts, theory, or "why" instead of maintaini
 
 ### Failure Mode
 
-Explanation within tutorials interrupts the action sequence. Cognitive load increases. Learner attention shifts from doing to understanding. Lesson momentum stalls. Completion rates decrease.
+Explanation within tutorials interrupts the action sequence. Cognitive load
+increases. Learner attention shifts from doing to understanding. Lesson momentum
+stalls. Completion rates decrease.
 
 ### Positive Counterexample
 
@@ -63,8 +68,6 @@ You'll see no output if successful. We're using PostgreSQL's default settings,
 which work well for development. (For tablespace configuration, see the
 Reference guide.)
 
-````
-
 ### Compliant Pattern
 
 Compliant tutorials exhibit these characteristics:
@@ -80,7 +83,8 @@ Compliant tutorials exhibit these characteristics:
 
 ### Problem
 
-A how-to guide that assumes the reader is a beginner and tries to teach them rather than guide their work.
+A how-to guide that assumes the reader is a beginner and tries to teach them
+rather than guide their work.
 
 ### Detection Signals
 
@@ -92,20 +96,23 @@ A how-to guide that assumes the reader is a beginner and tries to teach them rat
 
 ### Failure Mode
 
-Teaching content delays access to actionable steps. Competent readers encounter friction. Time-to-solution increases. Reader must skip irrelevant sections to find procedures.
+Teaching content delays access to actionable steps. Competent readers
+encounter friction. Time-to-solution increases. Readers must skip irrelevant
+sections to find procedures.
 
 ### Positive Counterexample
 
 **Violation:**
+
 ```markdown
 # How to Deploy to Production
 
-Before we begin, let's understand what deployment means. Deployment is the 
-process of making your application available to users. There are many ways 
+Before we begin, let's understand what deployment means. Deployment is the
+process of making your application available to users. There are many ways
 to deploy: you could use a traditional server, a cloud platform, or containers.
 
 Let's start by learning about environments. An environment is...
-````
+```
 
 **Compliant:**
 
@@ -122,22 +129,20 @@ Prerequisites: Application passing CI, production credentials configured.
    git tag -a v1.2.0 -m "Release 1.2.0"
    git push origin v1.2.0
    ```
-````
 
-2. Deploy to production:
+1. Deploy to production:
 
    ```bash
    ./scripts/deploy.sh production v1.2.0
    ```
 
-3. Verify the deployment:
+1. Verify the deployment:
 
    ```bash
    curl https://api.example.com/health
    ```
 
 If deployment fails, see Troubleshooting: Failed Deployments.
-
 ````
 
 ### Compliant Pattern
@@ -155,7 +160,8 @@ Compliant how-to guides exhibit these characteristics:
 
 ### Problem
 
-Reference documentation that includes instructional narrative, opinions, or procedural guidance instead of pure description.
+Reference documentation that includes instructional narrative, opinions, or
+procedural guidance instead of pure description.
 
 ### Detection Signals
 
@@ -167,19 +173,22 @@ Reference documentation that includes instructional narrative, opinions, or proc
 
 ### Failure Mode
 
-Narrative obscures factual content. Information extraction requires parsing prose. Lookup time increases. Structured data becomes buried in sentences. Scannability degrades.
+Narrative obscures factual content. Information extraction requires parsing
+prose. Lookup time increases. Structured data becomes buried in sentences.
+Scannability degrades.
 
 ### Positive Counterexample
 
 **Violation:**
+
 ```markdown
 # Configuration Options
 
-When setting up logging, you'll first want to think about your log levels. 
-I personally recommend starting with INFO level for production because it 
-gives you enough detail without overwhelming your storage. You should also 
+When setting up logging, you'll first want to think about your log levels.
+I personally recommend starting with INFO level for production because it
+gives you enough detail without overwhelming your storage. You should also
 consider where you want your logs to go...
-````
+```
 
 **Compliant:**
 
@@ -212,7 +221,8 @@ Compliant reference documentation exhibits these characteristics:
 
 ### Problem
 
-Explanation documentation that includes step-by-step procedures or actionable instructions instead of discursive discussion.
+Explanation documentation that includes step-by-step procedures or actionable
+instructions instead of discursive discussion.
 
 ### Detection Signals
 
@@ -224,7 +234,9 @@ Explanation documentation that includes step-by-step procedures or actionable in
 
 ### Failure Mode
 
-Procedures interrupt discursive flow. Reader context switches between understanding and doing. Reflection breaks. The document fails to maintain a single cognitive mode.
+Procedures interrupt discursive flow. Reader context switches between
+understanding and doing. Reflection breaks. The document fails to maintain a
+single cognitive mode.
 
 ### Positive Counterexample
 
@@ -240,41 +252,41 @@ Authentication in our system uses JWT tokens. Here's how to set it up:
    ```bash
    npm install @our/auth
    ```
-````
 
-2. Configure the secret key:
+1. Configure the secret key:
 
    ```javascript
    auth.configure({ secret: process.env.JWT_SECRET });
    ```
 
-3. Add the middleware to your routes...
+1. Add the middleware to your routes...
 ````
 
 **Compliant:**
+
 ```markdown
 # Understanding Authentication
 
-Our authentication system uses JSON Web Tokens (JWT), a standard that 
+Our authentication system uses JSON Web Tokens (JWT), a standard that
 emerged from the need to maintain stateless sessions in distributed systems.
 
 ## Why JWT?
 
-Traditional session-based authentication requires server-side storage. 
-Each request must look up the session, creating a bottleneck in distributed 
-deployments. JWT shifts the burden to the client: the token itself contains 
+Traditional session-based authentication requires server-side storage.
+Each request must look up the session, creating a bottleneck in distributed
+deployments. JWT shifts the burden to the client: the token itself contains
 the claims, cryptographically signed.
 
-This choice trades storage for computation—verification is CPU-bound but 
-requires no database lookup. For our read-heavy workloads, this tradeoff 
+This choice trades storage for computation—verification is CPU-bound but
+requires no database lookup. For our read-heavy workloads, this tradeoff
 favors JWT.
 
 ## Security Considerations
 
-The cryptographic guarantee depends entirely on secret management. A 
-compromised secret invalidates all tokens and requires rotation. See 
+The cryptographic guarantee depends entirely on secret management. A
+compromised secret invalidates all tokens and requires rotation. See
 How-to: Rotate JWT Secrets for the operational procedure.
-````
+```
 
 ### Compliant Pattern
 
@@ -289,23 +301,33 @@ Compliant explanation documentation exhibits these characteristics:
 
 ## README Exception
 
-A root `README.md` is often a mixed-mode entry point by design. Do not flag a README merely because it contains a one-paragraph project explanation, a short quick start, a compact command table, and links to deeper docs. Flag it when those fragments become full Diátaxis documents inside the README.
+A root `README.md` is often a mixed-mode entry point by design. Do not flag a
+README merely because it contains a one-paragraph project explanation, a short
+quick start, a compact command table, and links to deeper docs. Flag it when
+those fragments become full Diátaxis documents inside the README.
 
 Use these README-specific signals:
 
-- Over 200 lines, over 2,500 words, over 15 major sections, or many nested setup/usage/config subsections.
-- Quick start has more than one learning path, more than 7-10 steps, or several alternatives.
+- Over 200 lines, over 2,500 words, over 15 major sections, or many nested
+  setup/usage/config subsections.
+- Quick start has more than one learning path, more than 7-10 steps, or
+  several alternatives.
 - Usage contains more than three common workflows.
-- Reference tables become exhaustive, generated, or likely to drift from source of truth.
-- Explanation contains more than 2-3 paragraphs of architecture, history, rationale, or trade-offs.
+- Reference tables become exhaustive, generated, or likely to drift from
+  source of truth.
+- Explanation contains more than 2-3 paragraphs of architecture, history,
+  rationale, or trade-offs.
 
-Preferred remediation: keep the README as a front door and move complete content into tutorials, how-to guides, reference docs, or explanation/architecture/ADR docs.
+Preferred remediation: keep the README as a front door and move complete content
+into tutorials, how-to guides, reference docs, or explanation/architecture/ADR
+docs.
 
 ## Anti-Pattern 5: Mixed-Mode Document
 
 ### Problem
 
-A single document that serves multiple quadrants, trying to teach, guide, describe, and explain simultaneously.
+A single document that serves multiple quadrants, trying to teach, guide,
+describe, and explain simultaneously.
 
 ### Detection Signals
 
@@ -317,7 +339,9 @@ A single document that serves multiple quadrants, trying to teach, guide, descri
 
 ### Failure Mode
 
-Multiple user needs addressed in single document. Reader must filter for relevant content. No single need is served optimally. Document length increases without proportional value. Navigation becomes unclear.
+Multiple user needs addressed in single document. Reader must filter for
+relevant content. No single need is served optimally. Document length increases
+without proportional value. Navigation becomes unclear.
 
 ### Positive Counterexample
 

@@ -2,7 +2,8 @@
 okf_version: "0.2.0"
 type: Guide
 title: "Reference-app documentation source provenance and evidence gaps"
-description: "Local Diátaxis provenance, candidate library revisions, source evaluation, and unresolved acquisition work; not a completed implementation audit."
+description: >-
+  Local Diátaxis provenance, candidate library revisions, source evaluation, and unresolved acquisition work; not a completed implementation audit.
 sources:
   - id: local-diataxis-citation
     resource: "../../diataxis/CITATION.cff"
@@ -28,7 +29,8 @@ reference-app implementations. Local files, delegated repository inspection,
 and official Forge documentation search have different evidence strengths;
 preserve those distinctions during later authoring.
 
-The installed skill instructions define editorial scope and safety; this register
+The installed skill instructions define editorial scope and safety; this
+register
 is source context, not a source of Forge platform contracts. The three companion
 references capture the bounded platform subset:
 
@@ -42,7 +44,8 @@ The locally inspected [citation metadata](../../diataxis/CITATION.cff) and
 [README](../../diataxis/README.md) identify:
 
 - The skill's declared upstream repository:
-  <https://github.com/keithpatton/diataxis-agent-skill>, attributed to Keith Patton.
+  <https://github.com/keithpatton/diataxis-agent-skill>, attributed to Keith
+  Patton.
 - The authoritative framework site: <https://diataxis.fr/>, attributed to
   Daniele Procida.
 - The framework repository:
@@ -53,7 +56,8 @@ The locally inspected [citation metadata](../../diataxis/CITATION.cff) and
 
 The nested skill remains at
 [`skills/diataxis/diataxis/`](../../diataxis/diataxis/SKILL.md), with supporting
-`quadrants.md`, `compass.md`, and `anti-patterns.md` references. Use it for general
+`quadrants.md`, `compass.md`, and `anti-patterns.md` references. Use it for
+general
 documentation methodology rather than recreating those references here.
 
 These upstream URLs are provenance leads from local metadata, not independently
@@ -66,8 +70,10 @@ and files unchanged; this research does not authorize reformatting them.
 
 Delegated local inspection reported the following repository origins and HEAD
 revisions. These are useful acquisition anchors, not independently verified
-remote availability or proof of specific implementation claims. Recheck file-level
-evidence before citing a function, behavior, setup command, or production benefit.
+remote availability or proof of specific implementation claims. Recheck
+file-level
+evidence before citing a function, behavior, setup command, or production
+benefit.
 
 | Repository                                                                                      | Reported local HEAD                        | Reported working tree         |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------ | ----------------------------- |
@@ -88,17 +94,20 @@ reviewed and identified.
 
 ## Inspected peer app
 
-The [explore-forge-json-rpc-backbone repository](https://github.com/ibuchanan/explore-forge-json-rpc-backbone)
+The [explore-forge-json-rpc-backbone
+repository](https://github.com/ibuchanan/explore-forge-json-rpc-backbone)
 was inspected locally at commit `ba6a83d9fff021c14b65d91dc0ba33c68343719e`.
 It is a private Forge app repository with Jira admin UI modules and a v2 web
 trigger, not a published service package. Its README identifies local tests,
 architecture documentation, runtime reference, and development guidance. Source
 and docs provide app-specific evidence for its RPC, authorization, storage, and
-configuration claims; check the pinned files directly before relying on a detail.
+configuration claims; check the pinned files directly before relying on a
+detail.
 
 The app's README explicitly says local tests pass, but its current deployed web
 trigger and installed UI remain unverified. Treat the old operator-reported run
-as stale evidence because it used a retired bearer credential. The local tutorial
+as stale evidence because it used a retired bearer credential. The local
+tutorial
 is credential-free and does not prove registration, deployment, installation, or
 live behavior. This app closes the gap of identifying a consuming Forge app; it
 does not close live-verification or generalization gaps.

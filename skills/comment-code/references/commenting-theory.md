@@ -1,6 +1,7 @@
 ---
 title: "Theory of Code Commenting"
-source: "Martin and Ousterhout discussion; Clean Code; A Philosophy of Software Design; Code Complete"
+source: >-
+  Martin and Ousterhout discussion; Clean Code; A Philosophy of Software Design; Code Complete
 type: reference
 tags:
   - documentation

@@ -26,9 +26,9 @@ references:
     url: "https://github.com/noffle/art-of-readme"
     license: CC-BY-2.0
     notes: >-
-      Vendored in references/art-of-readme/ and distilled into
-      references/art-of-readme-summary.md. The upstream README identifies Kira as
-      the author and uses the Creative Commons Attribution License.
+      Summarized in references/art-of-readme-summary.md. The upstream repository
+      was unavailable when this citation was updated, so its represented commit
+      could not be verified; see the summary's OKF provenance note.
   - type: software
     title: "Standard Readme"
     authors:
@@ -38,24 +38,21 @@ references:
     version: 1.2.2
     doi: "10.5281/zenodo.11164868"
     date-released: 2025-05-24
-    repository-code: "https://github.com/RichardLitt/standard-readme"
-    url: "https://github.com/RichardLitt/standard-readme"
+    repository-code: "https://github.com/RichardLitt/standard-readme/tree/5d18ad4db6a39fde5dc845258828153eda9828e8"
+    url: "https://github.com/RichardLitt/standard-readme/tree/5d18ad4db6a39fde5dc845258828153eda9828e8"
     license: MIT
     notes: >-
-      Vendored in references/standard-readme/ and distilled into
-      references/standard-readme-summary.md. The vendored upstream directory also
-      includes its original CITATION.cff and MIT license.
+      Summarized in references/standard-readme-summary.md from upstream commit
+      5d18ad4db6a39fde5dc845258828153eda9828e8.
   - type: generic
     title: "The Good Docs Project README templates"
     authors:
       - name: "The Good Docs Project"
-    repository-code: "https://gitlab.com/tgdp/templates"
-    url: "https://thegooddocsproject.dev/"
+    repository-code: "https://gitlab.com/tgdp/templates/-/tree/de6d4d295e8f3a652a6115e64f727fc14bf32d39"
+    url: "https://gitlab.com/tgdp/templates/-/tree/de6d4d295e8f3a652a6115e64f727fc14bf32d39"
     notes: >-
-      README template, guide, process, example, and resource materials are
-      vendored in references/tgdb/ and distilled into references/tgdb-summary.md.
-      The bundled files point readers to The Good Docs Project templates GitLab
-      repository and feedback forms.
+      README guidance is summarized in references/tgdb-summary.md from upstream
+      commit de6d4d295e8f3a652a6115e64f727fc14bf32d39.
   - type: website
     title: "Diátaxis"
     authors:

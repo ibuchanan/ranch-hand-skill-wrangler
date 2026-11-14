@@ -1,12 +1,6 @@
 ---
 name: forge-ui
-description:
-  Use this skill when building, reviewing, or debugging the UI layer of an
-  Atlassian Forge app — choosing between UI Kit and Custom UI, writing xcss()
-  styles with design tokens, wiring frontend components to backend resolvers via
-  Forge Bridge, declaring image/egress permissions in manifest.yml, or
-  diagnosing UI-specific bundler and token errors. Do not use for general Forge
-  CLI operations, manifest schema questions, or backend-only resolver logic.
+description: Build, review, or debug Atlassian Forge app UI. Use for UI Kit or Custom UI, xcss styles, Forge Bridge, manifest image or egress permissions, and UI build errors.
 ---
 
 # Forge UI
@@ -57,6 +51,7 @@ provide. Custom UI requires additional CSP and egress declarations in
   `border`, `cursor`) cannot be expressed in `xcss()` at all — omit them and
   rely on the component's default rendering. `Pressable`, for example, naturally
   renders without a visible background or border.
+
 ### Known-unsupported xcss() properties
 
 `tsc` will **not** catch these — they pass TypeScript but fail silently at
@@ -83,7 +78,7 @@ property names before `forge deploy`. The two-layer approach:
    project; it catches invalid/deprecated token strings at lint time.
 2. **Property names** — use the known-unsupported table above as a manual
    checklist. When in doubt, cross-reference the official xcss() docs at
-   https://developer.atlassian.com/platform/forge/ui-kit/components/xcss/ and
+   <https://developer.atlassian.com/platform/forge/ui-kit/components/xcss/> and
    the `Box` component props as a proxy for the supported property set.
 3. **`forge tunnel`** — the fastest feedback loop for rendering issues; the
    browser console will show if a style is silently ignored.
