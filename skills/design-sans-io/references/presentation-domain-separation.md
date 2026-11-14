@@ -1,3 +1,21 @@
+---
+okf_version: "0.2.0"
+type: Web Scrape
+title: "Presentation Domain Separation"
+description: >-
+  Martin Fowler's article on separating presentation logic from domain logic
+  and the benefits of keeping that boundary logical rather than physical.
+sources:
+  - id: presentation-domain-separation
+    resource: "https://martinfowler.com/bliki/PresentationDomainSeparation.html"
+    title: "Presentation Domain Separation"
+    author: "human:Martin Fowler"
+    last_modified: "2003-10-09"
+generated:
+  by: agent:rovo
+  at: "2026-11-14T20:39:39Z"
+---
+
 # Presentation Domain Separation
 
 Source: <https://martinfowler.com/bliki/PresentationDomainSeparation.html>

@@ -1,3 +1,25 @@
+---
+okf_version: "0.2.0"
+type: Research Synthesis
+title: "Diátaxis Quadrant Reference"
+description: >-
+  Detailed characteristics and boundaries of the tutorial, how-to, reference,
+  and explanation quadrants; local source revision is not established.
+sources:
+  - id: diataxis-framework
+    resource: "https://diataxis.fr/"
+    title: "Diátaxis"
+    author: "human:Daniele Procida"
+  - id: diataxis-agent-skill
+    resource: "https://github.com/keithpatton/diataxis-agent-skill"
+    title: "Diátaxis Agent Skill"
+    author: "human:Keith Patton"
+generated:
+  by: agent:rovo
+  at: "2026-11-14T20:39:39Z"
+license: "CC-BY-SA-4.0"
+---
+
 # Diátaxis Quadrant Reference
 
 This reference provides detailed characteristics for each of the four Diátaxis

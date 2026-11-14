@@ -12,11 +12,17 @@ tool use.
 
 ## Running
 
-Use an externally installed Promptfoo and an authorized Anthropic API
-credential:
+Run all model-backed skill evaluations on demand with:
 
 ```sh
-promptfoo eval -c skills/forge-manifest/evals/promptfooconfig.yaml --repeat 3
+bun run eval:skills
+```
+
+This requires an authorized Anthropic API credential and may incur API costs.
+To repeat only this suite, run:
+
+```sh
+bun run promptfoo eval -c skills/forge-manifest/evals/promptfooconfig.eval.yaml --repeat 3
 ```
 
 The authoring workflow does not install or execute Promptfoo. Run helper tests

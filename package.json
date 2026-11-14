@@ -12,6 +12,7 @@
     "clean": "rm -rf dist",
     "format": "biome format --write",
     "format:check": "biome format",
+    "eval:skills": "PROMPTFOO_DISABLE_TELEMETRY=1; export PROMPTFOO_DISABLE_TELEMETRY; for config in skills/*/evals/promptfooconfig.eval.yaml; do promptfoo eval -c \"$config\" || exit $?; done",
     "lint": "run-p --npm-path bun --print-label \"lint:check:*\"",
     "lint:check:biome": "biome lint",
     "lint:check:format": "bun run format:check",
@@ -40,6 +41,7 @@
     "lefthook": "^2.2",
     "markdownlint-cli2": "^0.24",
     "npm-run-all2": "^9.0",
+    "promptfoo": "^0.125.1",
     "typescript": "^5.9"
   },
   "packageManager": "bun@1.4.4",

@@ -1,3 +1,20 @@
+---
+okf_version: "0.2.0"
+type: Web Scrape
+title: "Writing I/O-Free (Sans-I/O) Protocol Implementations"
+description: >-
+  Source guide explaining the benefits, design techniques, event interfaces,
+  and integration patterns for protocol implementations without I/O.
+sources:
+  - id: sans-io-how-to
+    resource: "https://sans-io.readthedocs.io/how-to-sans-io.html"
+    title: "Writing I/O-Free (Sans-I/O) Protocol Implementations"
+    author: "human:Cory Benfield"
+generated:
+  by: agent:rovo
+  at: "2026-11-14T20:39:39Z"
+---
+
 # Writing I/O-Free (Sans-I/O) Protocol Implementations
 
 This informational document is an attempt to make the case for implementing

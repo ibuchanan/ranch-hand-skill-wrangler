@@ -1,3 +1,24 @@
+---
+okf_version: "0.2.0"
+type: Research Synthesis
+title: "Sans-IO Reference Summary"
+description: >-
+  Summarizes the sans-IO pattern, its benefits, event styles, and integration
+  guidance to help decide when to consult the full source documents.
+sources:
+  - id: sans-io-index
+    resource: "https://sans-io.readthedocs.io/"
+    title: "Network protocols, sans I/O"
+    author: "human:Cory Benfield"
+  - id: sans-io-how-to
+    resource: "https://sans-io.readthedocs.io/how-to-sans-io.html"
+    title: "Writing I/O-Free (Sans-I/O) Protocol Implementations"
+    author: "human:Cory Benfield"
+generated:
+  by: agent:rovo
+  at: "2026-11-14T20:39:39Z"
+---
+
 # Sans-IO Reference Summary
 
 Canonical source: <https://sans-io.readthedocs.io/>

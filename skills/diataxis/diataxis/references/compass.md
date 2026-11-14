@@ -1,3 +1,26 @@
+---
+okf_version: "0.2.0"
+type: Research Synthesis
+title: "The Diátaxis Compass"
+description: >-
+  Decision aid for classifying documentation by whether it informs action or
+  cognition and serves application or learning; local source revision is not
+  established.
+sources:
+  - id: diataxis-framework
+    resource: "https://diataxis.fr/"
+    title: "Diátaxis"
+    author: "human:Daniele Procida"
+  - id: diataxis-agent-skill
+    resource: "https://github.com/keithpatton/diataxis-agent-skill"
+    title: "Diátaxis Agent Skill"
+    author: "human:Keith Patton"
+generated:
+  by: agent:rovo
+  at: "2026-11-14T20:39:39Z"
+license: "CC-BY-SA-4.0"
+---
+
 # The Diátaxis Compass
 
 The Diátaxis compass is a decision tool for classifying documentation. While the

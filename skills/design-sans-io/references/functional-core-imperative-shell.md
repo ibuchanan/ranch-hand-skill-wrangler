@@ -1,3 +1,24 @@
+---
+okf_version: "0.2.0"
+type: Research Synthesis
+title: "Boundaries (Functional Core, Imperative Shell)"
+description: >-
+  Summarizes Gary Bernhardt's Functional Core, Imperative Shell design and its
+  relationship to sans-IO.
+sources:
+  - id: boundaries-talk
+    resource: "https://www.destroyallsoftware.com/talks/boundaries"
+    title: "Boundaries"
+    author: "human:Gary Bernhardt"
+  - id: sans-io-how-to
+    resource: "https://sans-io.readthedocs.io/how-to-sans-io.html"
+    title: "Writing I/O-Free (Sans-I/O) Protocol Implementations"
+    author: "human:Cory Benfield"
+generated:
+  by: agent:rovo
+  at: "2026-11-14T20:39:39Z"
+---
+
 # Boundaries (Functional Core, Imperative Shell)
 
 Source: <https://www.destroyallsoftware.com/talks/boundaries>

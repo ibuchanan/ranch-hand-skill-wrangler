@@ -1,3 +1,25 @@
+---
+okf_version: "0.2.0"
+type: Research Synthesis
+title: "Diátaxis Anti-Patterns"
+description: >-
+  Catalogs common documentation quadrant violations, detection cues, failure
+  modes, and compliant alternatives; local source revision is not established.
+sources:
+  - id: diataxis-framework
+    resource: "https://diataxis.fr/"
+    title: "Diátaxis"
+    author: "human:Daniele Procida"
+  - id: diataxis-agent-skill
+    resource: "https://github.com/keithpatton/diataxis-agent-skill"
+    title: "Diátaxis Agent Skill"
+    author: "human:Keith Patton"
+generated:
+  by: agent:rovo
+  at: "2026-11-14T20:39:39Z"
+license: "CC-BY-SA-4.0"
+---
+
 # Diátaxis Anti-Patterns
 
 This reference documents common documentation violations, how to detect them,
