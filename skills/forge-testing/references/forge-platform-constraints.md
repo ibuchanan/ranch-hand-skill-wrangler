@@ -72,21 +72,21 @@ security](https://developer.atlassian.com/platform/forge/app-context-security/)
   authorization decisions with relevant user, tenant, and permission scenarios;
   do not treat a test using mocked context as proof of platform enforcement.
 - **Invocation budgets:** [Invocation
-  limits](https://developer.atlassian.com/platform/forge/limits-invocation/)
+limits](https://developer.atlassian.com/platform/forge/limits-invocation/)
   describes invocation duration, payload, memory, and rate limits. Check bounded
   work, pagination, retry and backoff behavior, and graceful handling of
   exhaustion where those matter to the feature. Limits are subject to change:
   consult the live page rather than copying numeric values into long-lived test
   guidance. Do not deliberately generate load against shared infrastructure.
 - **Tenant isolation:** The [tenant data isolation
-  guide](https://developer.atlassian.com/platform/forge/tenant-data-isolation/)
+guide](https://developer.atlassian.com/platform/forge/tenant-data-isolation/)
   documents shared-process and state risks, including mutable module-level data.
   Where relevant, test that tenant-specific state is scoped correctly and that
   caches or persistence cannot return another tenant's data. A local simulation
   is useful evidence about app logic, not conclusive evidence about all deployed
   runtime behavior.
 - **Shared security responsibilities:** [Security for Forge
-  apps](https://developer.atlassian.com/platform/forge/security/)
+apps](https://developer.atlassian.com/platform/forge/security/)
   describes shared responsibility, scopes, data isolation, and environments.
   Use least-privilege and permission scenarios that match the app's declared
   behavior; keep live authorization verification distinct from unit or mocked

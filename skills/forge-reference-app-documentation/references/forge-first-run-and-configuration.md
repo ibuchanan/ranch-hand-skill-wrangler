@@ -51,7 +51,7 @@ platform contract. Recheck linked sources for version-sensitive details.
   substituted into `manifest.yml`. Those declarations do not automatically make
   the values available to running app code.
 - **Runtime configuration is scoped.** The [variables
-  command][runtime-variables]
+command][runtime-variables]
   sets values for an app/environment context. Deployment to another environment
   does not copy those values. Specify the intended environment rather than
   assuming every reader has the same CLI default.

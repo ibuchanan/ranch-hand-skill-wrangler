@@ -34,7 +34,7 @@ Python community.
 For more detail, see the following documents:
 
 - [Writing I/O-Free (Sans-I/O) Protocol
-  Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html)
+Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html)
   - [What Is An I/O-Free Protocol
 Implementation?](https://sans-io.readthedocs.io/how-to-sans-io.html#what-is-an-i-o-free-protocol-implementation)
   - [Why Write I/O-Free Protocol

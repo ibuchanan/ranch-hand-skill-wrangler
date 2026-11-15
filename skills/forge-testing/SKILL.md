@@ -123,11 +123,11 @@ execution evidence.
 Load only what the task needs; paths are relative to this skill directory.
 
 - Read [Forge platform constraints for
-  testing](references/forge-platform-constraints.md)
+testing](references/forge-platform-constraints.md)
   when assessing resolver contracts, authorization context, invocation budgets,
   tenant isolation, storage, lifecycle behavior, or environment-specific
   evidence. Reopen linked official Forge pages for version-sensitive claims.
 - Read [Test Desiderata 2.0
-  provenance](references/test-desiderata-provenance.md)
+provenance](references/test-desiderata-provenance.md)
   when explaining the quality framework or its source and scope. Its provenance
   supports tradeoffs; it does not define Forge stages or platform behavior.

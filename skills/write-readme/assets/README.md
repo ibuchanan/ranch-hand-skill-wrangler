@@ -39,7 +39,7 @@ what problem it solves, and why it exists.]
 - Owner: [team, person, or owning group]
 - Support: [support channel, issue tracker, service desk, or contact path]
 - Ownership source: [.atlassian/OWNER, CODEOWNERS, Compass, package metadata,
-  or repository docs]
+or repository docs]
 
 ## Quickstart
 

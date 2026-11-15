@@ -19,7 +19,7 @@
     "lint:check:skills": "check-skill --all",
     "lint:docs": "markdownlint-cli2 \"**/*.md\" && cspell lint \"**/*.md\"",
     "lint:fix": "biome lint --write",
-    "prepare": "lefthook install || true && bun run skill:link-toolkit && bun run skill:link-local",
+    "prepare": "lefthook install || true && bun run skill:link-toolkit",
     "release": "bash scripts/release.sh",
     "release:check": "bun run test && bun run typecheck",
     "skill:link-local": "link-skills --local",
@@ -33,7 +33,7 @@
     "typecheck": "tsc --project tsconfig.typecheck.json --noEmit"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.6",
+    "@biomejs/biome": "2.6.8",
     "@types/bun": "1.4.4",
     "agent-skills-toolkit": "github:ibuchanan/agent-skills-toolkit",
     "cspell": "^10.4",

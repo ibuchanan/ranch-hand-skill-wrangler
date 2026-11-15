@@ -120,11 +120,11 @@ and proposed wording without editing.
 ## References
 
 - [Forge platform development
-  workflows](references/forge-platform-development.md)
+workflows](references/forge-platform-development.md)
   — load for platform behavior, version-sensitive guidance, and known research
   gaps.
 - [Forge-ahead repository development
-  evidence](references/repository-evidence.md)
+evidence](references/repository-evidence.md)
   — load when comparing observed contributor-guide patterns; not a source of
   universal defaults.
 - [Diátaxis skill](../diataxis/diataxis/SKILL.md) — use for documentation-type
