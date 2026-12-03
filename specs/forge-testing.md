@@ -46,7 +46,7 @@ Use five stages as an **adaptive progression, not mandatory gates**:
 
 | Stage | Practice and evidence |
 | --- | --- |
-| **1. Walking skeleton & seams** | Prove the smallest deployed path: module wiring, scopes, transport, and a targeted smoke check. |
+| **1. Walking skeleton & seams** | Choose the smallest relevant path. Check declared wiring, scopes, and configuration statically. Recommend a live smoke check only for an unresolved runtime property. Without a suitable authorized installation, report that property as not verified. |
 | **2. Core domain slice** | Exercise business rules through fast, deterministic tests independent of Forge runtime dependencies where practical. |
 | **3. Integration & error boundaries** | Verify resolver contracts, adapters, UI state transitions, validation, and failure behavior. |
 | **4. Scale & resilience** | Check pagination, call and payload budgets, retries, backpressure, and graceful degradation using controlled data and fault injection. |
@@ -72,12 +72,23 @@ propose small refactors when necessary.
 
 ### Boundaries & safety
 
-- Use local tests wherever they can establish the behavior.
-- Recommend targeted cloud checks for uncertainty dependent on the real platform.
-- Do not treat mocks or local simulations as proof of deployed authorization,
-  platform wiring, or live performance.
-- Writing tests does not authorize deployment, installation, live-data changes,
-  or load generation.
+- **Local app checks:** Use unit, contract, build, and mocked integration checks
+  for app-owned behavior. Stop when they answer the testing question. Mocks do
+  not prove deployed authorization, platform wiring, or live performance.
+- **Forge-specific static checks:** Check manifest wiring, declared scopes, and
+  configuration against current Forge rules without deploying or mutating remote
+  state. This validates declarations, not runtime activation or enforcement.
+- **Live Forge checks:** Recommend a targeted check only for behavior that
+  requires the real platform. Prefer an existing, appropriately scoped
+  non-production installation running the version under test. Run only within
+  the user's authorization; report the environment and version checked, or
+  mark the runtime property as not verified if the check cannot run.
+- **Deployment authorization:** Require explicit user authorization for the
+  action and target Forge environment and, where applicable, the site before
+  deploying, installing, or upgrading, even in development. If authorization or
+  the target is unclear, ask and continue with applicable non-mutating checks.
+  Writing tests or requesting validation does not authorize those actions,
+  production changes, live-data changes, or load generation.
 - Do not induce rate limits or overwhelm shared Atlassian infrastructure.
 - Protect credentials and customer information in fixtures and results.
 - Treat the proposal's future tooling as proposals, not available capabilities.
@@ -96,11 +107,11 @@ Discover existing context before asking for missing information.
 - A review identifying meaningful gaps and prioritized improvements.
 - Execution evidence with scope and limitations.
 
-For tool-backed checks, follow the [Practice–Tool Interface](practice-tool-interface.md)
-and the supporting [Tool microskills handoff](tool-microskills.md):
+For tool-backed checks, follow the [Practice–Tool Interface](01_practice-tool-interface.md):
 
-- Request `test-execution` for a bounded test selection, with the behavior and
-  success criterion identified.
+- Request the narrowest applicable capability, such as `test-execution` for a
+  bounded test selection or `schema-validation` for a manifest schema check.
+  Identify the property under test and the success criterion.
 - Record what actually ran, where it ran, and the result.
 - Report failures, partial execution, and unavailable tooling explicitly; never
   turn a suggested command into claimed evidence.
@@ -152,7 +163,7 @@ verification are required before authoring platform-specific instructions.
   including runtime limits, permissions, environments, storage, and lifecycle
   behavior. Resolve exact supporting pages before embedding claims.
 - **Local contracts:** `tdd`, `codebase-design`, and
-  [Practice–Tool Interface](practice-tool-interface.md).
+  [Practice–Tool Interface](01_practice-tool-interface.md).
 
 Acquire only the supporting material needed for these practices. Separate current
 capabilities, community options, and proposed investments; do not make speculative

@@ -1,6 +1,6 @@
 ---
 name: forge-testing
-description: Plan, implement, or review Forge app tests. Use for test seams, platform integration, resilience, tenant isolation, lifecycle gaps, or test-first planning.
+description: Plan, write, or review Forge app tests. Use when choosing Forge test seams or deciding what local checks can prove and what needs Forge validation. Skip non-Forge testing, routine test runs, and Forge work with no testing decision.
 ---
 
 # Forge Testing
@@ -10,6 +10,17 @@ risk, feedback speed, maintenance, and freedom to change the design. Use Test
 Desiderata 2.0 as grounding for those tradeoffs, not as a checklist the user
 must
 learn or a required vocabulary.
+
+## When to use this guidance
+
+Use this skill when there is a Forge app testing decision:
+choosing a test seam,
+planning or reviewing test coverage,
+or closing a Forge-specific evidence gap.
+That decision may lead to local tests only.
+Skip generic testing unrelated to Forge,
+requests to merely run an already-selected test command,
+and Forge implementation or deployment requests with no testing decision.
 
 ## Workflow
 
@@ -38,10 +49,11 @@ learn or a required vocabulary.
    Propose a small refactor only when needed to make behavior testable, and
    preserve existing contracts and conventions.
 4. **Cover applicable risks.** Select only cases relevant to the change:
-   - **Walking skeleton and wiring:** prove the smallest important deployed
-     path,
-     including module wiring, declared access, transport, and a targeted smoke
-     check when real-platform behavior matters.
+   - **Walking skeleton and wiring:** choose the smallest relevant path. Check
+     declared module wiring, scopes, and configuration statically. Recommend a
+     targeted live smoke check only for an unresolved runtime property, such as
+     module activation or transport. If no suitable authorized installation is
+     available, report that property as not verified; do not deploy by default.
    - **Core domain slice:** exercise business rules with controlled inputs and
      deterministic outcomes, independent of Forge runtime dependencies where
      practical.
@@ -67,27 +79,42 @@ learn or a required vocabulary.
    hand off when appropriate; otherwise continue with a focused seam
    recommendation
    and resolve consequential interface choices with the user.
-6. **Request proportionate evidence.** Use local checks whenever they can
-   establish
-   the behavior. For tool-backed validation, request `test-execution` for a
-   bounded selection, naming the behavior, target, success criterion, expected
-   evidence, failure/unavailable path, and whether fixes are permitted. Default
-   to report-only unless changes were requested. Keep commands and provider-
-   specific invocation out of this guidance. Use targeted cloud checks only when
-   a relevant property depends on the actual Forge platform and the user has
-   authorized the needed action. Writing tests alone never authorizes
-   deployment,
-   installation, production changes, live-data changes, or load generation.
+6. **Choose the lowest sufficient validation tier.** Use the decision rules
+   below. For tool-backed checks, use the tool request contract; default to
+   report-only unless changes were requested.
 7. **Report precisely.** Return the requested plan, tests, or review with
-   prioritized findings and consequential tradeoffs. For checks, state what
-   actually ran, where, and with what result. Distinguish **locally verified**,
-   **cloud verified**, and **not verified** for the specific property; disclose
-   failed, partial, skipped, or unavailable checks. A mock or local simulation
-   is
-   evidence about app logic, not proof of deployed authorization, platform
-   wiring,
-   or live performance. Passing tests do not establish general production
-   readiness.
+   prioritized findings and consequential tradeoffs. For each property, state
+   what ran, where, and with what result. Separate locally verified properties
+   (including static Forge checks) from cloud-verified properties, and disclose
+   failed, partial, skipped, or unavailable checks. Passing tests do not establish
+   general production readiness.
+
+## Validation and deployment decisions
+
+- **Local app checks:** Use existing unit, contract, build, and mocked integration
+  checks for app-owned logic, input validation, resolver and adapter behavior,
+  or permission decisions given a simulated context. Stop here when these checks
+  answer the testing question.
+- **Forge-specific static checks:** When the change depends on manifest module
+  wiring, declared scopes, or Forge configuration rules, inspect declarations
+  against current Forge documentation and use available non-deploying Forge
+  validation. Confirm the check does not deploy or mutate remote state before
+  running it. Static checks can validate declarations, not deployed wiring,
+  permissions, or event delivery.
+- **Live Forge checks:** Use a targeted check only for behavior that requires
+  the actual platform, such as module activation, scope enforcement, or lifecycle
+  event delivery. Prefer an existing, appropriately scoped non-production
+  installation if it runs the version under test. Run only within the user's
+  authorization, and name the environment and version checked. If that evidence
+  is unavailable, report the runtime property as not verified.
+
+**Deployment is a separate action.** Before deploying, installing, or upgrading
+an installation, require explicit user authorization for the action and target
+Forge environment and, where applicable, the site. If authorization or the target
+is unclear, ask and continue with applicable non-mutating checks. A request to
+write tests or validate a change does not authorize deployment, even to a
+development environment. Do not infer permission for production or live-data
+changes, or for load generation.
 
 ## Forge-specific evidence boundaries
 
@@ -111,23 +138,21 @@ learn or a required vocabulary.
 
 ## Tool request contract
 
-When asking a tool provider to check tests, specify **capability**
-(`test-execution`), **target**, **criterion**, **expected evidence**, **failure
-path**, and **fix permission**. Prefer the narrowest matching capability and
-workflow. If unavailable, say the check was not performed and use a bounded
-manual fallback when possible. Never turn a suggested command into claimed
-execution evidence.
+For tool-backed checks, specify **capability** (such as `test-execution` for
+running tests or `schema-validation` for static checks), **target**,
+**criterion**, **expected evidence**, **failure path**, and **fix permission**.
+Prefer the narrowest matching capability and workflow. If unavailable, say the
+check was not performed and use a bounded manual fallback when possible. Never
+turn a suggested command into claimed execution evidence.
 
 ## Reference load triggers
 
 Load only what the task needs; paths are relative to this skill directory.
 
-- Read [Forge platform constraints for
-testing](references/forge-platform-constraints.md)
+- Read [Forge platform constraints](references/forge-platform-constraints.md)
   when assessing resolver contracts, authorization context, invocation budgets,
   tenant isolation, storage, lifecycle behavior, or environment-specific
   evidence. Reopen linked official Forge pages for version-sensitive claims.
-- Read [Test Desiderata 2.0
-provenance](references/test-desiderata-provenance.md)
+- Read [Test Desiderata provenance](references/test-desiderata-provenance.md)
   when explaining the quality framework or its source and scope. Its provenance
   supports tradeoffs; it does not define Forge stages or platform behavior.
