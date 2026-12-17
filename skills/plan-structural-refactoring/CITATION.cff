@@ -1,0 +1,142 @@
+# cspell:words ibuchanan Kosei Horikawa Yutaro Kashiwa Bram Hajimu Iida Hassan Yanjie Jiang Yuxia Zhang Guangjie Dinu Cristian Mihăescu Traian Rebedea METR Wettig Shunyu Kexin Ofir Karthik Narasimhan Parnas McCabe Cabe Nachiappan Nagappan Harald Hajek Mehdi Jazayeri Pocock Miryung Zimmermann Napol Rachatasumrit
+cff-version: 1.2.0
+message:
+  If you use this skill or its bundled references, please cite this package and the relevant
+  upstream sources.
+title: Plan Structural Refactoring Agent Skill
+type: software
+license: Apache-2.0
+authors:
+  - name: ibuchanan
+abstract:
+  Research provenance for a human-led, evidence-informed practice for planning incremental
+  structural refactoring. Bundled notes are original syntheses, not source reproductions.
+references:
+  - type: article
+    title: "Agentic Refactoring: An Empirical Study of AI Coding Agents"
+    authors:
+      - name: Kosei Horikawa
+      - name: Hao Li
+      - name: Yutaro Kashiwa
+      - name: Bram Adams
+      - name: Hajimu Iida
+      - name: Ahmed E. Hassan
+    url: https://doi.org/10.1145/3859242
+    year: 2026
+  - type: article
+    title:
+      "Exploring the potential of general purpose LLMs in automated software refactoring: an
+      empirical study"
+    authors:
+      - name: Bo Liu
+      - name: Yanjie Jiang
+      - name: Yuxia Zhang
+      - name: Nan Niu
+      - name: Guangjie Li
+      - name: Hui Liu
+    url: https://doi.org/10.1007/s10515-025-00500-0
+    year: 2025
+  - type: article
+    title: "SmellBench: Evaluating LLM Agents on Architectural Code Smell Repair"
+    authors:
+      - name: Ion George Dinu
+      - name: Marian Cristian Mihăescu
+      - name: Traian Rebedea
+    url: https://arxiv.org/abs/2605.07001
+    year: 2026
+    notes: Preprint.
+  - type: article
+    title: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity
+    authors:
+      - name: Joel Becker
+      - name: Nate Rush
+      - name: Elizabeth Barnes
+      - name: David Rein
+    url: https://arxiv.org/abs/2507.09089
+    year: 2025
+    notes: Preprint.
+  - type: website
+    title: We are Changing our Developer Productivity Experiment Design
+    authors:
+      - name: METR
+    url: https://metr.org/blog/2026-02-24-uplift-update/
+    year: 2026
+  - type: article
+    title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+    authors:
+      - name: Carlos E. Jimenez
+      - name: John Yang
+      - name: Alexander Wettig
+      - name: Shunyu Yao
+      - name: Kexin Pei
+      - name: Ofir Press
+      - name: Karthik Narasimhan
+    url: https://arxiv.org/abs/2310.06770
+    year: 2024
+  - type: article
+    title: On the Criteria To Be Used in Decomposing Systems into Modules
+    authors:
+      - name: David L. Parnas
+    url: https://doi.org/10.1145/361598.361623
+    year: 1972
+  - type: article
+    title: A Complexity Measure
+    authors:
+      - name: Thomas J. McCabe
+    url: https://doi.org/10.1109/TSE.1976.233837
+    year: 1976
+  - type: article
+    title: Use of Relative Code Churn Measures to Predict System Defect Density
+    authors:
+      - name: Nachiappan Nagappan
+      - name: Thomas Ball
+    url: https://doi.org/10.1145/1062455.1062514
+    year: 2005
+  - type: article
+    title: Detection of Logical Coupling Based on Product Release History
+    authors:
+      - name: Harald C. Gall
+      - name: K. Hajek
+      - name: Mehdi Jazayeri
+    url: https://doi.org/10.1109/ICSM.1998.738508
+    year: 1998
+  - type: website
+    title: Improve Codebase Architecture
+    authors:
+      - name: Matt Pocock
+    url: https://github.com/mattpocock/skills/blob/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/improve-codebase-architecture/SKILL.md
+    license: MIT
+    notes: Revision-pinned upstream practitioner guidance; summarized, not vendored.
+  - type: website
+    title: Fallow skill
+    authors:
+      - name: Fallow contributors
+    url: https://github.com/fallow-rs/fallow-skills/blob/1c8c0095a1fc5b48c9e4ec6a4770e71ca6eea32a/fallow/skills/fallow/SKILL.md
+    license: MIT
+    notes: Revision-pinned upstream practitioner guidance; summarized, not vendored.
+  - type: website
+    title: Catalog of Refactorings
+    authors:
+      - name: Martin Fowler
+    url: https://refactoring.com/catalog/
+  - type: website
+    title: Test Desiderata 2.0
+    authors:
+      - name: Emily Bache
+    url: https://coding-is-like-cooking.info/2025/12/test-desiderata-2-0/
+    year: 2025
+  - type: article
+    title: A Field Study of Refactoring Challenges and Benefits
+    authors:
+      - name: Miryung Kim
+      - name: Thomas Zimmermann
+      - name: Nachiappan Nagappan
+    url: https://doi.org/10.1145/2393596.2393655
+    year: 2012
+  - type: article
+    title: An Empirical Investigation into the Impact of Refactoring on Regression Testing
+    authors:
+      - name: Napol Rachatasumrit
+      - name: Miryung Kim
+    url: https://doi.org/10.1109/ICSM.2012.6405293
+    year: 2012
