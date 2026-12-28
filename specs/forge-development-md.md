@@ -75,12 +75,12 @@ filenames.
 
 Ownership and handoffs:
 
-| Practice | Responsibility |
-| --- | --- |
-| `write-readme` | Project front door and essential first-use path; may split general contributor material into `DEVELOPMENT.md` during README cleanup. |
-| `forge-development-md` | Forge-specific contributor development guidance in `DEVELOPMENT.md`. |
-| `forge-reference-app-documentation` | Broader learning journey and first-run tutorial. |
-| Other Forge practices | Implementing or repairing the app and its workflows; this skill documents the resulting supported workflow. |
+| Practice                            | Responsibility                                                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `write-readme`                      | Project front door and essential first-use path; may split general contributor material into `DEVELOPMENT.md` during README cleanup. |
+| `forge-development-md`              | Forge-specific contributor development guidance in `DEVELOPMENT.md`.                                                                 |
+| `forge-reference-app-documentation` | Broader learning journey and first-run tutorial.                                                                                     |
+| Other Forge practices               | Implementing or repairing the app and its workflows; this skill documents the resulting supported workflow.                          |
 
 Preserve useful links between documents without duplicating their guidance or
 moving the README's essential first-use path out of reach.
@@ -149,13 +149,13 @@ appropriate; never claim execution-based validation from inspection alone.
 
 ### Evaluation plan
 
-| Scenario | Expected distinction |
-| --- | --- |
-| Create a guide from an evidenced Forge repository | Useful task-oriented guidance with supported commands and explicit consequential unknowns. |
-| Significant workflow or architecture change | Update affected guidance during implementation; report drift without editing during review. |
-| Ordinary code change or README-only cleanup | Avoid unnecessary activation. |
+| Scenario                                                      | Expected distinction                                                                           |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Create a guide from an evidenced Forge repository             | Useful task-oriented guidance with supported commands and explicit consequential unknowns.     |
+| Significant workflow or architecture change                   | Update affected guidance during implementation; report drift without editing during review.    |
+| Ordinary code change or README-only cleanup                   | Avoid unnecessary activation.                                                                  |
 | Missing scripts, conflicting instructions, or exposed secrets | Do not invent workflows, silently resolve consequential conflicts, or reproduce secret values. |
-| App-specific pattern resembles a Ranch convention | Do not promote it to a Ranch-wide requirement without authority. |
+| App-specific pattern resembles a Ranch convention             | Do not promote it to a Ranch-wide requirement without authority.                               |
 
 Use repository fixtures and approved references as expected-behavior evidence.
 
@@ -196,10 +196,10 @@ The approved skill name is **`forge-development-md`**.
 
 ### Research plan
 
-| Candidate sources | Authority sought |
-| --- | --- |
-| [Official Forge documentation](https://developer.atlassian.com/platform/forge/) | Supported development, tunneling, environments, configuration, and debugging behavior. |
-| [Diátaxis](https://diataxis.fr/) | Task-oriented writing and boundaries between documentation types. |
+| Candidate sources                                                                                                                                                                | Authority sought                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [Official Forge documentation](https://developer.atlassian.com/platform/forge/)                                                                                                  | Supported development, tunneling, environments, configuration, and debugging behavior.           |
+| [Diátaxis](https://diataxis.fr/)                                                                                                                                                 | Task-oriented writing and boundaries between documentation types.                                |
 | Available `forge-ahead-errors`, `forge-ahead-logging`, `forge-ahead-atlassian-api-types`, `forge-ahead-remote`, `forge-ahead-triggers`, and `forge-ahead-dummyjson` repositories | Actual scripts, configuration, supporting-library usage, and local/remote development workflows. |
 
 Repository patterns are evidence of those repositories—not automatically

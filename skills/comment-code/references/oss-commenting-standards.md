@@ -95,7 +95,7 @@ any tag mandatory.
   comments for functions, interfaces, enums, and classes", and state that
   they are for contributors to that codebase, not a community standard.
   ([Coding
-guidelines](https://github.com/microsoft/TypeScript/wiki/Coding-guidelines))
+  guidelines](https://github.com/microsoft/TypeScript/wiki/Coding-guidelines))
 
 ```typescript
 /**
@@ -126,7 +126,7 @@ export async function processPayment(
   if there is none. `// @ts-ignore` does nothing if the next line has no
   error. Neither requires an explanation.
   ([release
-notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html))
+  notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html))
 - **Choice is a team decision.** The 3.9 notes say it is "entirely up to you
   and your team", and list cases for each. They do not recommend replacing
   existing `@ts-ignore` comments automatically.

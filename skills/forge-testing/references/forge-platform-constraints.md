@@ -60,47 +60,47 @@ behavior.
 ## Relevant testing implications
 
 - **Resolver and module contracts:** The [resolver
-guide](https://developer.atlassian.com/platform/forge/runtime-reference/forge-resolver/)
+  guide](https://developer.atlassian.com/platform/forge/runtime-reference/forge-resolver/)
   documents how manifest modules connect to backend resolvers and frontend
   invocations. Test the application-owned contract and behavior at these
   boundaries. The guide notes that TypeScript type safety is not a security
   mechanism, so compile-time contract checks do not replace validation of
   untrusted inputs.
 - **Authorization context:** [App context
-security](https://developer.atlassian.com/platform/forge/app-context-security/)
+  security](https://developer.atlassian.com/platform/forge/app-context-security/)
   distinguishes resolver context from browser-accessible context. Exercise
   authorization decisions with relevant user, tenant, and permission scenarios;
   do not treat a test using mocked context as proof of platform enforcement.
 - **Invocation budgets:** [Invocation
-limits](https://developer.atlassian.com/platform/forge/limits-invocation/)
+  limits](https://developer.atlassian.com/platform/forge/limits-invocation/)
   describes invocation duration, payload, memory, and rate limits. Check bounded
   work, pagination, retry and backoff behavior, and graceful handling of
   exhaustion where those matter to the feature. Limits are subject to change:
   consult the live page rather than copying numeric values into long-lived test
   guidance. Do not deliberately generate load against shared infrastructure.
 - **Tenant isolation:** The [tenant data isolation
-guide](https://developer.atlassian.com/platform/forge/tenant-data-isolation/)
+  guide](https://developer.atlassian.com/platform/forge/tenant-data-isolation/)
   documents shared-process and state risks, including mutable module-level data.
   Where relevant, test that tenant-specific state is scoped correctly and that
   caches or persistence cannot return another tenant's data. A local simulation
   is useful evidence about app logic, not conclusive evidence about all deployed
   runtime behavior.
 - **Shared security responsibilities:** [Security for Forge
-apps](https://developer.atlassian.com/platform/forge/security/)
+  apps](https://developer.atlassian.com/platform/forge/security/)
   describes shared responsibility, scopes, data isolation, and environments.
   Use least-privilege and permission scenarios that match the app's declared
   behavior; keep live authorization verification distinct from unit or mocked
   checks.
 - **Storage and schema lifecycle:** Forge's [storage
-overview](https://developer.atlassian.com/platform/forge/storage-reference/sql/)
+  overview](https://developer.atlassian.com/platform/forge/storage-reference/sql/)
   and [schema management
-guide](https://developer.atlassian.com/platform/forge/storage-reference/sql-api-schema/)
+  guide](https://developer.atlassian.com/platform/forge/storage-reference/sql-api-schema/)
   describe installation-scoped storage and SQL schema update behavior. Apply
   migration and compatibility tests only when the app uses the corresponding
   storage technology; do not generalize SQL-specific recommendations to all
   Forge storage.
 - **Lifecycle behavior:** [Life cycle
-events](https://developer.atlassian.com/platform/forge/events-reference/life-cycle/)
+  events](https://developer.atlassian.com/platform/forge/events-reference/life-cycle/)
   documents install, upgrade, and pre-uninstall behavior. Test handlers against
   the event payload and version transitions the app actually depends on. For
   example, the documented upgrade event is associated with major-version

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { expectedTopics, preservedFiles, reportShape } from "./assertions";
 
 const report = {

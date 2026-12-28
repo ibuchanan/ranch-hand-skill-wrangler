@@ -25,6 +25,7 @@ publish internal-only links or support channels in public-facing repositories.
 
 <!-- Include only badges backed by repository, package, license, or CI evidence.
 Suggested order: license, version, build, PRs. -->
+
 [![Atlassian
 license](https://img.shields.io/badge/license-Apache%202.0-blue.svg?style=flat-square)](LICENSE)
 [![PRs
@@ -39,7 +40,7 @@ what problem it solves, and why it exists.]
 - Owner: [team, person, or owning group]
 - Support: [support channel, issue tracker, service desk, or contact path]
 - Ownership source: [.atlassian/OWNER, CODEOWNERS, Compass, package metadata,
-or repository docs]
+  or repository docs]
 
 ## Quickstart
 

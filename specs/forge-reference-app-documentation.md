@@ -55,12 +55,12 @@ Coordinate with:
 Consider all four quadrants. Reference apps generally have useful material for
 each, but neither four documents nor four folders is mandatory.
 
-| Quadrant | Forge-specific guidance |
-| --- | --- |
-| Explanation | Explain the demonstrated concept, architectural choices, and contrasts with viable alternatives. |
-| Tutorial | Provide a verified first-run journey, typically register → configure → deploy → install → observe. Include configuration, secrets, Remote services, and other module-specific prerequisites where applicable. |
-| Reference | Identify the Forge modules used, explain their role, and link to authoritative Forge documentation. Describe app-specific configuration without duplicating platform contracts. |
-| How-to | Explain common variations, extensions, and adaptations to customer contexts. Clearly distinguish suggested adaptations from implemented behavior. |
+| Quadrant    | Forge-specific guidance                                                                                                                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Explanation | Explain the demonstrated concept, architectural choices, and contrasts with viable alternatives.                                                                                                              |
+| Tutorial    | Provide a verified first-run journey, typically register → configure → deploy → install → observe. Include configuration, secrets, Remote services, and other module-specific prerequisites where applicable. |
+| Reference   | Identify the Forge modules used, explain their role, and link to authoritative Forge documentation. Describe app-specific configuration without duplicating platform contracts.                               |
+| How-to      | Explain common variations, extensions, and adaptations to customer contexts. Clearly distinguish suggested adaptations from implemented behavior.                                                             |
 
 For example, a scheduled-trigger reference app could explain why scheduled
 execution was chosen over another viable architecture, guide readers through

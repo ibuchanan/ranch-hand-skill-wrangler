@@ -30,8 +30,7 @@ generated:
 
 # Forge-ahead repository development evidence
 
-The local repository snapshots listed below were inspected on November 13,
-2026. Their commit IDs were not captured, so these observations are not pinned
+The local repository snapshots listed below were inspected on November 13, 2026. Their commit IDs were not captured, so these observations are not pinned
 to immutable revisions. Recheck the current repository files before reusing a
 command or treating a pattern as current. These examples are evidence about the
 named repositories—not automatically confirmed Ranch conventions or

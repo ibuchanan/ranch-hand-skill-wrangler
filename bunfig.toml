@@ -3,3 +3,22 @@ registry = "https://registry.npmjs.org/"
 
 [run]
 bun = true
+
+[fmt]
+# Matches the former biome.jsonc: spaces and double quotes are bun's defaults.
+sortImports = true
+ignorePatterns = [
+  "/.agents/",
+  "/.claude/",
+  "/CODE_OF_CONDUCT.md",
+  "/CONTRIBUTING.md",
+  "/LICENSE",
+  "/SECURITY.md",
+]
+
+[lint]
+ignorePatterns = ["/.agents/", "/.claude/"]
+
+[lint.rules]
+# Conflicts with noPropertyAccessFromIndexSignature in tsconfig.typecheck.json.
+"dot-notation" = "off"

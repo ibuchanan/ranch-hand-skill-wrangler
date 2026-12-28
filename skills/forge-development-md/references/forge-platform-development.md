@@ -66,27 +66,27 @@ documentation.
   command only when repository evidence supports it.
 - **Separate development environments from local execution.**
   [Forge
-environments](https://developer.atlassian.com/platform/forge/environments-and-versions/)
+  environments](https://developer.atlassian.com/platform/forge/environments-and-versions/)
   describe deployment and installation contexts. State the environment the app
   expects contributors to use and verify environment-specific behavior against
   the current docs. Do not imply that a local edit updates a deployed
   environment.
 - **Treat configuration and secrets carefully.** Forge
   [environment
-variables](https://developer.atlassian.com/platform/forge/cli-reference/variables-set/)
+  variables](https://developer.atlassian.com/platform/forge/cli-reference/variables-set/)
   are scoped to app environments; encrypted values are for secrets, and changes
   take effect after deployment. The
   [variables list
-command](https://developer.atlassian.com/platform/forge/cli-reference/variables-list/)
+  command](https://developer.atlassian.com/platform/forge/cli-reference/variables-list/)
   does not display encrypted values. When tunneling, the environment-variable
   guidance uses the `FORGE_USER_VAR_` prefix for local values. Never put secret
   values in contributor docs; use clearly labeled placeholders and explain
   where authorized values come from without inventing an owner or process.
 - **Document debugging in context.** `forge tunnel` exposes local execution
   output; [Forge
-logs](https://developer.atlassian.com/platform/forge/cli-reference/logs/)
+  logs](https://developer.atlassian.com/platform/forge/cli-reference/logs/)
   and the [debugging
-guide](https://developer.atlassian.com/platform/forge/debugging/)
+  guide](https://developer.atlassian.com/platform/forge/debugging/)
   cover deployed-app logs and debugging options. Identify which path applies to
   the app and whether a check is local or deployed. Avoid implying production
   logs or customer-site logs are always available to a developer.
@@ -96,7 +96,7 @@ guide](https://developer.atlassian.com/platform/forge/debugging/)
   declared runtime and link to the current runtime documentation rather than
   hard-coding a platform version here. Consult the
   [environment variable
-limits](https://developer.atlassian.com/platform/forge/limits-env-variables/)
+  limits](https://developer.atlassian.com/platform/forge/limits-env-variables/)
   only when the guide needs those limits.
 
 ## Evidence limits

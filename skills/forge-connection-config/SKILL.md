@@ -73,7 +73,7 @@ Recommended lifecycle behavior:
   to `false` only when no config exists. Install handlers must be idempotent
   and must not overwrite admin-provided config.
 - **Save:** validate required fields, trim strings, parse URLs with `new
-  URL(...)`, allow only expected protocols (usually `https:`), store
+URL(...)`, allow only expected protocols (usually `https:`), store
   normalized non-secret settings with `kvs.set`, and store credentials with
   `kvs.setSecret`.
 - **Read:** treat missing or malformed stored data as unconfigured. Return

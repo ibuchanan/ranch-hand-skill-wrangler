@@ -54,6 +54,7 @@ implementation details, or verification results.
    Put content where it serves the reader, not to fill a quadrant checklist.
    Give shared setup one canonical home and link to it without making the
    tutorial hard to follow. Avoid repeating material across documents.
+
 4. **Trace setup and claims.** For each first-run step, verify repository
    evidence for the command, prerequisite, configuration consumer, and expected
    observation. Distinguish local-tool, manifest-substitution, Forge-runtime,
@@ -92,11 +93,11 @@ Load only the bundled reference needed for the decision, then return to the app
 evidence:
 
 - [First-run lifecycle and
-configuration](references/forge-first-run-and-configuration.md)
+  configuration](references/forge-first-run-and-configuration.md)
   when documenting deploy/install order, environments, manifest variables,
   runtime variables, or secret handling.
 - [Remote prerequisites and trust
-boundaries](references/forge-remote-documentation.md)
+  boundaries](references/forge-remote-documentation.md)
   when the app uses Forge Remote, invocation tokens, or outbound Atlassian API
   tokens. Its local startup journey is unresolved; do not guess.
 - [Module-dependent journeys](references/forge-module-dependent-journeys.md)
@@ -104,7 +105,7 @@ boundaries](references/forge-remote-documentation.md)
   setup, observation, and adaptations. Retrieve the current contract for other
   module types.
 - [Source provenance and evidence
-gaps](references/source-provenance-and-gaps.md)
+  gaps](references/source-provenance-and-gaps.md)
   when assessing reference provenance, the local Diátaxis import, candidate
   libraries, or unresolved source acquisition. Its inventory is not an
   implementation audit.

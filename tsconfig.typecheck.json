@@ -16,6 +16,6 @@
     "types": ["bun"],
     "rootDir": "."
   },
-  "include": ["src", "test", "tests"],
-  "exclude": ["node_modules", "dist", "coverage", "specs"]
+  "include": ["skills"],
+  "exclude": ["node_modules", "skills/*/evals/fixtures"]
 }

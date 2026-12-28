@@ -91,11 +91,11 @@ skill.
 
 For created or materially changed documentation, request:
 
-| Capability | Criterion |
-| --- | --- |
-| `content-lint` | Applicable repository documentation conventions |
-| `spelling-check` | Appropriate language and project vocabulary |
-| `format-check` | Applicable repository formatting rules |
+| Capability       | Criterion                                       |
+| ---------------- | ----------------------------------------------- |
+| `content-lint`   | Applicable repository documentation conventions |
+| `spelling-check` | Appropriate language and project vocabulary     |
+| `format-check`   | Applicable repository formatting rules          |
 
 Each request specifies target, criterion, expected evidence, failure path, and
 fix permission, following [the practice–tool interface](practice-tool-interface.md).

@@ -110,9 +110,9 @@ authoring source-dependent instructions.
 - Verify attributed principles against primary sources, distinguishing opinion
   from broadly applicable guidance. Candidate works already listed in the skill's
   citation metadata include:
-  - *A Philosophy of Software Design*
-  - *Clean Code*
-  - *Code Complete*
+  - _A Philosophy of Software Design_
+  - _Clean Code_
+  - _Code Complete_
 - Consult [JSDoc](https://jsdoc.app/) and [TSDoc](https://tsdoc.org/)
   for syntax and semantics, not blanket documentation mandates.
 - Verify organization-specific guidance against sources such as the

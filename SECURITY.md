@@ -25,7 +25,7 @@ A good report usually includes:
 
 ## Scopes
 
-### What We Consider a Vulnerability 
+### What We Consider a Vulnerability
 
 We consider a security vulnerability to be a flaw that could allow an attacker to compromise the confidentiality, integrity,
 or availability of this project or its users. We welcome reports on the following issues affecting this repository:

@@ -8,17 +8,17 @@
   "type": "module",
   "scripts": {
     "changelog": "git cliff --config cliff.toml --unreleased -o CHANGELOG.md",
-    "check": "run-p --npm-path bun --print-label \"{lint,test,size:check,pack:check}\"",
+    "check": "bun run --parallel lint typecheck test",
     "clean": "rm -rf dist",
-    "format": "biome format --write",
-    "format:check": "biome format",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "eval:skills": "PROMPTFOO_DISABLE_TELEMETRY=1; export PROMPTFOO_DISABLE_TELEMETRY; for config in skills/*/evals/promptfooconfig.eval.yaml; do promptfoo eval -c \"$config\" || exit $?; done",
-    "lint": "run-p --npm-path bun --print-label \"lint:check:*\"",
-    "lint:check:biome": "biome lint",
+    "lint": "bun run --parallel \"lint:check:*\"",
+    "lint:check:code": "bun lint --no-script",
     "lint:check:format": "bun run format:check",
     "lint:check:skills": "git ls-files --cached --others --exclude-standard -z -- ':(glob)skills/**/SKILL.md' | xargs -0 check-skill",
     "lint:docs": "markdownlint-cli2 \"**/*.md\" && cspell lint \"**/*.md\"",
-    "lint:fix": "biome lint --write",
+    "lint:fix": "bun lint --no-script --fix",
     "prepare": "lefthook install || true && bun run skill:link-toolkit",
     "release": "bash scripts/release.sh",
     "release:check": "bun run test && bun run typecheck",
@@ -30,21 +30,18 @@
     "test:coverage": "bun test --coverage --pass-with-no-tests",
     "test:watch": "bun test --watch --pass-with-no-tests",
     "todo": "git grep -n -I -F TO\"DO\" -- .; status=$?; if [ \"$status\" -eq 1 ]; then echo \"No TO\"\"DO markers found.\"; elif [ \"$status\" -ne 0 ]; then exit \"$status\"; fi",
-    "typecheck": "tsc --project tsconfig.typecheck.json --noEmit"
+    "typecheck": "bun check --no-script --project tsconfig.typecheck.json"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.5.0",
     "agent-skills-toolkit": "github:ibuchanan/agent-skills-toolkit",
-    "cspell": "^10.4",
+    "cspell": "^10.7",
     "git-cliff": "^2.14",
-    "lefthook": "^2.2",
-    "markdownlint-cli2": "^0.24",
-    "npm-run-all2": "^9.0",
-    "promptfoo": "^0.125.1",
-    "typescript": "^5.9"
+    "lefthook": "^2.3",
+    "markdownlint-cli2": "^0.25",
+    "promptfoo": "^0.128"
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "trustedDependencies": [
     "agent-skills-toolkit"
   ]

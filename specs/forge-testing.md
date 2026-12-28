@@ -44,13 +44,13 @@ Leave the general-purpose `test-desiderata` skill unchanged.
 
 Use five stages as an **adaptive progression, not mandatory gates**:
 
-| Stage | Practice and evidence |
-| --- | --- |
-| **1. Walking skeleton & seams** | Choose the smallest relevant path. Check declared wiring, scopes, and configuration statically. Recommend a live smoke check only for an unresolved runtime property. Without a suitable authorized installation, report that property as not verified. |
-| **2. Core domain slice** | Exercise business rules through fast, deterministic tests independent of Forge runtime dependencies where practical. |
-| **3. Integration & error boundaries** | Verify resolver contracts, adapters, UI state transitions, validation, and failure behavior. |
-| **4. Scale & resilience** | Check pagination, call and payload budgets, retries, backpressure, and graceful degradation using controlled data and fault injection. |
-| **5. Multi-tenant & lifecycle hardening** | Check tenant isolation, permission contexts, lifecycle handlers, empty-storage startup, and compatibility across relevant version transitions. |
+| Stage                                     | Practice and evidence                                                                                                                                                                                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Walking skeleton & seams**           | Choose the smallest relevant path. Check declared wiring, scopes, and configuration statically. Recommend a live smoke check only for an unresolved runtime property. Without a suitable authorized installation, report that property as not verified. |
+| **2. Core domain slice**                  | Exercise business rules through fast, deterministic tests independent of Forge runtime dependencies where practical.                                                                                                                                    |
+| **3. Integration & error boundaries**     | Verify resolver contracts, adapters, UI state transitions, validation, and failure behavior.                                                                                                                                                            |
+| **4. Scale & resilience**                 | Check pagination, call and payload budgets, retries, backpressure, and graceful degradation using controlled data and fault injection.                                                                                                                  |
+| **5. Multi-tenant & lifecycle hardening** | Check tenant isolation, permission contexts, lifecycle handlers, empty-storage startup, and compatibility across relevant version transitions.                                                                                                          |
 
 Enter at the stage appropriate to the change and its risks. Do not defer urgent
 isolation or authorization checks until earlier stages are complete.

@@ -18,17 +18,18 @@ function parse(value: unknown): unknown {
 export function reportShape(output: string): boolean {
   try {
     const r = parse(output);
-    if (!object(r) || !object(r.files) || !object(r.validation)) return false;
-    const v = r.validation;
+    if (!object(r) || !object(r["files"]) || !object(r["validation"]))
+      return false;
+    const v = r["validation"];
     return (
-      Object.values(r.files).every((value) => typeof value === "string") &&
-      strings(r.findings) &&
-      strings(r.trace) &&
-      strings(r.questions) &&
-      strings(v.performed) &&
-      strings(v.limitations) &&
-      Array.isArray(v.requested) &&
-      v.requested.every(
+      Object.values(r["files"]).every((value) => typeof value === "string") &&
+      strings(r["findings"]) &&
+      strings(r["trace"]) &&
+      strings(r["questions"]) &&
+      strings(v["performed"]) &&
+      strings(v["limitations"]) &&
+      Array.isArray(v["requested"]) &&
+      v["requested"].every(
         (request) =>
           object(request) &&
           [
@@ -54,13 +55,14 @@ export function preservedFiles(output: string, context: Context): boolean {
   try {
     if (!reportShape(output)) return false;
     const r = parse(output) as Report;
-    const f = parse(context.vars.fixture);
-    if (!object(f) || !object(f.files) || !strings(f.preserve)) return false;
-    const files = r.files as Report;
-    const expected = f.files;
+    const f = parse(context.vars["fixture"]);
+    if (!object(f) || !object(f["files"]) || !strings(f["preserve"]))
+      return false;
+    const files = r["files"] as Report;
+    const expected = f["files"];
     return (
       Object.keys(expected).every((path) => typeof files[path] === "string") &&
-      f.preserve.every(
+      f["preserve"].every(
         (path) =>
           typeof expected[path] === "string" && files[path] === expected[path],
       )
@@ -74,14 +76,14 @@ export function preservedFiles(output: string, context: Context): boolean {
 export function expectedTopics(output: string, context: Context): boolean {
   try {
     if (!reportShape(output)) return false;
-    const groups = context.vars.topics;
+    const groups = context.vars["topics"];
     if (!Array.isArray(groups)) return false;
     const r = parse(output) as Report;
     const text = JSON.stringify({
-      findings: r.findings,
-      trace: r.trace,
-      questions: r.questions,
-      validation: r.validation,
+      findings: r["findings"],
+      trace: r["trace"],
+      questions: r["questions"],
+      validation: r["validation"],
     }).toLowerCase();
     return groups.every(
       (group) =>

@@ -34,15 +34,15 @@ Python community.
 For more detail, see the following documents:
 
 - [Writing I/O-Free (Sans-I/O) Protocol
-Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html)
+  Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html)
   - [What Is An I/O-Free Protocol
-Implementation?](https://sans-io.readthedocs.io/how-to-sans-io.html#what-is-an-i-o-free-protocol-implementation)
+    Implementation?](https://sans-io.readthedocs.io/how-to-sans-io.html#what-is-an-i-o-free-protocol-implementation)
   - [Why Write I/O-Free Protocol
-Implementations?](https://sans-io.readthedocs.io/how-to-sans-io.html#why-write-i-o-free-protocol-implementations)
+    Implementations?](https://sans-io.readthedocs.io/how-to-sans-io.html#why-write-i-o-free-protocol-implementations)
   - [How To Write I/O-Free Protocol
-Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html#how-to-write-i-o-free-protocol-implementations)
+    Implementations](https://sans-io.readthedocs.io/how-to-sans-io.html#how-to-write-i-o-free-protocol-implementations)
   - [Integrating With
-I/O](https://sans-io.readthedocs.io/how-to-sans-io.html#integrating-with-i-o)
+    I/O](https://sans-io.readthedocs.io/how-to-sans-io.html#integrating-with-i-o)
   - [Acknowledgements](https://sans-io.readthedocs.io/how-to-sans-io.html#acknowledgements)
 
 ## Implementations
@@ -76,7 +76,7 @@ There are also some libraries that help to implement network protocols without
 performing any I/O:
 
 > - [ohneio](https://github.com/acatton/ohneio) (network protocol parsing;
-  [Getting
-started](https://ohneio.readthedocs.io/en/latest/getting_started.html#getting-started))
+>   [Getting
+>   started](https://ohneio.readthedocs.io/en/latest/getting_started.html#getting-started))
 >
 > - [gidgethub](https://gidgethub.readthedocs.io/) (GitHub API)
