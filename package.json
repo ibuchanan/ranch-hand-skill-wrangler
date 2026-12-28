@@ -16,7 +16,7 @@
     "lint": "run-p --npm-path bun --print-label \"lint:check:*\"",
     "lint:check:biome": "biome lint",
     "lint:check:format": "bun run format:check",
-    "lint:check:skills": "check-skill --all",
+    "lint:check:skills": "git ls-files --cached --others --exclude-standard -z -- ':(glob)skills/**/SKILL.md' | xargs -0 check-skill",
     "lint:docs": "markdownlint-cli2 \"**/*.md\" && cspell lint \"**/*.md\"",
     "lint:fix": "biome lint --write",
     "prepare": "lefthook install || true && bun run skill:link-toolkit",
