@@ -1,0 +1,83 @@
+cff-version: 1.2.0
+message: "If you use this skill or its bundled references, please cite it as below."
+title: "Audit Implicit States Agent Skill"
+type: software
+license: Apache-2.0
+authors:
+  - name: "Ranch Forge contributors"
+references:
+  - type: website
+    title: "TypeScript Handbook: Narrowing"
+    authors:
+      - name: "Microsoft"
+    url: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+  - type: website
+    title: "Exact Optional Property Types"
+    authors:
+      - name: "Microsoft"
+    url: "https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html"
+  - type: website
+    title: "State"
+    authors:
+      - name: "Refactoring.Guru"
+    url: "https://refactoring.guru/design-patterns/state"
+  - type: website
+    title: "State in TypeScript"
+    authors:
+      - name: "Refactoring.Guru"
+    url: "https://refactoring.guru/design-patterns/state/typescript/example"
+  - type: website
+    title: "Design Sans-I/O: Push I/O to the Edges"
+    authors:
+      - name: "Ranch Forge contributors"
+    url: "https://github.com/ibuchanan/ranch-hand-skill-wrangler/blob/a543859452e8c86a7b3ad0cf67e44f4681ebcb70/skills/design-sans-io/SKILL.md"
+  - type: website
+    title: "Mermaid State Diagrams"
+    authors:
+      - name: "Mermaid contributors"
+    url: "https://mermaid.js.org/syntax/stateDiagram.html"
+  - type: website
+    title: "Forge Workflows API"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/runtime-reference/workflows-api/"
+  - type: website
+    title: "Forge Workflows errors, limits and testing"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/runtime-reference/workflows-api-errors/"
+  - type: website
+    title: "Async Events API"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/runtime-reference/async-events-api/"
+  - type: website
+    title: "XState Quick Start"
+    authors:
+      - name: "Stately"
+    url: "https://stately.ai/docs/quick-start"
+  - type: website
+    title: "XState Persistence"
+    authors:
+      - name: "Stately"
+    url: "https://stately.ai/docs/persistence"
+  - type: website
+    title: "XState repository"
+    authors:
+      - name: "Stately"
+    url: "https://github.com/statelyai/xstate"
+  - type: website
+    title: "Robot repository"
+    authors:
+      - name: "Robot contributors"
+    url: "https://github.com/matthewp/robot"
+  - type: website
+    title: "Forge Node.js runtime"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/function-reference/nodejs-runtime/"
+  - type: website
+    title: "Forge platform quotas and limits"
+    authors:
+      - name: "Atlassian"
+    url: "https://developer.atlassian.com/platform/forge/platform-quotas-and-limits/"
